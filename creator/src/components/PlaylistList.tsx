@@ -13,7 +13,9 @@ interface PlaylistListProps {
   onNavigate: (url: string, returnPage?: number) => void;
   onDelete: (absoluteIndex: number) => void;
   onPlayTrack: (track: Track) => void;
+  onPlayPlaylist: (playlist: Playlist, absoluteIndex: number) => void;
   activeTrack: Track | null;
+  activePlaylistIndex: number | null;
   isPlaying: boolean;
   hasActiveFilters: boolean;
   getPageNumbers: (current: number, total: number) => (number | string)[];
@@ -29,7 +31,9 @@ export function PlaylistList({
   onNavigate,
   onDelete,
   onPlayTrack,
+  onPlayPlaylist,
   activeTrack,
+  activePlaylistIndex,
   isPlaying,
   hasActiveFilters,
   getPageNumbers,
@@ -128,6 +132,15 @@ export function PlaylistList({
                   </div>
                   <div className="card-actions">
                     <button
+                      onClick={() => onPlayPlaylist(playlist, originalIndex)}
+                      className={activePlaylistIndex === originalIndex && isPlaying ? 'primary-btn' : 'secondary-btn'}
+                      disabled={
+                        !playlist.tracks.some(audioFilename => tracks.some(track => track.audio === audioFilename))
+                      }
+                    >
+                      {activePlaylistIndex === originalIndex && isPlaying ? '⏸ Pause Playlist' : '▶ Play Playlist'}
+                    </button>
+                    <button
                       onClick={() => toggleExpand(originalIndex)}
                       className="secondary-btn"
                     >
@@ -185,7 +198,7 @@ export function PlaylistList({
                                   {matchedTrack && (
                                     <button
                                       onClick={() => onPlayTrack(matchedTrack)}
-                                      className="secondary-btn"
+                                      className={isThisPlaying ? 'primary-btn' : 'secondary-btn'}
                                     >
                                       {isThisPlaying ? '⏸ Pause' : '▶ Play'}
                                     </button>

@@ -17,6 +17,10 @@ export class TrackPage extends CreatorPage {
   readonly sortSelect: Locator;
   readonly tagFilterSection: Locator;
   readonly clearTagFiltersButton: Locator;
+  readonly currentPlayerGame: Locator;
+  readonly currentPlayerTitle: Locator;
+  readonly nextTrackButton: Locator;
+  readonly previousTrackButton: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -35,6 +39,11 @@ export class TrackPage extends CreatorPage {
     this.sortSelect = page.getByLabel('Sort by:');
     this.tagFilterSection = page.locator('.tag-filter-section');
     this.clearTagFiltersButton = this.tagFilterSection.getByRole('button', { name: 'Clear All' });
+    const audioPlayer = page.locator('.central-audio-player');
+    this.currentPlayerGame = audioPlayer.locator('.player-meta .track-info strong');
+    this.currentPlayerTitle = audioPlayer.locator('.player-meta .track-info i');
+    this.nextTrackButton = audioPlayer.getByRole('button', { name: 'Next track' });
+    this.previousTrackButton = audioPlayer.getByRole('button', { name: 'Previous track' });
   }
 
   getTagTypeInput(index = 0): Locator {
@@ -47,6 +56,10 @@ export class TrackPage extends CreatorPage {
 
   getTrackCard(title: string): Locator {
     return this.trackCards.filter({ hasText: title });
+  }
+
+  getTrackPlayButton(title: string): Locator {
+    return this.getTrackCard(title).getByRole('button', { name: '▶ Play' });
   }
 
   getTagCategory(category: string): Locator {

@@ -311,6 +311,7 @@ img {
 
 .joker-config-row {
   display: flex;
+  flex-flow: wrap;
   gap: var(--space-small);
   margin-top: var(--space-small);
   width: 100%;
@@ -1432,6 +1433,7 @@ input[type='radio']:checked + .radio-btn-label {
   font-size: 1.4rem;
   white-space: pre;
   margin: 0;
+  text-wrap: auto;
 }
 
 .tags-container {
