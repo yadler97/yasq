@@ -3,15 +3,15 @@ import { z } from 'zod';
 
 import {
   AchievementBonusAggregate,
+  type AchievementBonuses,
   AchievementBonusFilter,
   AchievementBonusGoal,
   AchievementBonusMetric,
   AchievementBonusMode,
   APP_SOUNDS_DIR,
-  type AchievementBonuses,
   type AppSettings,
-  DEFAULT_APP_SETTINGS,
   DEFAULT_ACHIEVEMENT_BONUS_RULES,
+  DEFAULT_APP_SETTINGS,
   DEFAULT_GAME_SETTINGS,
   DEFAULT_SETTINGS,
   FirstBonusMultiplier,
@@ -76,6 +76,7 @@ const fallbackWithWarning = <T>(propertyName: string, fallback: T) => {
 
       const nestedPropertyPath = issue.path?.length ? issue.path : undefined;
       const propertyPath = nestedPropertyPath ? `${propertyName}.${nestedPropertyPath.join('.')}` : propertyName;
+      // biome-ignore lint/suspicious/noUnnecessaryConditions: Defensively use null-coalescing here because ctx.error is already marked as deprecated
       const errorMessage = issue.message ?? ctx.error?.issues?.[idx]?.message ?? 'Unknown error';
 
       issues.push({

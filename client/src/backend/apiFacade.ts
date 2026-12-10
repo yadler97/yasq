@@ -135,7 +135,7 @@ export class BackendApiFacade {
       body: {
         settings: {
           ...settings,
-          enabledJokers: settings.enabledJokers ? [...settings.enabledJokers] : [],
+          enabledJokers: [...settings.enabledJokers],
         },
       },
     });
@@ -226,10 +226,9 @@ export class BackendApiFacade {
     const roundData = await response.json();
 
     roundData.result = roundData.result.map((roundResult: RoundResultDto) => {
-      roundResult.awardedBonuses =
-        roundResult.awardedBonuses?.map(
-          (bonus: { type: BonusType; multiplier: number }) => new PointsBonus(bonus.type, bonus.multiplier)
-        ) ?? [];
+      roundResult.awardedBonuses = roundResult.awardedBonuses.map(
+        (bonus: { type: BonusType; multiplier: number }) => new PointsBonus(bonus.type, bonus.multiplier)
+      );
 
       return roundResult;
     });

@@ -42,8 +42,8 @@ export const authenticateUser = async (req: Request, _res: Response, next: NextF
 export const isHost = (req: Request, _res: Response, next: NextFunction) => {
   const userId = req.userId;
 
-  if (!req.game?.isHost(userId!)) {
-    logger.warn(`Unauthorized host attempt by user ${userId}`, LogCategory.SECURITY, req.body.instanceId);
+  if (!userId || !req.game?.isHost(userId!)) {
+    logger.warn(`Unauthorized host attempt by user ${userId}`, LogCategory.SECURITY, req.body?.instanceId ?? null);
     throw new ApiError(403, 'Only host can perform this action', req);
   }
 
@@ -58,7 +58,7 @@ export type FetchGameMiddleware = (req: Request, _res: Response, next: NextFunct
 export const createFetchGameMiddleware = (instances: Record<string, GameInstance>): FetchGameMiddleware => {
   return (req: Request, _res: Response, next: NextFunction) => {
     const instanceId = (req.params?.instanceId || req.body?.instanceId || req.query?.instanceId) as string | undefined;
-    const game = instances[instanceId!];
+    const game = instanceId ? instances[instanceId] : undefined;
 
     if (!game) {
       throw new ApiError(400, `Instance '${instanceId}' not found`, req);

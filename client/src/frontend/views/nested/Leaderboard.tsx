@@ -34,10 +34,7 @@ export const Leaderboard = ({ leaderboard, achievements, participants }: Leaderb
 
         const playerAchievements = Object.entries(achievements || {}).filter(
           ([_, state]: [string, AchievementStateDto]) =>
-            state?.userIds &&
-            state.userIds.includes(player.userId) &&
-            player.achievementBonuses &&
-            player.achievementBonuses.has(state.rule.name)
+            state.userIds.includes(player.userId) && player.achievementBonuses.has(state.rule.name)
         );
 
         return (
@@ -68,9 +65,9 @@ export const Leaderboard = ({ leaderboard, achievements, participants }: Leaderb
                 {playerAchievements.length > 0 && (
                   <div className="player-achievements">
                     {playerAchievements.map(([ruleId, state]: [string, AchievementStateDto], aIndex: number) => {
-                      const points = state.rule?.reward || 0;
+                      const points = state.rule.reward || 0;
                       const icon =
-                        state.rule?.metric === 'streak' ? '🔥' : state.rule?.metric === 'guessTime' ? '⌚' : '🏆';
+                        state.rule.metric === 'streak' ? '🔥' : state.rule.metric === 'guessTime' ? '⌚' : '🏆';
 
                       const tooltipId = `${player.userId}-${aIndex}`;
 

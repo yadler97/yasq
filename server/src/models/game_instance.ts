@@ -136,7 +136,7 @@ export class GameInstance {
     const achSettings = this.settings.achievementBonuses;
 
     if (achSettings?.mode === AchievementBonusMode.MANUAL) {
-      this.activeAchievementBonuses = achSettings.enabledTypes ?? [];
+      this.activeAchievementBonuses = achSettings.enabledTypes;
     } else if (achSettings?.mode === AchievementBonusMode.RANDOM) {
       // Choose `randomCount` uniformly random values across all achievement bonus types
       const shuffled = [...allTypes].sort(() => Math.random() - 0.5);
@@ -681,7 +681,7 @@ export class GameInstance {
       }
 
       // Apply the bonus and its configured reward to all users who hold or share the record
-      if (state.userIds && state.userIds.length > 0) {
+      if (state.userIds.length > 0) {
         const reward = state.rule.reward ?? 0;
 
         for (const userId of state.userIds) {

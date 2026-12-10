@@ -114,7 +114,7 @@ export async function saveLeaderboard(leaderboard: Leaderboard): Promise<void> {
           entryId,
           r.round,
           r.guess ?? 'No guess submitted',
-          r.points ?? 0,
+          r.points,
           r.scoreValue,
           r.isFirst ? 1 : 0, // better-sqlite3 refuses to bind JS booleans
           r.time ?? '30.0'

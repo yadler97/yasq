@@ -83,7 +83,7 @@ export function hash(str: string): number {
 
 export const stringify = (value: unknown, indentation: number = 0): string => {
   try {
-    return JSON.stringify(value, null, indentation) ?? 'undefined';
+    return (JSON.stringify(value, null, indentation) as string | undefined) ?? 'undefined';
   } catch {
     return String(value);
   }
@@ -101,7 +101,7 @@ export function getGameStatus(game: GameInstance) {
     achievementBonusRules: [...game.achievementBonusManager.achievements.values()].map(({ rule }) => rule),
     settings: {
       ...game.settings,
-      enabledJokers: game.settings.enabledJokers ? [...game.settings.enabledJokers] : [],
+      enabledJokers: [...game.settings.enabledJokers],
     },
   } satisfies GameStatus;
 }

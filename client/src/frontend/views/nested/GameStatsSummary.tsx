@@ -67,7 +67,7 @@ export const GameStatsSummary = ({
       <h2>📊 Game Highlights</h2>
       <div className="game-stats-grid">
         {statItems.map((item, index) => {
-          const users = item.users || [];
+          const users = item.users;
           const values = Array.isArray(item.value) ? item.value : [item.value];
 
           const content = (

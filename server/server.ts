@@ -202,7 +202,7 @@ export function setupServer() {
   // Watch for file changes and update cache
   const tracksWatcher = setupFileWatcher(tracksPath, () => {
     try {
-      const previousTracks = cachedTracks ?? [];
+      const previousTracks = cachedTracks;
       cachedTracks = loadTracks(tracksPath);
       socketServer.emit(GameEvent.TRACKS_UPDATED);
 
@@ -223,7 +223,7 @@ export function setupServer() {
 
   const playlistsWatcher = setupFileWatcher(playlistsPath, () => {
     try {
-      const previousPlaylists = cachedPlaylists ?? [];
+      const previousPlaylists = cachedPlaylists;
       cachedPlaylists = loadPlaylists(playlistsPath);
       socketServer.emit(GameEvent.PLAYLISTS_UPDATED);
 

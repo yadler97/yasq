@@ -351,7 +351,7 @@ export const setupHostRoutes = (
     guildId: z.string().trim().nonempty(),
   });
 
-  router.get(`/${INSTANCE_PATH}/guild/:guildId/channels`, fetchGame, async (req, res) => {
+  router.get(`/${INSTANCE_PATH}/guild/:guildId/channels`, async (req, res) => {
     const { guildId } = validateRequest(req, { params: getDiscordChannelsParamsSchema });
     const game = req.game!;
 

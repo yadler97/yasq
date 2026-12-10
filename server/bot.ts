@@ -324,9 +324,7 @@ async function handlePlayCommand(interaction: ChatInputCommandInteraction) {
 
     await handlePlayback(selectInteraction, chosenTrack);
 
-    if (followUpResponse) {
-      await interaction.deleteReply(followUpResponse.id).catch(() => {});
-    }
+    await interaction.deleteReply(followUpResponse.id).catch(() => {});
   });
 
   collector.on('end', async (collected: Collection<string, StringSelectMenuInteraction>) => {

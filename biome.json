@@ -26,7 +26,8 @@
   "linter": {
     "enabled": true,
     "domains": {
-      "playwright": "recommended"
+      "playwright": "recommended",
+      "types": "all"
     },
     "includes": [
       "**",
@@ -54,7 +55,8 @@
         "noExtraBooleanCast": "error",
         "noUselessCatch": "error",
         "noUselessEscapeInRegex": "error",
-        "noUselessTypeConstraint": "error"
+        "noUselessTypeConstraint": "error",
+        "useSimpleNumberKeys": "off"
       },
       "correctness": {
         "noConstAssign": "error",
@@ -203,6 +205,31 @@
     {
       "includes": ["**/*.{js,jsx,ts,tsx}"],
       "javascript": { "globals": ["navigator", "window", "document"] }
+    },
+    {
+      "includes": [
+        "tests/**", "**/*.test.ts"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "noNonNullAssertion": "off"
+          },
+          "suspicious": {
+            "useArraySortCompare": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.tsx"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noUnnecessaryConditions": "off"
+          }
+        }
+      }
     }
   ],
   "assist": { "enabled": true, "actions": { "source": { "organizeImports": "on" } } }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Leaderboard, LeaderboardEntry, RoundResult } from './leaderboard.js';
 
-function makeRound(round: number, points: number | null, isFirst: boolean, time: number | null): RoundResult {
+function makeRound(round: number, points: number, isFirst: boolean, time: number | null): RoundResult {
   return new RoundResult(round, 'guess', points, 1.0, isFirst, time);
 }
 

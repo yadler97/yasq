@@ -51,7 +51,8 @@ type CurvePoint = TimeBonusPoint;
 
 /** A general representation of a data point (either a sample of the curve or a player's time bonus point). */
 type DataPoint =
-  { type: DataPointType.CURVE; item: CurvePoint } | { type: DataPointType.PLAYER; item: PlayerTimeBonusPoint };
+  | { type: DataPointType.CURVE; item: CurvePoint }
+  | { type: DataPointType.PLAYER; item: PlayerTimeBonusPoint };
 
 /**
  * Various constants used throughout the {@link TimeBonusPlot} component to affect
@@ -526,7 +527,7 @@ export const TimeBonusPlot = ({ data, participants, currentPlayer }: TimeBonusPl
   const getPlayerName = (playerGuess: PlayerTimeBonusPoint) => {
     if (playerGuess.playerId === currentPlayerId) return 'You';
     const participant = findUser(participants, playerGuess.playerId);
-    return participant !== null ? getDisplayName(participant) : 'Unknown Player';
+    return getDisplayName(participant);
   };
 
   const getGuessLabel = (guess: PlayerTimeBonusPoint) => {

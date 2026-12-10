@@ -14,6 +14,7 @@ import {
   LogLevel,
   MAX_GUESS_LENGTH,
   type Participant,
+  type RoundResultDto,
   STATIC_FILES_DIR,
   TEMP_FILES_DIR,
   TimeBonus,
@@ -330,7 +331,7 @@ export const setupCommonRoutes = (instances: Record<string, GameInstance>, getTr
 
     res.send({
       round: game.state.round,
-      result: roundResult,
+      result: roundResult satisfies RoundResultDto[],
       summary: roundSummary,
       correctAnswer: game.trackInfo?.track.game,
       trackTitle: game.trackInfo?.track.title,

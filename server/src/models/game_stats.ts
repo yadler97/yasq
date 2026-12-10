@@ -19,7 +19,7 @@ export class GameStats {
     return roundResults.reduce((sum, result) => {
       const basePoints = BASE_POINTS * result.scoreValue;
 
-      const timeBonus = result.awardedBonuses?.find(b => b.type === BonusType.TIME_BONUS);
+      const timeBonus = result.awardedBonuses.find(b => b.type === BonusType.TIME_BONUS);
       if (!timeBonus) return sum + basePoints;
 
       return sum + basePoints + timeBonus.toAbsolute(basePoints);

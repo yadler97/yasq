@@ -128,7 +128,7 @@ export function getReachableTags(
 
     const reachableInCat = baseTracks.filter(track =>
       otherFilters.every(([type, selectedVals]) =>
-        track.tags?.some(t => t.type === type && selectedVals.includes(t.value))
+        track.tags.some(t => t.type === type && selectedVals.includes(t.value))
       )
     );
 

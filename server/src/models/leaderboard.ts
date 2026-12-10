@@ -4,7 +4,7 @@ export class RoundResult {
   constructor(
     public round: number,
     public guess: string | undefined,
-    public points: number | null,
+    public points: number,
     public scoreValue: number,
     public isFirst: boolean,
     public time: number | null,
@@ -150,7 +150,7 @@ export class Leaderboard {
           userId: entry.userId,
           round: round,
           guess: r?.guess ?? undefined,
-          points: r?.points ?? null,
+          points: r?.points ?? 0,
           scoreValue: r?.scoreValue ?? 0.0,
           isFirst: r?.isFirst ?? false,
           time: r?.time ?? null,

@@ -4,6 +4,20 @@ import { GameStats } from './game_stats.js';
 import type { UserRoundResult } from './leaderboard.js';
 import { BonusType, PointsBonus, type TrackInfo } from '@yasq/shared';
 
+function createUserRoundResult(properties: Partial<UserRoundResult>): UserRoundResult {
+  return {
+    userId: 'Unknown',
+    round: 1,
+    guess: undefined,
+    points: 0,
+    scoreValue: 0,
+    isFirst: false,
+    time: null,
+    awardedBonuses: [],
+    ...properties,
+  } satisfies UserRoundResult;
+}
+
 describe('GameStats', () => {
   let stats: GameStats;
   const mockTrackInfo = {} as TrackInfo;
@@ -45,16 +59,16 @@ describe('GameStats', () => {
 
     it('should only count base points if no time bonus found', () => {
       const roundA = [
-        { userId: 'user-1', scoreValue: 1 },
-        { userId: 'user-2', scoreValue: 0.5 },
+        createUserRoundResult({ userId: 'user-1', scoreValue: 1 }),
+        createUserRoundResult({ userId: 'user-2', scoreValue: 0.5 }),
       ] as UserRoundResult[];
       const roundB = [
-        { userId: 'user-1', scoreValue: 1 },
-        { userId: 'user-2', scoreValue: 1 },
+        createUserRoundResult({ userId: 'user-1', scoreValue: 1 }),
+        createUserRoundResult({ userId: 'user-2', scoreValue: 1 }),
       ] as UserRoundResult[];
       const roundC = [
-        { userId: 'user-1', scoreValue: 1 },
-        { userId: 'user-2', scoreValue: 0 },
+        createUserRoundResult({ userId: 'user-1', scoreValue: 1 }),
+        createUserRoundResult({ userId: 'user-2', scoreValue: 0 }),
       ] as UserRoundResult[];
 
       stats.updateBestScoringRound(roundA, mockTrackInfo);
