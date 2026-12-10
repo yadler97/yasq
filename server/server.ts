@@ -1,7 +1,7 @@
-import fs from 'fs';
-import { createServer } from 'http';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import fs from 'node:fs';
+import { createServer } from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
 import express from 'express';
 import MockDate from 'mockdate';

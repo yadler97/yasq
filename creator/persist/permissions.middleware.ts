@@ -1,5 +1,5 @@
-import fs from 'fs';
-import type http from 'http';
+import fs from 'node:fs';
+import type http from 'node:http';
 import type { Connect } from 'vite';
 
 import { paths } from './paths.js';

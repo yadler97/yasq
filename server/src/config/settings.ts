@@ -1,4 +1,4 @@
-import fs from 'fs';
+import fs from 'node:fs';
 import { z } from 'zod';
 
 import type { AchievementBonuses, AppSettings, GameSettings } from '@yasq/shared';

@@ -98,6 +98,10 @@
             "style": "separatedType"
           }
         },
+        "useNodejsImportProtocol": {
+          "level": "error",
+          "fix": "safe"
+        },
         "useArrayLiterals": "error",
         "useAsConstAssertion": "error",
         "noNamespace": "off",

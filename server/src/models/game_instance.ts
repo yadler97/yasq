@@ -1,8 +1,8 @@
+import fs from 'node:fs';
+import fsAsync from 'node:fs/promises';
+import path from 'node:path';
 import { clearTimeout } from 'node:timers';
-import fs from 'fs';
-import fsAsync from 'fs/promises';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import { fileURLToPath } from 'node:url';
 import MersenneTwister from 'mersenne-twister';
 import sharp from 'sharp';
 

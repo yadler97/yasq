@@ -1,4 +1,4 @@
-import path from 'path';
+import path from 'node:path';
 import dotenv from 'dotenv';
 
 import { APP_SOUNDS_DIR, GAME_COVERS_DIR, STATIC_FILES_DIR, TRACK_AUDIO_DIR } from '@yasq/shared';

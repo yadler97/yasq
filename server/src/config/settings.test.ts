@@ -1,4 +1,4 @@
-import fs from 'fs';
+import fs from 'node:fs';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {

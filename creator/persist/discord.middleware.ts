@@ -1,4 +1,4 @@
-import type http from 'http';
+import type http from 'node:http';
 import { Client, Events, GatewayIntentBits } from 'discord.js';
 import type { Connect } from 'vite';
 
