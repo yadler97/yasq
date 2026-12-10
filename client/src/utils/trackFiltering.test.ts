@@ -29,7 +29,7 @@ const mockPlaylists: Playlist[] = [
 describe('getBaseFilteredTracks', () => {
   it('should return an empty array if tracks is null', () => {
     const result = getBaseFilteredTracks(null, [], 'All playlists', '', false);
-    expect(result).toEqual([]);
+    expect(result).toStrictEqual([]);
   });
 
   it('should filter by search term', () => {
@@ -125,7 +125,7 @@ describe('getRandomEligibleTrack', () => {
 describe('getAvailableTagsByType', () => {
   it('should extract unique tags grouped by type from mock data', () => {
     const tags = getAvailableTagsByType(mockTracks);
-    expect(tags).toEqual({
+    expect(tags).toStrictEqual({
       platform: ['Platform A', 'Platform B', 'Platform C'],
       release: ['2024', '2025', '2026'],
     });

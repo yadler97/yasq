@@ -26,7 +26,6 @@
   "linter": {
     "enabled": true,
     "domains": {
-      "playwright": "recommended",
       "types": "all"
     },
     "includes": [
@@ -112,8 +111,6 @@
         "noDuplicateEnumValues": "error",
         "noDuplicateObjectKeys": "error",
         "noDuplicateParameters": "error",
-        "noEmptyBlockStatements": "off",
-        "noExplicitAny": "warn",
         "noExtraNonNullAssertion": "error",
         "noFallthroughSwitchClause": "error",
         "noFunctionAssign": "error",
@@ -130,11 +127,14 @@
         "noUnassignedVariables": "error",
         "noUnsafeDeclarationMerging": "error",
         "noUnsafeNegation": "error",
-        "noUnusedExpressions": "off",
         "noUselessRegexBackrefs": "error",
         "noWith": "error",
         "useGetterReturn": "error",
-        "useNamespaceKeyword": "error"
+        "useNamespaceKeyword": "error",
+        "noExplicitAny": "warn",
+        "noEmptyBlockStatements": "off",
+        "noUnusedExpressions": "off",
+        "noExportsInTest": "off"
       },
       "nursery": {
         "noFloatingPromises": "error",
@@ -215,12 +215,31 @@
         "tests/**", "**/*.test.ts"
       ],
       "linter": {
+        "domains": {
+          "playwright": "all",
+          "test": "recommended"
+        },
         "rules": {
           "style": {
             "noNonNullAssertion": "off"
           },
           "suspicious": {
+            "useExpect": "error",
+            "noConditionalExpect": "error",
+            "noSkippedTests": "info",
             "useArraySortCompare": "off"
+          },
+          "nursery": {
+            "useExpectToHaveBeenCalled": "error",
+            "useSpyOn": "error",
+            "useExpectToStrictEqual": {
+              "level": "error",
+              "fix": "safe"
+            },
+            "noReturnInTest": "error"
+          },
+          "complexity": {
+            "noExcessiveNestedTestSuites": "warn"
           }
         }
       }

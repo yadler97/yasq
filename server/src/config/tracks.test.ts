@@ -50,7 +50,7 @@ describe('loadTrackas', () => {
 
     const result = loadTracks('custom.json');
 
-    expect(result).toEqual([
+    expect(result).toStrictEqual([
       {
         game: 'Game A',
         title: 'Track A',

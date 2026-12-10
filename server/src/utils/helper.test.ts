@@ -39,7 +39,7 @@ describe('validateToken', () => {
 
     const secondResult = await validateToken(token);
     expect(secondResult).toBe('discord_123');
-    expect(mockFetch).toHaveBeenCalledTimes(0);
+    expect(mockFetch).not.toHaveBeenCalled();
 
     // 3. Fetch again after token expired
     vi.advanceTimersByTime(11 * 60 * 1000);
@@ -110,7 +110,7 @@ describe('filterDiscordTextChannels', () => {
   });
 
   it('should handle an empty array gracefully', () => {
-    expect(filterDiscordTextChannels([])).toEqual([]);
+    expect(filterDiscordTextChannels([])).toStrictEqual([]);
   });
 });
 

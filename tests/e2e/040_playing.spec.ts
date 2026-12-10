@@ -57,7 +57,7 @@ test.describe('Host UI', () => {
     expect(
       accessibilityScanResults.violations.length,
       `Accessibility violations found:${formatViolations(accessibilityScanResults.violations)}\n\nSee attached violations file for more details.`
-    ).toEqual(0);
+    ).toStrictEqual(0);
   });
 });
 
@@ -91,7 +91,7 @@ test.describe('Player UI', () => {
       await expect(playingPage.countdownText).toBeVisible();
       await expect(playingPage.countdownText).not.toBeVisible({ timeout: 20_000 });
 
-      await expect.poll(() => playingPage.getRecordedCountdown(), { timeout: 20_000 }).toEqual(['3', '2', '1']);
+      await expect.poll(() => playingPage.getRecordedCountdown(), { timeout: 20_000 }).toStrictEqual(['3', '2', '1']);
 
       await expect(playingPage.countdownOverlay).toBeHidden();
       await expect(playingPage.guessInput).toBeVisible();
@@ -277,7 +277,7 @@ test.describe('Player UI', () => {
       expect(
         accessibilityScanResults.violations.length,
         `Accessibility violations found:${formatViolations(accessibilityScanResults.violations)}\n\nSee attached violations file for more details.`
-      ).toEqual(0);
+      ).toStrictEqual(0);
     });
   });
 });

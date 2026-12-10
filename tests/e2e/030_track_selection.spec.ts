@@ -57,7 +57,7 @@ test.describe('Host UI', () => {
     expect(await trackSelectionPage.trackItems.count()).toBe(1);
 
     // Clear all filters
-    await trackSelectionPage.tagFilterDropdown.filter({ hasText: 'Filters (2)' }).click({ force: true });
+    await trackSelectionPage.tagFilterDropdown.filter({ hasText: 'Filters (2)' }).click();
     await trackSelectionPage.clearFiltersButton.click();
 
     // Verify all tracks are visible again after clearing filters (4)
@@ -97,6 +97,6 @@ test.describe('Host UI', () => {
     expect(
       accessibilityScanResults.violations.length,
       `Accessibility violations found:${formatViolations(accessibilityScanResults.violations)}\n\nSee attached violations file for more details.`
-    ).toEqual(0);
+    ).toStrictEqual(0);
   });
 });

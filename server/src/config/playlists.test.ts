@@ -43,7 +43,7 @@ describe('loadPlaylists', () => {
 
     const result = loadPlaylists('playlists.json');
 
-    expect(result).toEqual(customPlaylists);
+    expect(result).toStrictEqual(customPlaylists);
     expect(debugSpy).toHaveBeenCalledWith("Loading playlists from 'playlists.json'.", LogCategory.SETUP);
   });
 

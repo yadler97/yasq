@@ -348,7 +348,7 @@ describe('useJoker', () => {
 
     expect(response.status).toBe(200);
     expect(body.type).toBe(Joker.OBFUSCATION);
-    expect(body.data.length).toEqual(6);
+    expect(body.data.length).toStrictEqual(6);
   });
 
   it('should return 200 OK when TRIVIA joker is used', async () => {
