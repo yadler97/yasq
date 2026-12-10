@@ -31,18 +31,22 @@ export const useTimeBonusSamples = (): {
           return null;
         }
       })
-    ).then(results => {
-      const newSamplesMap = new Map<TimeBonus, TimeBonusPlotPayload>();
-      for (const result of results) {
-        if (result) {
-          const [bonusType, payload] = result;
-          newSamplesMap.set(bonusType as TimeBonus, payload);
+    )
+      .then(results => {
+        const newSamplesMap = new Map<TimeBonus, TimeBonusPlotPayload>();
+        for (const result of results) {
+          if (result) {
+            const [bonusType, payload] = result;
+            newSamplesMap.set(bonusType as TimeBonus, payload);
+          }
         }
-      }
 
-      samplesCache.value = newSamplesMap;
-      isLoading.value = false;
-    });
+        samplesCache.value = newSamplesMap;
+      })
+      .catch(() => {})
+      .finally(() => {
+        isLoading.value = false;
+      });
   }, []);
 
   return { timeBonusSamples: samplesCache, isLoading };

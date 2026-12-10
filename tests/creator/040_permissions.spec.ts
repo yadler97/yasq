@@ -278,7 +278,7 @@ test.describe('Accessibility', () => {
       .disableRules(['color-contrast', 'page-has-heading-one'])
       .analyze();
 
-    highlightAccessibilityViolations(page, accessibilityScanResults.violations);
+    await highlightAccessibilityViolations(page, accessibilityScanResults.violations);
 
     await testInfo.attach('violations', {
       body: JSON.stringify(accessibilityScanResults.violations, null, 2),
@@ -302,7 +302,7 @@ test.describe('Accessibility', () => {
       .disableRules(['color-contrast', 'page-has-heading-one'])
       .analyze();
 
-    highlightAccessibilityViolations(page, accessibilityScanResults.violations);
+    await highlightAccessibilityViolations(page, accessibilityScanResults.violations);
 
     await testInfo.attach('violations', {
       body: JSON.stringify(accessibilityScanResults.violations, null, 2),

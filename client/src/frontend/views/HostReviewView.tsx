@@ -1,7 +1,7 @@
 import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 
-import { capitalize, getAvatarUrl, getDisplayName } from '@yasq/shared';
+import { capitalize, getAvatarUrl, getDisplayName, LogLevel } from '@yasq/shared';
 import { participants, useBackend } from '@globals';
 
 import { ALL_JOKER_ICONS } from '@components/data/Icons';
@@ -20,13 +20,25 @@ export const HostReviewView = ({ isHost }: { isHost: boolean }) => {
 
   useEffect(() => {
     if (isHost) {
-      backend.getGuesses().then((data: any) => {
-        reviewData.value = data;
-        // Pre-populate corrections with 0 (Wrong) for everyone who guessed
-        const initial: Record<string, number> = {};
-        Object.keys(data.guesses).forEach(uid => (initial[uid] = 0));
-        corrections.value = initial;
-      });
+      backend
+        .getGuesses()
+        .then((data: any) => {
+          reviewData.value = data;
+          // Pre-populate corrections with 0 (Wrong) for everyone who guessed
+          const initial: Record<string, number> = {};
+          Object.keys(data.guesses).forEach(uid => (initial[uid] = 0));
+          corrections.value = initial;
+        })
+        .catch(async reason => {
+          try {
+            await backend.logToServer(
+              LogLevel.ERROR,
+              `Failed to retrieve guesses on HostReviewView! Reason: ${reason}`
+            );
+          } catch (logError) {
+            console.error('Could not log to server:', logError, reason);
+          }
+        });
     }
   }, [isHost]);
 

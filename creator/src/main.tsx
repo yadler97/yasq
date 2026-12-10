@@ -1,5 +1,5 @@
 import { render } from 'preact';
-import { useState, useEffect, useRef, useMemo } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 
 import { type Playlist, type Track } from '@yasq/shared';
 import defaultCover from '../../client/src/assets/default.svg';
@@ -297,9 +297,9 @@ export function App() {
   }, [permissions]);
 
   useEffect(() => {
-    fetchTracks();
-    fetchPlaylists();
-    fetchSettings();
+    void fetchTracks();
+    void fetchPlaylists();
+    void fetchSettings();
     void fetchPermissions().catch(error => {
       setPermissionsError(error instanceof Error ? error.message : 'Failed to load permissions.');
     });
@@ -318,20 +318,20 @@ export function App() {
       if (activeTrack?.audio === tracks[absoluteIndex]?.audio) {
         closePlayer();
       }
-      fetchTracks();
+      void fetchTracks();
     }
   };
 
   const deletePlaylist = async (absoluteIndex: number) => {
     if (!confirm('Are you sure you want to delete this playlist?')) return;
     const res = await fetch(`/api/playlists/${absoluteIndex}`, { method: 'DELETE' });
-    if (res.ok || res.status === 204) fetchPlaylists();
+    if (res.ok || res.status === 204) void fetchPlaylists();
   };
 
   const deletePermission = async (absoluteIndex: number) => {
     if (!confirm('Are you sure you want to delete this permission rule?')) return;
     const res = await fetch(`/api/permissions/${absoluteIndex}`, { method: 'DELETE' });
-    if (res.ok || res.status === 204) fetchPermissions();
+    if (res.ok || res.status === 204) void fetchPermissions();
   };
 
   const currentTracksPage = route.type === 'tracks-list' ? route.page : 1;

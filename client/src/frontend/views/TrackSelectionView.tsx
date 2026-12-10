@@ -1,7 +1,7 @@
 import { computed, signal, useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 
-import { GAME_COVERS_DIR, GameEvent, Playlist } from '@yasq/shared';
+import { GAME_COVERS_DIR, GameEvent, LogLevel, Playlist } from '@yasq/shared';
 import { useBackend } from '@globals';
 
 import { LoadingSpinner } from '@components/data/LoadingSpinner';
@@ -32,13 +32,25 @@ export const TrackSelectionView = ({ isHost }: { isHost: boolean }) => {
   const playlists = useSignal<Playlist[]>([]);
 
   const fetchTracksAndPlaylists = () => {
-    backend.getTrackList().then(data => {
-      tracks.value = data.tracks.map((t: TrackViewModel, i: number) => ({
-        ...t,
-        originalIndex: i,
-      }));
-      playlists.value = data.playlists;
-    });
+    backend
+      .getTrackList()
+      .then(data => {
+        tracks.value = data.tracks.map((t: TrackViewModel, i: number) => ({
+          ...t,
+          originalIndex: i,
+        }));
+        playlists.value = data.playlists;
+      })
+      .catch(async reason => {
+        try {
+          await backend.logToServer(
+            LogLevel.ERROR,
+            `Failed to fetch tracks and playlists on TrackSelectionView! Reason: ${reason}`
+          );
+        } catch (logError) {
+          console.error('Could not log to server:', logError, reason);
+        }
+      });
   };
 
   useEffect(() => {

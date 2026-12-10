@@ -47,7 +47,7 @@ test.describe('Host UI', () => {
       .disableRules(['color-contrast', 'page-has-heading-one'])
       .analyze();
 
-    highlightAccessibilityViolations(page, accessibilityScanResults.violations);
+    await highlightAccessibilityViolations(page, accessibilityScanResults.violations);
 
     await testInfo.attach('violations', {
       body: JSON.stringify(accessibilityScanResults.violations, null, 2),
@@ -156,7 +156,7 @@ test.describe('Player UI', () => {
       await expect(playingPage.hintContainer).toBeVisible();
       const validChars = /^[a-zA-Z0-9_\s\-!:'?]+$/;
       const text = await playingPage.hintContainer.innerText();
-      await expect(text).toMatch(validChars);
+      expect(text).toMatch(validChars);
     });
 
     test('should display trivia hint when using trivia joker', async ({ playingPage }) => {
@@ -267,7 +267,7 @@ test.describe('Player UI', () => {
         .disableRules(['color-contrast', 'page-has-heading-one'])
         .analyze();
 
-      highlightAccessibilityViolations(page, accessibilityScanResults.violations);
+      await highlightAccessibilityViolations(page, accessibilityScanResults.violations);
 
       await testInfo.attach('violations', {
         body: JSON.stringify(accessibilityScanResults.violations, null, 2),

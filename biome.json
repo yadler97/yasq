@@ -135,6 +135,10 @@
         "noWith": "error",
         "useGetterReturn": "error",
         "useNamespaceKeyword": "error"
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noUselessAwait": "error"
       }
     }
   },

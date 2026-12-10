@@ -20,7 +20,7 @@ export function InviteButton() {
       }
     }
 
-    checkPermissions();
+    void checkPermissions();
   }, []);
 
   const buttonElement = (

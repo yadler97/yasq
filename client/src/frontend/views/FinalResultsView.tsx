@@ -34,38 +34,41 @@ export const FinalResultsView = ({ isHost }: { isHost: boolean }) => {
     audioPlayer.currentTime = 0;
     audioPlayer.src = '';
 
-    backend.getFinalResults().then((data: FinalResultsResponse) => {
-      if (!viewIsActive) return;
-
-      leaderboard.value = data.leaderboard.map((player: any) => ({
-        ...player,
-        achievementBonuses: new Map(player.achievementBonuses || []),
-      }));
-      gameStats.value = data.gameStats;
-      achievements.value = data.achievementBonuses;
-      setCanExport(data.canExport);
-
-      // Preserve explicit 'null' values but replace missing properties (undefined) with the default tracks
-      const { jingleUrl = DEFAULT_RESULTS_JINGLE, loopUrl = DEFAULT_RESULTS_LOOP } = data.music ?? {};
-
-      playResultsLoopTrack = () => {
+    backend
+      .getFinalResults()
+      .then((data: FinalResultsResponse) => {
         if (!viewIsActive) return;
-        audioPlayer.currentTime = 0;
-        audioPlayer.src = UrlToAudioSource(loopUrl);
-        audioPlayer.loop = true;
-        void audioPlayer.play();
-      };
 
-      if (jingleUrl) {
-        audioPlayer.src = UrlToAudioSource(jingleUrl);
-        audioPlayer.loop = false;
-        void audioPlayer.play();
+        leaderboard.value = data.leaderboard.map((player: any) => ({
+          ...player,
+          achievementBonuses: new Map(player.achievementBonuses || []),
+        }));
+        gameStats.value = data.gameStats;
+        achievements.value = data.achievementBonuses;
+        setCanExport(data.canExport);
 
-        audioPlayer.addEventListener('ended', playResultsLoopTrack);
-      } else {
-        playResultsLoopTrack();
-      }
-    });
+        // Preserve explicit 'null' values but replace missing properties (undefined) with the default tracks
+        const { jingleUrl = DEFAULT_RESULTS_JINGLE, loopUrl = DEFAULT_RESULTS_LOOP } = data.music ?? {};
+
+        playResultsLoopTrack = () => {
+          if (!viewIsActive) return;
+          audioPlayer.currentTime = 0;
+          audioPlayer.src = UrlToAudioSource(loopUrl);
+          audioPlayer.loop = true;
+          void audioPlayer.play();
+        };
+
+        if (jingleUrl) {
+          audioPlayer.src = UrlToAudioSource(jingleUrl);
+          audioPlayer.loop = false;
+          void audioPlayer.play();
+
+          audioPlayer.addEventListener('ended', playResultsLoopTrack);
+        } else {
+          playResultsLoopTrack();
+        }
+      })
+      .catch(() => {});
 
     // Clean-up on component unmount
     return () => {
@@ -106,7 +109,10 @@ export const FinalResultsView = ({ isHost }: { isHost: boolean }) => {
   useEffect(() => {
     if (!isHost) return;
 
-    backend.getDiscordChannels(discordSdk.guildId!).then((data: any) => setChannels(data));
+    backend
+      .getDiscordChannels(discordSdk.guildId!)
+      .then((data: any) => setChannels(data))
+      .catch(() => setChannels([]));
   }, [isHost]);
 
   const playersExcludingHost = participants.value.filter(p => p.id !== gameStatus.value.hostId);

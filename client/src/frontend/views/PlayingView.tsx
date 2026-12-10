@@ -147,9 +147,21 @@ export const PlayingView = ({ isHost }: { isHost: boolean }) => {
 
   useEffect(() => {
     if (isHost) return;
-    backend.getAvailableJokers().then(data => {
-      availableJokers.value = data.available;
-    });
+    backend
+      .getAvailableJokers()
+      .then(data => {
+        availableJokers.value = data.available;
+      })
+      .catch(async reason => {
+        try {
+          await backend.logToServer(
+            LogLevel.ERROR,
+            `Failed to fetch available jokers on PlayingView! Reason: ${reason}`
+          );
+        } catch (logError) {
+          console.error('Could not log to server:', logError, reason);
+        }
+      });
   }, [gameStatus.value.state.round, isHost]);
 
   const handleJokerUsage = async (jokerType: Joker, targetId?: string) => {
