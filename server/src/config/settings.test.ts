@@ -1,5 +1,5 @@
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import fs from 'fs';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   AchievementBonusAggregate,
@@ -16,8 +16,8 @@ import {
   TimeBonus,
 } from '@yasq/shared';
 
-import { LogCategory, logger } from '../utils/logger.js';
 import { setServerRootDir } from '../utils/helper.js';
+import { LogCategory, logger } from '../utils/logger.js';
 import { getAppSettings, getGameSettings, loadSettingsConfig } from './settings.js';
 
 vi.mock('fs');

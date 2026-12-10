@@ -75,7 +75,7 @@
   },
   "lint-staged": {
     "*": [
-      "biome check --no-errors-on-unmatched --assist-enabled=false --write"
+      "biome check --no-errors-on-unmatched --write"
     ]
   },
   "allowScripts": {

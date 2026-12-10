@@ -2,6 +2,7 @@ import { Signal, useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 
 import { AchievementBonuses, AchievementBonusMode, AchievementBonusRule, DEFAULT_RANDOM_COUNT } from '@yasq/shared';
+
 import { RadioGroup } from '@components/controls/RadioGroup';
 
 type PanelMode = 'off' | AchievementBonusMode;

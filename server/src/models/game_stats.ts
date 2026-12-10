@@ -1,5 +1,6 @@
-import type { UserRoundResult } from './leaderboard.js';
 import { BASE_POINTS, BonusType, type TrackInfo } from '@yasq/shared';
+
+import type { UserRoundResult } from './leaderboard.js';
 
 export interface RoundStats {
   roundResults: UserRoundResult[];

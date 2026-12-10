@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 
 import { type Playlist, type Track } from '@yasq/shared';
+
 import defaultCover from '../../../client/src/assets/default.svg';
 
 interface PlaylistListProps {

@@ -1,10 +1,10 @@
 import type { NextFunction, Request, Response } from 'express';
+import { z } from 'zod';
 
-import { validateToken } from '../src/utils/helper.js';
 import type { GameInstance } from '../src/models/game_instance.js';
+import { validateToken } from '../src/utils/helper.js';
 import { LogCategory, logger } from '../src/utils/logger.js';
 import { ApiError } from './errors.js';
-import { z } from 'zod';
 
 declare global {
   namespace Express {

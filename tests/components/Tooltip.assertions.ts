@@ -1,4 +1,5 @@
 import { expect as baseExpect, type Locator, MatcherReturnType } from '@playwright/test';
+
 import { MatchError } from '../utils/types';
 
 /** Default maximum tooltip width in px (default of `maxWidthPx` in WithTooltip) */

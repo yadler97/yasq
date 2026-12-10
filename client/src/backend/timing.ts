@@ -1,5 +1,6 @@
-import { emitGameEvent, socketConnected } from './connections';
 import { GameEvent } from '@yasq/shared';
+
+import { emitGameEvent, socketConnected } from './connections';
 
 let serverClockOffset = 0; // (Server Time - Client Time) in milliseconds
 let latency = 0; // One-way communication delay to server in milliseconds

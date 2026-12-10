@@ -1,6 +1,7 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 
+import { audioPlayer, gameStatus, isMac, participants, useBackend } from '@globals';
 import {
   capitalize,
   getAvatarUrl,
@@ -13,17 +14,16 @@ import {
   RoundTimings,
   Tag,
 } from '@yasq/shared';
-import { audioPlayer, gameStatus, isMac, participants, useBackend } from '@globals';
 
-import { ALL_JOKER_ICONS } from '@components/data/Icons';
-import { NonDraggableImg } from '@components/data/NonDraggableImg';
 import { DiscordAvatar } from '@components/data/DiscordAvatar';
-import { TooltipDiv, WithTooltip } from '@components/layout/Tooltip';
+import { ALL_JOKER_ICONS } from '@components/data/Icons';
 import { LoadingSpinner } from '@components/data/LoadingSpinner';
+import { NonDraggableImg } from '@components/data/NonDraggableImg';
+import { TooltipDiv, WithTooltip } from '@components/layout/Tooltip';
 
-import { useKeyboardShortcut } from '../hooks/useKeyboardShortcut';
 import { getSyncedServerTime } from '../../backend/timing';
 import { findUser, getActionKeyLabel, UrlToAudioSource } from '../../utils/helper';
+import { useKeyboardShortcut } from '../hooks/useKeyboardShortcut';
 
 type SubmitFunction = (guess: string) => Promise<void>;
 

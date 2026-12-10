@@ -1,9 +1,9 @@
-import express, { type Router } from 'express';
-import path from 'path';
 import fs from 'fs';
+import path from 'path';
 import { fileURLToPath } from 'url';
+import express, { type Router } from 'express';
+import { z } from 'zod';
 
-import type { GameInstance } from '../src/models/game_instance.js';
 import {
   APP_SOUNDS_DIR,
   deserializeError,
@@ -21,16 +21,16 @@ import {
   type TimeBonusSummary,
   type Track,
 } from '@yasq/shared';
-import { userDataCache } from '../src/utils/helper.js';
-import { generateResultsImage, isPlaywrightExecutableInstalled } from '../src/ssr/export_results.js';
-import { LogCategory, type LogContext, logger } from '../src/utils/logger.js';
-import { exchangeCodeForToken } from '../src/utils/discord.js';
-import { generateSampleTimeBonusSummary, SAMPLE_PARTICIPANTS } from '../src/utils/samples.js';
 
-import { authenticateUser, createFetchGameMiddleware, defineSchema, validateRequest } from './middleware.js';
-import { ApiError } from './errors.js';
-import { z } from 'zod';
 import { getAppSettings } from '../src/config/settings.js';
+import type { GameInstance } from '../src/models/game_instance.js';
+import { generateResultsImage, isPlaywrightExecutableInstalled } from '../src/ssr/export_results.js';
+import { exchangeCodeForToken } from '../src/utils/discord.js';
+import { userDataCache } from '../src/utils/helper.js';
+import { LogCategory, type LogContext, logger } from '../src/utils/logger.js';
+import { generateSampleTimeBonusSummary, SAMPLE_PARTICIPANTS } from '../src/utils/samples.js';
+import { ApiError } from './errors.js';
+import { authenticateUser, createFetchGameMiddleware, defineSchema, validateRequest } from './middleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

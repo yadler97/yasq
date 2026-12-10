@@ -1,4 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
+
+import type { TrackInfo } from '@yasq/shared';
+
 import {
   AchievementBonusAggregate,
   AchievementBonusFilter,
@@ -8,7 +11,6 @@ import {
   type AchievementRule,
 } from './achievement_bonus.js';
 import type { UserRoundResult } from './leaderboard.js';
-import type { TrackInfo } from '@yasq/shared';
 
 const SAMPLE_TRACK = {
   url: '',

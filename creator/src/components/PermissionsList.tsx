@@ -1,8 +1,8 @@
 import { useState } from 'preact/hooks';
 
 import { type Track } from '@yasq/shared';
-import defaultCover from '../../../client/src/assets/default.svg';
 
+import defaultCover from '../../../client/src/assets/default.svg';
 import type { DiscordUser, PermissionRule } from '../types';
 
 interface PermissionsListProps {

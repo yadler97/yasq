@@ -1,24 +1,24 @@
-import { render } from 'preact';
 import { signal } from '@preact/signals';
+import { render } from 'preact';
 
-import { GamePhase } from '@yasq/shared';
 import { backend, BackendContext, discordSdk, gameStatus, isMac, participants } from '@globals';
+import { GamePhase } from '@yasq/shared';
 
+import { FinalResultsView } from '@views/FinalResultsView';
+import { HostReviewView } from '@views/HostReviewView';
+import { LobbyView } from '@views/LobbyView';
+import { PlayingView } from '@views/PlayingView';
+import { RoundResultsView } from '@views/RoundResultsView';
+import { SetupView } from '@views/SetupView';
+import { TrackSelectionView } from '@views/TrackSelectionView';
+import { GameSettings } from '@views/nested/GameSettings';
 import { HowToPlay } from '@views/nested/HowToPlay';
 import { UserSettings } from '@views/nested/UserSettings';
-import { SetupView } from '@views/SetupView';
-import { LobbyView } from '@views/LobbyView';
-import { TrackSelectionView } from '@views/TrackSelectionView';
-import { PlayingView } from '@views/PlayingView';
-import { HostReviewView } from '@views/HostReviewView';
-import { RoundResultsView } from '@views/RoundResultsView';
-import { FinalResultsView } from '@views/FinalResultsView';
-import { GameSettings } from '@views/nested/GameSettings';
 
+import { LoadingState } from '@components/data/LoadingSpinner';
 import { GameHeader, isGameSettingsOpen, isHowToPlayOpen, isUserSettingsOpen } from '@components/layout/GameHeader';
 import { Modal } from '@components/layout/Modal';
 import { Sidebar } from '@components/layout/Sidebar';
-import { LoadingState } from '@components/data/LoadingSpinner';
 
 import { authenticateWithDiscord, establishServerConnection, syncParticipants } from './backend/connections';
 import { useKeyboardShortcut } from './frontend/hooks/useKeyboardShortcut';

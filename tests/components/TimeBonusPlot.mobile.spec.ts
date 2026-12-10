@@ -1,4 +1,5 @@
 import { test } from '@playwright/test';
+
 import { expect } from './TimeBonusPlot.assertions';
 import { TimeBonusPlotComponent } from './TimeBonusPlot.object';
 

@@ -1,16 +1,17 @@
-import * as PreactCompat from 'preact/compat';
-import { chromium } from 'playwright';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { chromium } from 'playwright';
+import * as PreactCompat from 'preact/compat';
 import { renderToString } from 'preact-render-to-string';
 
 import type { Participant } from '@yasq/shared';
-import type { Leaderboard } from '../models/leaderboard.js';
-import { LogCategory, logger } from '../utils/logger.js';
-import type { GameStats } from '../models/game_stats.js';
+
 import type { AchievementBonusManager } from '../models/achievement_bonus.js';
+import type { GameStats } from '../models/game_stats.js';
+import type { Leaderboard } from '../models/leaderboard.js';
 import { enrichParticipantsWithGuildNicknames } from '../utils/discord.js';
+import { LogCategory, logger } from '../utils/logger.js';
 
 globalThis.React = PreactCompat;
 

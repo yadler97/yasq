@@ -1,24 +1,11 @@
-import express from 'express';
-import dotenv from 'dotenv';
-import path from 'path';
 import fs from 'fs';
-import { fileURLToPath } from 'url';
 import { createServer } from 'http';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import dotenv from 'dotenv';
+import express from 'express';
 import MockDate from 'mockdate';
 
-import { setupCommonRoutes } from './routes/commonRoutes.js';
-import { setupHostRoutes } from './routes/hostRoutes.js';
-import { handleErrors, handleNotFound } from './routes/errors.js';
-import { setMockState, setupMockRoutes } from './routes/mockRoutes.js';
-import { GameInstance } from './src/models/game_instance.js';
-import {
-  broadcastGameStatus,
-  getDataSourceDir,
-  getFilePath,
-  isMockMode,
-  setServerRootDir,
-  setupTempDir,
-} from './src/utils/helper.js';
 import {
   API_ROOT,
   APP_SOUNDS_DIR,
@@ -33,13 +20,27 @@ import {
   type Track,
   TRACK_AUDIO_DIR,
 } from '@yasq/shared';
+
+import { setupCommonRoutes } from './routes/commonRoutes.js';
+import { handleErrors, handleNotFound } from './routes/errors.js';
+import { setupHostRoutes } from './routes/hostRoutes.js';
+import { setMockState, setupMockRoutes } from './routes/mockRoutes.js';
 import { loadPermissions } from './src/config/permissions.js';
+import { loadPlaylists } from './src/config/playlists.js';
 import { loadSettingsConfig } from './src/config/settings.js';
-import { setupWebsocketServer } from './src/socket_server.js';
-import { LogCategory, logger } from './src/utils/logger.js';
 import { loadTracks } from './src/config/tracks.js';
 import type { ValidationError } from './src/config/validate_config.js';
-import { loadPlaylists } from './src/config/playlists.js';
+import { GameInstance } from './src/models/game_instance.js';
+import { setupWebsocketServer } from './src/socket_server.js';
+import {
+  broadcastGameStatus,
+  getDataSourceDir,
+  getFilePath,
+  isMockMode,
+  setServerRootDir,
+  setupTempDir,
+} from './src/utils/helper.js';
+import { LogCategory, logger } from './src/utils/logger.js';
 
 dotenv.config({ path: '../.env' });
 

@@ -1,5 +1,5 @@
-import { useState } from 'preact/hooks';
 import { useSignal } from '@preact/signals';
+import { useState } from 'preact/hooks';
 
 import { Modal } from '@components/layout/Modal';
 

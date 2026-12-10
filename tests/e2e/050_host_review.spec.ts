@@ -1,8 +1,10 @@
-import { expect, test } from './test_setup.js';
 import AxeBuilder from '@axe-core/playwright';
-import sessionData from '../../mock_data/fixtures/host_review.json';
+
 import { Joker } from '@yasq/shared';
+
+import sessionData from '../../mock_data/fixtures/host_review.json';
 import { formatViolations, highlightAccessibilityViolations } from '../utils/accessibility.js';
+import { expect, test } from './test_setup.js';
 
 test.use({
   sessionConfig: {

@@ -1,5 +1,3 @@
-import { expect, test } from './test_setup.js';
-import { EXPECTED_TIME_BONUS_LABELS, toBonusPercent } from '../utils/helper.js';
 import {
   AchievementBonusMode,
   DEFAULT_ENABLED_JOKERS,
@@ -14,6 +12,9 @@ import {
   StreakBonusMultiplier,
   TimeBonus,
 } from '@yasq/shared';
+
+import { EXPECTED_TIME_BONUS_LABELS, toBonusPercent } from '../utils/helper.js';
+import { expect, test } from './test_setup.js';
 
 test.use({
   sessionConfig: {

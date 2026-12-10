@@ -1,5 +1,6 @@
-import type { Playlist, Track } from '@yasq/shared';
 import { useEffect, useState } from 'preact/hooks';
+
+import type { Playlist, Track } from '@yasq/shared';
 
 interface PlaylistFormProps {
   isEditing: boolean;

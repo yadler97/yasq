@@ -1,13 +1,14 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useState } from 'preact/hooks';
 
-import { AchievementStateDto, FinalResultsResponse, GameStatsDto, LeaderboardEntryDto } from '@yasq/shared';
 import { audioPlayer, discordSdk, gameStatus, participants, useBackend } from '@globals';
+import { AchievementStateDto, FinalResultsResponse, GameStatsDto, LeaderboardEntryDto } from '@yasq/shared';
 
-import { Leaderboard } from '@views/nested/Leaderboard';
-import { LoadingSpinner } from '@components/data/LoadingSpinner';
 import { GameStatsSummary } from '@views/nested/GameStatsSummary';
+import { Leaderboard } from '@views/nested/Leaderboard';
+
 import { ReadyButton } from '@components/controls/ReadyButton';
+import { LoadingSpinner } from '@components/data/LoadingSpinner';
 
 import { UrlToAudioSource } from '../../utils/helper';
 

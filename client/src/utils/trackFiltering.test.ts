@@ -1,4 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
+
+import { Playlist } from '@yasq/shared';
+import mockTracksData from '@mock/tracks.json';
+
+import { TrackViewModel } from '../common/types';
 import {
   getAvailableTagsByType,
   getBaseFilteredTracks,
@@ -6,9 +11,6 @@ import {
   getRandomEligibleTrack,
   getReachableTags,
 } from './trackFiltering';
-import { TrackViewModel } from '../common/types';
-import mockTracksData from '@mock/tracks.json';
-import { Playlist } from '@yasq/shared';
 
 // Map the raw JSON data to satisfy the `Track` interface by adding default values for optional/required runtime fields
 const mockTracks: TrackViewModel[] = (mockTracksData as Omit<TrackViewModel, 'played' | 'originalIndex'>[]).map(

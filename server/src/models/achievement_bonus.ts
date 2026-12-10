@@ -1,4 +1,3 @@
-import type { UserRoundResult } from './leaderboard.js';
 import {
   AchievementBonusAggregate,
   AchievementBonusFilter,
@@ -8,7 +7,9 @@ import {
   DEFAULT_ACHIEVEMENT_BONUS_RULES,
   type TrackInfo,
 } from '@yasq/shared';
+
 import { getAppSettings } from '../config/settings.js';
+import type { UserRoundResult } from './leaderboard.js';
 
 export {
   AchievementBonusAggregate,

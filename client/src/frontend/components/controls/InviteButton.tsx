@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'preact/hooks';
 import { Permissions, PermissionUtils } from '@discord/embedded-app-sdk';
+import { useEffect, useState } from 'preact/hooks';
 
 import { discordSdk } from '@globals';
+
 import { WithTooltip } from '@components/layout/Tooltip';
 
 export function InviteButton() {

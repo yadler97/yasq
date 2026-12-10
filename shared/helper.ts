@@ -1,5 +1,5 @@
-import type { Participant } from './types.js';
 import { Fallible } from './payloads';
+import type { Participant } from './types.js';
 
 export function success<T extends object>(data: T): Fallible<T> {
   return { ok: true, ...data };

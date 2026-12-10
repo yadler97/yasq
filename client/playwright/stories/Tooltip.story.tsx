@@ -1,5 +1,5 @@
-import { useRef, useState } from 'preact/hooks';
 import { ComponentChildren, TargetedKeyboardEvent } from 'preact';
+import { useRef, useState } from 'preact/hooks';
 
 import { Placement, TooltipBoundaryContext, TooltipDiv, WithTooltip } from '@components/layout/Tooltip';
 

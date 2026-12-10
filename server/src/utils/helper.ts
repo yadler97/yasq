@@ -1,11 +1,10 @@
-import type { Server } from 'socket.io';
+import { execSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { type APIChannel, type APITextChannel, ChannelType } from 'discord-api-types/v10';
-import { execSync } from 'child_process';
 import type { Request } from 'express';
+import type { Server } from 'socket.io';
 
-import type { GameInstance } from '../models/game_instance.js';
 import {
   GameEvent,
   type GameStatus,
@@ -16,6 +15,8 @@ import {
   TEMP_FILES_DIR,
   UI_UPDATES_DELAY_IN_E2E,
 } from '@yasq/shared';
+
+import type { GameInstance } from '../models/game_instance.js';
 import { getDiscordUser } from './discord.js';
 import { LogCategory, logger } from './logger.js';
 

@@ -1,14 +1,15 @@
 import express, { type Router } from 'express';
+import { z } from 'zod';
 
+import { INSTANCE_PATH } from '@yasq/shared';
+
+import { AchievementBonusManager } from '../src/models/achievement_bonus.js';
 import { GameInstance } from '../src/models/game_instance.js';
 import { Leaderboard } from '../src/models/leaderboard.js';
-import { LogCategory, logger } from '../src/utils/logger.js';
-import { INSTANCE_PATH } from '@yasq/shared';
-import { createFetchGameMiddleware, defineSchema, validateRequest } from './middleware.js';
-import { ApiError } from './errors.js';
-import { AchievementBonusManager } from '../src/models/achievement_bonus.js';
 import { userDataCache } from '../src/utils/helper.js';
-import { z } from 'zod';
+import { LogCategory, logger } from '../src/utils/logger.js';
+import { ApiError } from './errors.js';
+import { createFetchGameMiddleware, defineSchema, validateRequest } from './middleware.js';
 
 export const setupMockRoutes = (
   instances: Record<string, GameInstance>,

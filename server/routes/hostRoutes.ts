@@ -1,10 +1,10 @@
-import express, { type Router } from 'express';
-import path from 'path';
 import fs from 'fs';
+import path from 'path';
 import { fileURLToPath } from 'url';
 import type { APIChannel } from 'discord-api-types/v10';
+import express, { type Router } from 'express';
+import { z } from 'zod';
 
-import type { GameInstance } from '../src/models/game_instance.js';
 import {
   AchievementBonusMode,
   FirstBonusMultiplier,
@@ -21,16 +21,16 @@ import {
   TimeBonus,
   type Track,
 } from '@yasq/shared';
-import { filterDiscordTextChannels, getCachedDisplayName, userDataCache } from '../src/utils/helper.js';
-import { isAllowed } from '../src/config/permissions.js';
-import { generateResultsImage } from '../src/ssr/export_results.js';
-import { LogCategory, logger } from '../src/utils/logger.js';
-import { getChannelsForGuild, postResultsToChannel } from '../src/utils/discord.js';
-import { getConfiguredAchievementBonusRules } from '../src/models/achievement_bonus.js';
 
-import { authenticateUser, createFetchGameMiddleware, defineSchema, isHost, validateRequest } from './middleware.js';
+import { isAllowed } from '../src/config/permissions.js';
+import { getConfiguredAchievementBonusRules } from '../src/models/achievement_bonus.js';
+import type { GameInstance } from '../src/models/game_instance.js';
+import { generateResultsImage } from '../src/ssr/export_results.js';
+import { getChannelsForGuild, postResultsToChannel } from '../src/utils/discord.js';
+import { filterDiscordTextChannels, getCachedDisplayName, userDataCache } from '../src/utils/helper.js';
+import { LogCategory, logger } from '../src/utils/logger.js';
 import { ApiError } from './errors.js';
-import { z } from 'zod';
+import { authenticateUser, createFetchGameMiddleware, defineSchema, isHost, validateRequest } from './middleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);

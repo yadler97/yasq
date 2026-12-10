@@ -1,5 +1,5 @@
-import type { Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import type { Page } from '@playwright/test';
 
 import { formatViolations, highlightAccessibilityViolations } from '../utils/accessibility.js';
 import { expect, test } from './test_setup.js';

@@ -255,5 +255,33 @@
       }
     }
   ],
-  "assist": { "enabled": true, "actions": { "source": { "organizeImports": "on" } } }
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              [":NODE:", ":BUN:"],
+              [":PACKAGE:", ":PACKAGE_WITH_PROTOCOL:", "!@yasq/**", "!@globals", "!@mock", "!@mock/**", "!@views/**", "!@components/**"],
+              ":BLANK_LINE:",
+              "@globals",
+              "@yasq/**",
+              ["@mock", "@mock/**"],
+              ":BLANK_LINE:",
+              ["@views/**", "!@views/nested/**"],
+              "@views/nested/**",
+              ":BLANK_LINE:",
+              "@components/**",
+              ":BLANK_LINE:",
+              [":ALIAS:", ":PATH:"],
+              ":BLANK_LINE:",
+              ":STYLE:"
+            ]
+          }
+        }
+      }
+    }
+  }
 }

@@ -1,6 +1,6 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ChannelType } from 'discord-api-types/v10';
 import { execSync } from 'child_process';
+import { ChannelType } from 'discord-api-types/v10';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { filterDiscordTextChannels, getAudioDuration, invalidateToken, validateToken } from './helper.js';
 

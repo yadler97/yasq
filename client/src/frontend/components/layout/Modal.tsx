@@ -1,5 +1,5 @@
-import { ComponentChildren, CSSProperties, TargetedKeyboardEvent, TargetedMouseEvent } from 'preact';
 import { Signal } from '@preact/signals';
+import { ComponentChildren, CSSProperties, TargetedKeyboardEvent, TargetedMouseEvent } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 
 import { CrossIcon } from '@components/data/Icons';

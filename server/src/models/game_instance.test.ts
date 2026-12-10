@@ -1,6 +1,6 @@
-import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import path from 'path';
 import fs from 'fs';
+import path from 'path';
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
   BASE_POINTS,
@@ -27,11 +27,11 @@ import {
   type TrackInfo,
 } from '@yasq/shared';
 
-import { GameInstance, UserGuess } from './game_instance.js';
-import { LeaderboardEntry } from './leaderboard.js';
 import { saveLeaderboard } from '../db.js';
 import { setServerRootDir, setupTempDir } from '../utils/helper.js';
 import { logger } from '../utils/logger.js';
+import { GameInstance, UserGuess } from './game_instance.js';
+import { LeaderboardEntry } from './leaderboard.js';
 
 const HOST = 'host_123';
 const INSTANCE_ID = 'mock_instance';

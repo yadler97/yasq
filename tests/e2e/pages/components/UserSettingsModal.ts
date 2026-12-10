@@ -1,4 +1,5 @@
 import { Locator, Page } from '@playwright/test';
+
 import { BaseModal } from './BaseModal';
 
 export enum Preference {

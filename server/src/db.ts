@@ -1,11 +1,11 @@
 import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-
 import Database from 'better-sqlite3';
 import dotenv from 'dotenv';
 
-import type { Leaderboard } from './models/leaderboard.js';
 import { DATABASE_DIR } from '@yasq/shared';
+
+import type { Leaderboard } from './models/leaderboard.js';
 import { LogCategory, logger } from './utils/logger.js';
 
 dotenv.config({ path: '../.env' });

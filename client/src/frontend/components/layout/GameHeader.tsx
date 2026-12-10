@@ -1,7 +1,7 @@
 import { signal } from '@preact/signals';
 
-import { GamePhase, IN_GAME_PHASES } from '@yasq/shared';
 import { gameStatus } from '@globals';
+import { GamePhase, IN_GAME_PHASES } from '@yasq/shared';
 
 import { Placement, WithTooltip } from '@components/layout/Tooltip';
 

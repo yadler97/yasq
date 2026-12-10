@@ -10,8 +10,8 @@
  * the file.
  */
 
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { memo } from 'preact/compat';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 
 import {
   getAvatarUrl,
@@ -24,8 +24,8 @@ import {
   TimeBonusSummary,
 } from '@yasq/shared';
 
-import { WithTooltip } from '@components/layout/Tooltip';
 import { ZoomLens } from '@components/data/Icons';
+import { WithTooltip } from '@components/layout/Tooltip';
 
 import { binarySearchClosestItem, findUser, getPointerX } from '../../../utils/helper';
 import { useRovingTabIndex } from '../../hooks/useRovingTabIndex';

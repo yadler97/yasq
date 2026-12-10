@@ -6,8 +6,8 @@ import {
   type Participant,
 } from '@yasq/shared';
 
-import { RoundBubblesGroup } from '@components/data/RoundBubble';
 import { DiscordAvatar } from '@components/data/DiscordAvatar';
+import { RoundBubblesGroup } from '@components/data/RoundBubble';
 import { TooltipDiv } from '@components/layout/Tooltip';
 
 import { findUser } from '../../../utils/helper';

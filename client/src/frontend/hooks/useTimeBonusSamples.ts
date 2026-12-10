@@ -1,8 +1,9 @@
 import { Signal, useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 
-import { TimeBonus } from '@yasq/shared';
 import { useBackend } from '@globals';
+import { TimeBonus } from '@yasq/shared';
+
 import { TimeBonusPlotPayload } from '../../backend/apiFacade';
 
 /**

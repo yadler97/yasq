@@ -1,6 +1,7 @@
 import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 
+import { gameStatus, participants, useBackend } from '@globals';
 import {
   capitalize,
   Fallible,
@@ -11,17 +12,16 @@ import {
   RoundResultDto,
   Tag,
 } from '@yasq/shared';
-import { gameStatus, participants, useBackend } from '@globals';
 
+import { ReadyButton } from '@components/controls/ReadyButton';
+import { DiscordAvatar } from '@components/data/DiscordAvatar';
+import { LoadingSpinner } from '@components/data/LoadingSpinner';
 import { NonDraggableImg } from '@components/data/NonDraggableImg';
-import { RoundBubblesGroup } from '@components/data/RoundBubble';
 import { PointsCalculationTable } from '@components/data/PointsCalculationTable';
 import { RollingNumber } from '@components/data/RollingNumber';
-import { DiscordAvatar } from '@components/data/DiscordAvatar';
+import { RoundBubblesGroup } from '@components/data/RoundBubble';
 import { TimeBonusPlot } from '@components/data/TimeBonusPlot';
-import { ReadyButton } from '@components/controls/ReadyButton';
 import { TooltipDiv } from '@components/layout/Tooltip';
-import { LoadingSpinner } from '@components/data/LoadingSpinner';
 
 import { findUser } from '../../utils/helper';
 import { alwaysShowScoreDetails } from '../../utils/preferences';

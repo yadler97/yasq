@@ -1,4 +1,6 @@
-import dotenv from 'dotenv';
+import fs from 'fs';
+import path from 'path';
+import type { AudioPlayer } from '@discordjs/voice';
 import {
   ActionRowBuilder,
   AttachmentBuilder,
@@ -14,14 +16,12 @@ import {
   StringSelectMenuInteraction,
   TextChannel,
 } from 'discord.js';
-import type { AudioPlayer } from '@discordjs/voice';
-import path from 'path';
-import fs from 'fs';
+import dotenv from 'dotenv';
 
 import { capitalize, GAME_COVERS_DIR, getDisplayName, type Playlist, type Track, TRACK_AUDIO_DIR } from '@yasq/shared';
 
-import { getPlayerRank, getTopLifetimePlayers, initDatabase } from './src/db.js';
 import { isAllowed } from './src/config/permissions.js';
+import { getPlayerRank, getTopLifetimePlayers, initDatabase } from './src/db.js';
 import { getAudioDuration, getFilePath } from './src/utils/helper.js';
 import { LogCategory, logger } from './src/utils/logger.js';
 

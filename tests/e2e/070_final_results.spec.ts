@@ -1,10 +1,10 @@
-import { expect, test } from './test_setup.js';
-import AxeBuilder from '@axe-core/playwright';
-import sessionData from '../../mock_data/fixtures/final_results.json';
-
 import * as crypto from 'crypto';
+import AxeBuilder from '@axe-core/playwright';
 import sharp from 'sharp';
+
+import sessionData from '../../mock_data/fixtures/final_results.json';
 import { formatViolations, highlightAccessibilityViolations } from '../utils/accessibility.js';
+import { expect, test } from './test_setup.js';
 
 test.describe('Host UI', () => {
   test.use({

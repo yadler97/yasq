@@ -1,11 +1,11 @@
 import { useSignal } from '@preact/signals';
 
-import { AchievementBonusMode, capitalize, Joker } from '@yasq/shared';
 import { gameStatus } from '@globals';
+import { AchievementBonusMode, capitalize, Joker } from '@yasq/shared';
 
 import { ALL_JOKER_ICONS, InfoIcon } from '@components/data/Icons';
-import { Modal } from '@components/layout/Modal';
 import { TimeBonusPlot } from '@components/data/TimeBonusPlot';
+import { Modal } from '@components/layout/Modal';
 import { TooltipDiv, WithTooltip } from '@components/layout/Tooltip';
 
 import { PLAYER_TIME_BONUS_LABELS } from '../../../common/constants';

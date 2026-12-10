@@ -1,5 +1,6 @@
-import type { Tag, Track } from '@yasq/shared';
 import { useEffect, useMemo, useState } from 'preact/hooks';
+
+import type { Tag, Track } from '@yasq/shared';
 
 interface TrackFormProps {
   isEditing: boolean;

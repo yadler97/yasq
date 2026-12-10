@@ -1,4 +1,3 @@
-import { expect, test } from './test_setup.js';
 import {
   AchievementBonusMode,
   FirstBonusMultiplier,
@@ -7,8 +6,10 @@ import {
   StreakBonusMultiplier,
   TimeBonus,
 } from '@yasq/shared';
+
 import { EXPECTED_TIME_BONUS_LABELS, toBonusPercent } from '../utils/helper';
 import { Preference } from './pages/components/UserSettingsModal';
+import { expect, test } from './test_setup.js';
 
 test.describe('Home', () => {
   test.use({

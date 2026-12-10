@@ -1,7 +1,8 @@
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Server } from 'http';
 import { AddressInfo } from 'net';
+import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { LogCategory, logger } from '@yasq/server/src/utils/logger';
 import {
   AchievementBonusMode,
   AchievementBonusType,
@@ -21,11 +22,10 @@ import {
 
 import { AuthenticationResult, BackendApiFacade } from '../../client/src/backend/apiFacade';
 import { setupServer } from '../../server';
-import { TestBackendApi, TestGameState } from '../utils/testApi';
-import { exchangeCodeForToken, getDiscordUser } from '../../server/src/utils/discord';
-import { LogCategory, logger } from '@yasq/server/src/utils/logger';
 import { getAppSettings } from '../../server/src/config/settings';
+import { exchangeCodeForToken, getDiscordUser } from '../../server/src/utils/discord';
 import { Player } from '../utils/helper';
+import { TestBackendApi, TestGameState } from '../utils/testApi';
 
 vi.mock('../../server/src/config/settings', async importOriginal => ({
   ...(await importOriginal()),

@@ -1,4 +1,3 @@
-import dotenv from 'dotenv';
 import {
   ApplicationCommandOptionType,
   ApplicationCommandType,
@@ -6,6 +5,8 @@ import {
   REST,
   Routes,
 } from 'discord.js';
+import dotenv from 'dotenv';
+
 import { LogCategory, logger } from './src/utils/logger.js';
 
 dotenv.config({ path: '../.env' });

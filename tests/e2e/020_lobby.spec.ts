@@ -1,7 +1,9 @@
-import { GamePhase } from '@yasq/shared';
-import { expect, test } from './test_setup.js';
 import AxeBuilder from '@axe-core/playwright';
+
+import { GamePhase } from '@yasq/shared';
+
 import { formatViolations, highlightAccessibilityViolations } from '../utils/accessibility.js';
+import { expect, test } from './test_setup.js';
 
 test.describe('Host UI', () => {
   test.use({

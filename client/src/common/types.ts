@@ -2,8 +2,9 @@
  * Types used exclusively in the presentation layer to store data within a view.
  */
 
-import { Joker, Tag, TimeBonus } from '@yasq/shared';
 import { CSSProperties } from 'preact';
+
+import { Joker, Tag, TimeBonus } from '@yasq/shared';
 
 /** Extension of the {@link TimeBonus} enum for selection in the UI */
 export const OptionalTimeBonus = {

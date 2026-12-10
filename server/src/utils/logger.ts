@@ -1,4 +1,5 @@
 import { LogLevel } from '@yasq/shared';
+
 import { getCachedDisplayName } from './helper.js';
 
 const RED_COLOR = '\x1b[31m';

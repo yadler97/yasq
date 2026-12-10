@@ -1,8 +1,9 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { BonusType, PointsBonus, type TrackInfo } from '@yasq/shared';
+
 import { GameStats } from './game_stats.js';
 import type { UserRoundResult } from './leaderboard.js';
-import { BonusType, PointsBonus, type TrackInfo } from '@yasq/shared';
 
 function createUserRoundResult(properties: Partial<UserRoundResult>): UserRoundResult {
   return {

@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 
+import { BackendContext } from '@globals';
 import {
   MAX_TIME_MULTIPLIER,
   MIN_TIME_MULTIPLIER,
@@ -9,7 +10,6 @@ import {
   type TimeBonusPoint,
   type TimeBonusSummary,
 } from '@yasq/shared';
-import { BackendContext } from '@globals';
 
 import { TimeBonusPlot } from '@components/data/TimeBonusPlot';
 

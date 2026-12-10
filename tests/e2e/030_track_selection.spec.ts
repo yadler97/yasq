@@ -1,7 +1,8 @@
-import { expect, test } from './test_setup.js';
 import AxeBuilder from '@axe-core/playwright';
+
 import sessionData from '../../mock_data/fixtures/track_selection.json';
 import { formatViolations, highlightAccessibilityViolations } from '../utils/accessibility.js';
+import { expect, test } from './test_setup.js';
 
 test.use({
   sessionConfig: {

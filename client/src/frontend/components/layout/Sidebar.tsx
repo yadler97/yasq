@@ -1,13 +1,13 @@
 import { useSignal } from '@preact/signals';
 
-import { DEFAULT_VOLUME_SLIDER_VAL, getAvatarUrl, getDisplayName, MAX_VOLUME } from '@yasq/shared';
 import { gainNode, gameStatus, isMac, participants, volume } from '@globals';
+import { DEFAULT_VOLUME_SLIDER_VAL, getAvatarUrl, getDisplayName, MAX_VOLUME } from '@yasq/shared';
 
-import { WithTooltip } from '@components/layout/Tooltip';
 import { DiscordAvatar } from '@components/data/DiscordAvatar';
+import { WithTooltip } from '@components/layout/Tooltip';
 
-import { useKeyboardShortcut } from '../../hooks/useKeyboardShortcut';
 import { getActionKeyLabel, getStreakTier } from '../../../utils/helper';
+import { useKeyboardShortcut } from '../../hooks/useKeyboardShortcut';
 
 export const Sidebar = () => {
   const mutedVolume = useSignal<number | null>(null);

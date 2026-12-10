@@ -1,5 +1,3 @@
-import { expect, test } from './test_setup.js';
-import { EXPECTED_TIME_BONUS_LABELS, toBonusPercent } from '../utils/helper.js';
 import {
   FirstBonusMultiplier,
   GamePhase,
@@ -8,6 +6,9 @@ import {
   StreakBonusMultiplier,
   TimeBonus,
 } from '@yasq/shared';
+
+import { EXPECTED_TIME_BONUS_LABELS, toBonusPercent } from '../utils/helper.js';
+import { expect, test } from './test_setup.js';
 
 const CUSTOM_SETTINGS = {
   rounds: 14,

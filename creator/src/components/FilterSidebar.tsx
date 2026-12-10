@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'preact/hooks';
 
 import type { Track } from '@yasq/shared';
+
 import type { PermissionRule } from '../types';
 
 interface FilterSidebarProps {

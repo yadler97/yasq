@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 
 import { BackendContext, gameStatus } from '@globals';
+
 import { ReadyButton } from '@components/controls/ReadyButton';
 
 import { defaultReadyState } from '../../src/utils/preferences';

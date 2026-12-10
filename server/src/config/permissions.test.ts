@@ -1,5 +1,5 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
 import fs from 'fs';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { isAllowed, loadPermissions } from './permissions.js';
 import { ValidationError } from './validate_config.js';

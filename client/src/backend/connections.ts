@@ -2,8 +2,9 @@ import { Events } from '@discord/embedded-app-sdk';
 import { Signal, signal } from '@preact/signals';
 import { io, Socket } from 'socket.io-client';
 
-import { GameEvent, Participant, TGameEvent } from '@yasq/shared';
 import { AbstractDiscordSdk, ApiCache, gameStatus, participants } from '@globals';
+import { GameEvent, Participant, TGameEvent } from '@yasq/shared';
+
 import { withTimeout } from '../utils/helper';
 import { AuthenticationResult, BackendApiFacade } from './apiFacade';
 import { syncClockWithServer } from './timing';

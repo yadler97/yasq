@@ -1,6 +1,7 @@
-import { GamePhase, GameSettings, Joker, Playback, TEST_PREFIX } from '@yasq/shared';
-import { Player } from './helper';
 import { AuthenticationResult, BackendApiFacade } from '@yasq/client/src/backend/apiFacade';
+import { GamePhase, GameSettings, Joker, Playback, TEST_PREFIX } from '@yasq/shared';
+
+import { Player } from './helper';
 
 export interface TestGameState {
   phase: GamePhase | string;

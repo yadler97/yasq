@@ -1,8 +1,9 @@
-import { describe, expect, it } from 'vitest';
 import type { Request } from 'express';
+import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { defineSchema, SanitizationMode, type UntypedObject, validateRequest } from './middleware.js';
+
 import { ApiError } from './errors.js';
+import { defineSchema, SanitizationMode, type UntypedObject, validateRequest } from './middleware.js';
 
 interface MockRequestOptions {
   body?: UntypedObject;

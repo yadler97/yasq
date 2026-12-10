@@ -1,14 +1,14 @@
 import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 
-import { capitalize, getAvatarUrl, getDisplayName, LogLevel } from '@yasq/shared';
 import { participants, useBackend } from '@globals';
+import { capitalize, getAvatarUrl, getDisplayName, LogLevel } from '@yasq/shared';
 
-import { ALL_JOKER_ICONS } from '@components/data/Icons';
-import { DiscordAvatar } from '@components/data/DiscordAvatar';
-import { TooltipDiv } from '@components/layout/Tooltip';
-import { LoadingSpinner } from '@components/data/LoadingSpinner';
 import { RadioGroup } from '@components/controls/RadioGroup';
+import { DiscordAvatar } from '@components/data/DiscordAvatar';
+import { ALL_JOKER_ICONS } from '@components/data/Icons';
+import { LoadingSpinner } from '@components/data/LoadingSpinner';
+import { TooltipDiv } from '@components/layout/Tooltip';
 
 import { ReviewDataViewModel } from '../../common/types';
 import { findUser } from '../../utils/helper';

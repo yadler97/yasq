@@ -1,3 +1,4 @@
+import { AbstractDiscordSdk } from '@globals';
 import {
   API_ROOT,
   BonusType,
@@ -16,7 +17,6 @@ import {
   TimeBonus,
   TimeBonusSummary,
 } from '@yasq/shared';
-import { AbstractDiscordSdk } from '@globals';
 
 // Note: Do NOT change the property names to camelCase! This needs to match the naming of discord's authentication response payload.
 export interface AuthenticationResult {

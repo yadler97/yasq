@@ -2,17 +2,16 @@ import { render } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 
 import { type Playlist, type Track } from '@yasq/shared';
-import defaultCover from '../../client/src/assets/default.svg';
 
-import { TrackList } from './components/TrackList';
-import { TrackForm } from './components/TrackForm';
-import { PlaylistList } from './components/PlaylistList';
-import { PlaylistForm } from './components/PlaylistForm';
-import { SettingsForm } from './components/SettingsForm';
+import defaultCover from '../../client/src/assets/default.svg';
+import { FilterSidebar } from './components/FilterSidebar';
 import { PermissionsForm } from './components/PermissionsForm';
 import { PermissionsList } from './components/PermissionsList';
-import { FilterSidebar } from './components/FilterSidebar';
-
+import { PlaylistForm } from './components/PlaylistForm';
+import { PlaylistList } from './components/PlaylistList';
+import { SettingsForm } from './components/SettingsForm';
+import { TrackForm } from './components/TrackForm';
+import { TrackList } from './components/TrackList';
 import type { DiscordUser, PermissionRule } from './types';
 
 import './style.css';

@@ -1,4 +1,5 @@
-import { expect, test } from './test_setup.js';
+import AxeBuilder from '@axe-core/playwright';
+
 import {
   AchievementBonusMode,
   DEFAULT_ENABLED_JOKERS,
@@ -10,8 +11,9 @@ import {
   GamePhase,
   Joker,
 } from '@yasq/shared';
-import AxeBuilder from '@axe-core/playwright';
+
 import { formatViolations, highlightAccessibilityViolations } from '../utils/accessibility.js';
+import { expect, test } from './test_setup.js';
 
 test.use({
   sessionConfig: {
