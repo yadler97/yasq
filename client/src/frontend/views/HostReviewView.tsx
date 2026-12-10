@@ -10,7 +10,7 @@ import { ALL_JOKER_ICONS } from '@components/data/Icons';
 import { LoadingSpinner } from '@components/data/LoadingSpinner';
 import { TooltipDiv } from '@components/layout/Tooltip';
 
-import { ReviewDataViewModel } from '../../common/types';
+import type { ReviewDataViewModel } from '../../common/types';
 import { findUser } from '../../utils/helper';
 
 export const HostReviewView = ({ isHost }: { isHost: boolean }) => {

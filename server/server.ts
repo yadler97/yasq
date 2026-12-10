@@ -6,18 +6,17 @@ import dotenv from 'dotenv';
 import express from 'express';
 import MockDate from 'mockdate';
 
+import type { Playlist, Track } from '@yasq/shared';
 import {
   API_ROOT,
   APP_SOUNDS_DIR,
   GAME_COVERS_DIR,
   GameEvent,
   HOST_PREFIX,
-  type Playlist,
   SAMPLE_DATA_DIR,
   STATIC_FILES_DIR,
   TEMP_FILES_DIR,
   TEST_PREFIX,
-  type Track,
   TRACK_AUDIO_DIR,
 } from '@yasq/shared';
 
@@ -30,7 +29,7 @@ import { loadPlaylists } from './src/config/playlists.js';
 import { loadSettingsConfig } from './src/config/settings.js';
 import { loadTracks } from './src/config/tracks.js';
 import type { ValidationError } from './src/config/validate_config.js';
-import { GameInstance } from './src/models/game_instance.js';
+import type { GameInstance } from './src/models/game_instance.js';
 import { setupWebsocketServer } from './src/socket_server.js';
 import {
   broadcastGameStatus,

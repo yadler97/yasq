@@ -1,10 +1,11 @@
-import { Signal, useSignal } from '@preact/signals';
+import type { Signal } from '@preact/signals';
+import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 
 import { useBackend } from '@globals';
 import { TimeBonus } from '@yasq/shared';
 
-import { TimeBonusPlotPayload } from '../../backend/apiFacade';
+import type { TimeBonusPlotPayload } from '../../backend/apiFacade';
 
 /**
  * Fetch and cache sample data to display in a {@link TimeBonusPlot} for each variant of {@link TimeBonus}.

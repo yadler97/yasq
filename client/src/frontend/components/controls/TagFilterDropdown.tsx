@@ -1,4 +1,5 @@
-import { Signal, useSignal } from '@preact/signals';
+import type { Signal } from '@preact/signals';
+import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 
 export const TagFilterDropdown = ({

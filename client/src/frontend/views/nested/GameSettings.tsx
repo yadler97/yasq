@@ -1,7 +1,8 @@
 import { useSignal } from '@preact/signals';
 
 import { gameStatus } from '@globals';
-import { AchievementBonusMode, capitalize, Joker } from '@yasq/shared';
+import type { Joker } from '@yasq/shared';
+import { AchievementBonusMode, capitalize } from '@yasq/shared';
 
 import { ALL_JOKER_ICONS, InfoIcon } from '@components/data/Icons';
 import { TimeBonusPlot } from '@components/data/TimeBonusPlot';
@@ -9,7 +10,8 @@ import { Modal } from '@components/layout/Modal';
 import { TooltipDiv, WithTooltip } from '@components/layout/Tooltip';
 
 import { PLAYER_TIME_BONUS_LABELS } from '../../../common/constants';
-import { OptionalTimeBonus, TOptionalTimeBonus } from '../../../common/types';
+import type { TOptionalTimeBonus } from '../../../common/types';
+import { OptionalTimeBonus } from '../../../common/types';
 import { formatBonusMultiplier } from '../../../utils/helper';
 import { useRovingTabIndex } from '../../hooks/useRovingTabIndex';
 import { useTimeBonusSamples } from '../../hooks/useTimeBonusSamples';

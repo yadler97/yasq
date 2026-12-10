@@ -1,25 +1,22 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import express, { type Router } from 'express';
+import type { Router } from 'express';
+import express from 'express';
 import { z } from 'zod';
 
+import type { JokerHintDto, Participant, RoundResultDto, TimeBonusSummary, Track } from '@yasq/shared';
 import {
   APP_SOUNDS_DIR,
   deserializeError,
   GamePhase,
   INSTANCE_PATH,
   Joker,
-  type JokerHintDto,
   LogLevel,
   MAX_GUESS_LENGTH,
-  type Participant,
-  type RoundResultDto,
   STATIC_FILES_DIR,
   TEMP_FILES_DIR,
   TimeBonus,
-  type TimeBonusSummary,
-  type Track,
 } from '@yasq/shared';
 
 import { getAppSettings } from '../src/config/settings.js';
@@ -27,7 +24,8 @@ import type { GameInstance } from '../src/models/game_instance.js';
 import { generateResultsImage, isPlaywrightExecutableInstalled } from '../src/ssr/export_results.js';
 import { exchangeCodeForToken } from '../src/utils/discord.js';
 import { userDataCache } from '../src/utils/helper.js';
-import { LogCategory, type LogContext, logger } from '../src/utils/logger.js';
+import type { LogContext } from '../src/utils/logger.js';
+import { LogCategory, logger } from '../src/utils/logger.js';
 import { generateSampleTimeBonusSummary, SAMPLE_PARTICIPANTS } from '../src/utils/samples.js';
 import { ApiError } from './errors.js';
 import { authenticateUser, createFetchGameMiddleware, defineSchema, validateRequest } from './middleware.js';

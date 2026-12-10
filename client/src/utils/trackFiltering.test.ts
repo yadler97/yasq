@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { Playlist } from '@yasq/shared';
+import type { Playlist } from '@yasq/shared';
 import mockTracksData from '@mock/tracks.json';
 
-import { TrackViewModel } from '../common/types';
+import type { TrackViewModel } from '../common/types';
 import {
   getAvailableTagsByType,
   getBaseFilteredTracks,

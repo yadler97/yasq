@@ -1,5 +1,5 @@
+import type { AchievementBonusMode } from '@yasq/shared';
 import {
-  AchievementBonusMode,
   DEFAULT_ENABLED_JOKERS,
   DEFAULT_FIRST_BONUS_MULTIPLIER,
   DEFAULT_MAX_GUESS_TIME,

@@ -86,10 +86,18 @@
         "useYield": "error"
       },
       "performance": {
-        "noDelete": "error"
+        "noDelete": "error",
+        "noDynamicNamespaceImportAccess": "error"
       },
       "style": {
         "noCommonJs": "error",
+        "useImportsFirst": "error",
+        "useImportType": {
+          "level": "error",
+          "options": {
+            "style": "separatedType"
+          }
+        },
         "useArrayLiterals": "error",
         "useAsConstAssertion": "error",
         "noNamespace": "off",

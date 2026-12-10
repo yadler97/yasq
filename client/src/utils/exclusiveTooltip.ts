@@ -1,5 +1,5 @@
 import { effect, signal } from '@preact/signals';
-import { ComponentChildren } from 'preact';
+import type { ComponentChildren } from 'preact';
 
 import { isMobileSize } from './helper';
 

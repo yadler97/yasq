@@ -1,33 +1,27 @@
 import fs from 'fs';
 import { z } from 'zod';
 
+import type { AchievementBonuses, AppSettings, GameSettings } from '@yasq/shared';
 import {
   AchievementBonusAggregate,
-  type AchievementBonuses,
   AchievementBonusFilter,
   AchievementBonusGoal,
   AchievementBonusMetric,
   AchievementBonusMode,
   APP_SOUNDS_DIR,
-  type AppSettings,
   DEFAULT_ACHIEVEMENT_BONUS_RULES,
   DEFAULT_APP_SETTINGS,
   DEFAULT_GAME_SETTINGS,
   DEFAULT_SETTINGS,
   FirstBonusMultiplier,
-  GameSettings,
   Joker,
   StreakBonusMultiplier,
   TimeBonus,
 } from '@yasq/shared';
 
 import { LogCategory, logger } from '../utils/logger.js';
-import {
-  fileExistsAtValidLocation,
-  formatPropertyValidationIssue,
-  type PropertyValidationIssue,
-  resolveProperty,
-} from './validate_config.js';
+import type { PropertyValidationIssue } from './validate_config.js';
+import { fileExistsAtValidLocation, formatPropertyValidationIssue, resolveProperty } from './validate_config.js';
 
 let issues: PropertyValidationIssue[] = [];
 let userDefinedGameSettings: GameSettings<Set<Joker>> | null = null;

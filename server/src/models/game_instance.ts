@@ -6,6 +6,20 @@ import { fileURLToPath } from 'url';
 import MersenneTwister from 'mersenne-twister';
 import sharp from 'sharp';
 
+import type {
+  GameSettings,
+  GlimpseHint,
+  MultipleChoiceHint,
+  ObfuscationHint,
+  Playback,
+  PlayerTimeBonusPoint,
+  SpyHint,
+  TimeBonusPoint,
+  TimeBonusSummary,
+  Track,
+  TrackInfo,
+  TriviaHint,
+} from '@yasq/shared';
 import {
   AchievementBonusMode,
   BASE_POINTS,
@@ -13,29 +27,17 @@ import {
   EXPONENTIAL_DECAY_INTENSITY,
   GAME_COVERS_DIR,
   GamePhase,
-  GameSettings,
   GLIMPSE_BLUR_INTENSITY,
-  type GlimpseHint,
   Joker,
   MAX_TIME_MULTIPLIER,
   MIN_TIME_MULTIPLIER,
-  type MultipleChoiceHint,
-  type ObfuscationHint,
-  type Playback,
-  type PlayerTimeBonusPoint,
   PointsBonus,
   RoundTimings,
-  type SpyHint,
   STATIC_FILES_DIR,
   TEMP_FILES_DIR,
   TIME_BONUS_SAMPLES,
   TimeBonus,
-  type TimeBonusPoint,
-  type TimeBonusSummary,
-  type Track,
   TRACK_AUDIO_DIR,
-  type TrackInfo,
-  type TriviaHint,
 } from '@yasq/shared';
 
 import { getGameSettings } from '../config/settings.js';

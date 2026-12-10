@@ -1,8 +1,9 @@
 import fs from 'fs';
-import http from 'http';
-import { Connect } from 'vite';
+import type http from 'http';
+import type { Connect } from 'vite';
 
-import { type AppSettings, DEFAULT_SETTINGS, GameSettings, Joker } from '@yasq/shared';
+import type { AppSettings, GameSettings, Joker } from '@yasq/shared';
+import { DEFAULT_SETTINGS } from '@yasq/shared';
 
 import { paths } from './paths.js';
 

@@ -1,8 +1,9 @@
-import { expect, test as base } from '@playwright/test';
+import { test as base, expect } from '@playwright/test';
 
 import { BackendApiFacade } from '@yasq/client/src/backend/apiFacade';
 
-import { generatePlayers, Player } from '../utils/helper';
+import type { Player } from '../utils/helper';
+import { generatePlayers } from '../utils/helper';
 import { TestBackendApi } from '../utils/testApi';
 import { GameSettingsModal } from './pages/components/GameSettingsModal';
 import { Header } from './pages/components/Header';

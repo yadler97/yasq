@@ -3,13 +3,12 @@ import { test } from '@playwright/test';
 import { MAX_TIME_MULTIPLIER, MIN_TIME_MULTIPLIER, TimeBonus } from '@yasq/shared';
 
 import { expect } from './TimeBonusPlot.assertions';
+import type { ExpectedGuess, TimeRange } from './TimeBonusPlot.object';
 import {
-  ExpectedGuess,
   findIsolatedMarker,
   PLAYER_SNAP_THRESHOLD,
   readHookSamples,
   TimeBonusPlotComponent,
-  TimeRange,
   unzoomedRange,
 } from './TimeBonusPlot.object';
 

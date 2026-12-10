@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { Participant } from '@yasq/shared';
+import type { Participant } from '@yasq/shared';
 
 import {
   binarySearchClosestItem,

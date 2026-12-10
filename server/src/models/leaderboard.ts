@@ -1,4 +1,4 @@
-import { type PointsBonus, type TimeBonusSummary } from '@yasq/shared';
+import type { PointsBonus, TimeBonusSummary } from '@yasq/shared';
 
 export class RoundResult {
   constructor(

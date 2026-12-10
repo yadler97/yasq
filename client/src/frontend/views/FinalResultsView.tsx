@@ -2,7 +2,7 @@ import { useSignal } from '@preact/signals';
 import { useEffect, useState } from 'preact/hooks';
 
 import { audioPlayer, discordSdk, gameStatus, participants, useBackend } from '@globals';
-import { AchievementStateDto, FinalResultsResponse, GameStatsDto, LeaderboardEntryDto } from '@yasq/shared';
+import type { AchievementStateDto, FinalResultsResponse, GameStatsDto, LeaderboardEntryDto } from '@yasq/shared';
 
 import { GameStatsSummary } from '@views/nested/GameStatsSummary';
 import { Leaderboard } from '@views/nested/Leaderboard';

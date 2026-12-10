@@ -1,12 +1,12 @@
 import { useRef, useState } from 'preact/hooks';
 
+import type { AchievementBonusRule } from '@yasq/shared';
 import {
   AchievementBonusAggregate,
   AchievementBonusFilter,
   AchievementBonusGoal,
   AchievementBonusMetric,
   AchievementBonusMode,
-  type AchievementBonusRule,
   capitalize,
   DEFAULT_ACHIEVEMENT_BONUS_RULES,
   FirstBonusMultiplier,

@@ -1,7 +1,7 @@
 import { render } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 
-import { type Playlist, type Track } from '@yasq/shared';
+import type { Playlist, Track } from '@yasq/shared';
 
 import defaultCover from '../../client/src/assets/default.svg';
 import { FilterSidebar } from './components/FilterSidebar';

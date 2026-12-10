@@ -1,24 +1,27 @@
 import fs from 'fs';
 import path from 'path';
 import type { AudioPlayer } from '@discordjs/voice';
+import type {
+  ChatInputCommandInteraction,
+  Collection,
+  GuildMember,
+  MessageComponentInteraction,
+  StringSelectMenuInteraction,
+} from 'discord.js';
 import {
   ActionRowBuilder,
   AttachmentBuilder,
-  ChatInputCommandInteraction,
   Client,
-  Collection,
   EmbedBuilder,
   GatewayIntentBits,
-  GuildMember,
-  MessageComponentInteraction,
   MessageFlags,
   StringSelectMenuBuilder,
-  StringSelectMenuInteraction,
   TextChannel,
 } from 'discord.js';
 import dotenv from 'dotenv';
 
-import { capitalize, GAME_COVERS_DIR, getDisplayName, type Playlist, type Track, TRACK_AUDIO_DIR } from '@yasq/shared';
+import type { Playlist, Track } from '@yasq/shared';
+import { capitalize, GAME_COVERS_DIR, getDisplayName, TRACK_AUDIO_DIR } from '@yasq/shared';
 
 import { isAllowed } from './src/config/permissions.js';
 import { getPlayerRank, getTopLifetimePlayers, initDatabase } from './src/db.js';

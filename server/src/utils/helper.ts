@@ -1,15 +1,15 @@
 import { execSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
-import { type APIChannel, type APITextChannel, ChannelType } from 'discord-api-types/v10';
+import type { APIChannel, APITextChannel } from 'discord-api-types/v10';
+import { ChannelType } from 'discord-api-types/v10';
 import type { Request } from 'express';
 import type { Server } from 'socket.io';
 
+import type { GameStatus, Participant } from '@yasq/shared';
 import {
   GameEvent,
-  type GameStatus,
   getDisplayName,
-  type Participant,
   SAMPLE_DATA_DIR,
   STATIC_FILES_DIR,
   TEMP_FILES_DIR,

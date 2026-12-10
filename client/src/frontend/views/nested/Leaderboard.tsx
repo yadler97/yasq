@@ -1,10 +1,5 @@
-import {
-  AchievementStateDto,
-  getAvatarUrl,
-  getDisplayName,
-  type LeaderboardEntryDto,
-  type Participant,
-} from '@yasq/shared';
+import type { AchievementStateDto, LeaderboardEntryDto, Participant } from '@yasq/shared';
+import { getAvatarUrl, getDisplayName } from '@yasq/shared';
 
 import { DiscordAvatar } from '@components/data/DiscordAvatar';
 import { RoundBubblesGroup } from '@components/data/RoundBubble';

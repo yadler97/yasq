@@ -1,6 +1,6 @@
 import { TimeBonus } from '@yasq/shared';
 
-import { TOptionalTimeBonus } from './types';
+import type { TOptionalTimeBonus } from './types';
 
 export const PLAYER_TIME_BONUS_LABELS: Record<TOptionalTimeBonus, string> = {
   [TimeBonus.LINEAR]: '⏳ Steady Pace',

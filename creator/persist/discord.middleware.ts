@@ -1,8 +1,9 @@
-import http from 'http';
+import type http from 'http';
 import { Client, Events, GatewayIntentBits } from 'discord.js';
-import { Connect } from 'vite';
+import type { Connect } from 'vite';
 
-import { getAvatarUrl, Participant } from '@yasq/shared';
+import type { Participant } from '@yasq/shared';
+import { getAvatarUrl } from '@yasq/shared';
 
 interface DiscordGuildSummary {
   id: string;

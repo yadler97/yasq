@@ -1,22 +1,18 @@
-import { AbstractDiscordSdk } from '@globals';
-import {
-  API_ROOT,
+import type { AbstractDiscordSdk } from '@globals';
+import type {
   BonusType,
   Fallible,
   FinalResultsResponse,
   GameSettings,
-  HOST_PREFIX,
   Joker,
   LogLevel,
   Participant,
-  PointsBonus,
   RoundDataDto,
   RoundResultDto,
-  serializeError,
-  success,
   TimeBonus,
   TimeBonusSummary,
 } from '@yasq/shared';
+import { API_ROOT, HOST_PREFIX, PointsBonus, serializeError, success } from '@yasq/shared';
 
 // Note: Do NOT change the property names to camelCase! This needs to match the naming of discord's authentication response payload.
 export interface AuthenticationResult {

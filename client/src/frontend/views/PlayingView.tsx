@@ -2,17 +2,15 @@ import { useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 
 import { audioPlayer, gameStatus, isMac, participants, useBackend } from '@globals';
+import type { JokerHintDto, Playback, Tag } from '@yasq/shared';
 import {
   capitalize,
   getAvatarUrl,
   getDisplayName,
   Joker,
-  JokerHintDto,
   LogLevel,
   MAX_GUESS_LENGTH,
-  Playback,
   RoundTimings,
-  Tag,
 } from '@yasq/shared';
 
 import { DiscordAvatar } from '@components/data/DiscordAvatar';

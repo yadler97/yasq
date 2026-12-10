@@ -1,4 +1,4 @@
-import { JSHandle, Locator, Page } from '@playwright/test';
+import type { JSHandle, Locator, Page } from '@playwright/test';
 
 import { BasePage } from './BasePage';
 

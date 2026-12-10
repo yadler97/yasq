@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import type { Playback, StreakBonusMultiplier, Tag, Track, TrackInfo } from '@yasq/shared';
 import {
   BASE_POINTS,
   BonusType,
@@ -14,17 +15,12 @@ import {
   Joker,
   MAX_TIME_MULTIPLIER,
   MIN_TIME_MULTIPLIER,
-  type Playback,
   RoundTimings,
   SAMPLE_DATA_DIR,
   STATIC_FILES_DIR,
-  StreakBonusMultiplier,
-  type Tag,
   TEMP_FILES_DIR,
   TimeBonus,
-  type Track,
   TRACK_AUDIO_DIR,
-  type TrackInfo,
 } from '@yasq/shared';
 
 import { saveLeaderboard } from '../db.js';

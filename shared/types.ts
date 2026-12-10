@@ -2,10 +2,17 @@
  * Shared types used across the client and server component as the main data model.
  */
 
-import {
-  type AchievementBonuses,
-  type AchievementBonusRule,
+import type {
+  AchievementBonuses,
+  AchievementBonusRule,
   BonusType,
+  FirstBonusMultiplier,
+  GamePhase,
+  Joker,
+  StreakBonusMultiplier,
+  TimeBonus,
+} from './index.js';
+import {
   DEFAULT_ACHIEVEMENT_BONUSES,
   DEFAULT_ENABLED_JOKERS,
   DEFAULT_FIRST_BONUS_MULTIPLIER,
@@ -13,11 +20,6 @@ import {
   DEFAULT_ROUNDS,
   DEFAULT_STREAK_BONUS_MULTIPLIER,
   DEFAULT_TIME_BONUS,
-  FirstBonusMultiplier,
-  GamePhase,
-  Joker,
-  StreakBonusMultiplier,
-  TimeBonus,
 } from './index.js';
 
 export interface Participant {

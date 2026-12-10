@@ -1,6 +1,6 @@
-import { Playlist } from '@yasq/shared';
+import type { Playlist } from '@yasq/shared';
 
-import { TrackViewModel } from '../common/types';
+import type { TrackViewModel } from '../common/types';
 
 export type SortOption = 'Default Order' | 'A-Z' | 'Z-A';
 

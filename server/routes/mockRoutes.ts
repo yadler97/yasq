@@ -1,4 +1,5 @@
-import express, { type Router } from 'express';
+import type { Router } from 'express';
+import express from 'express';
 import { z } from 'zod';
 
 import { INSTANCE_PATH } from '@yasq/shared';

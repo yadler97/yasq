@@ -3,7 +3,8 @@ import { signal } from '@preact/signals';
 import { createContext } from 'preact';
 import { useContext } from 'preact/hooks';
 
-import { DEFAULT_VOLUME_SLIDER_VAL, GamePhase, GameSettings, GameStatus, MAX_VOLUME, Participant } from '@yasq/shared';
+import type { GameStatus, Participant } from '@yasq/shared';
+import { DEFAULT_VOLUME_SLIDER_VAL, GamePhase, GameSettings, MAX_VOLUME } from '@yasq/shared';
 import { mockDiscordSdk } from '@mock/mockDiscordSdk';
 
 import type { AuthenticationResult, BackendApiFacade } from './backend/apiFacade';

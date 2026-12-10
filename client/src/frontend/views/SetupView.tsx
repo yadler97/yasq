@@ -1,18 +1,16 @@
 import { useSignal } from '@preact/signals';
-import { TargetedEvent } from 'preact';
+import type { TargetedEvent } from 'preact';
 
 import { audioPlayer, gameStatus, useBackend } from '@globals';
+import type { AchievementBonuses, GameSettings, TimeBonus } from '@yasq/shared';
 import {
-  AchievementBonuses,
   DEFAULT_ENABLED_JOKERS,
   DEFAULT_MAX_GUESS_TIME,
   DEFAULT_ROUNDS,
   FirstBonusMultiplier,
-  GameSettings,
   Joker,
-  sortByEnumOrder,
   StreakBonusMultiplier,
-  TimeBonus,
+  sortByEnumOrder,
 } from '@yasq/shared';
 
 import { AchievementBonusSettingsPanel } from '@views/nested/AchievementBonusSettings';
@@ -24,7 +22,8 @@ import { TimeBonusPlot } from '@components/data/TimeBonusPlot';
 import { WithTooltip } from '@components/layout/Tooltip';
 
 import { HOST_TIME_BONUS_LABELS } from '../../common/constants';
-import { OptionalTimeBonus, TOptionalTimeBonus } from '../../common/types';
+import type { TOptionalTimeBonus } from '../../common/types';
+import { OptionalTimeBonus } from '../../common/types';
 import { formatBonusMultiplier } from '../../utils/helper';
 import { useTimeBonusSamples } from '../hooks/useTimeBonusSamples';
 

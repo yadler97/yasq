@@ -1,4 +1,5 @@
-import { ComponentClass, render } from 'preact';
+import type { ComponentClass } from 'preact';
+import { render } from 'preact';
 
 import '../../src/style.css';
 import './style.css';

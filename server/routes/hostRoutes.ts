@@ -2,9 +2,11 @@ import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import type { APIChannel } from 'discord-api-types/v10';
-import express, { type Router } from 'express';
+import type { Router } from 'express';
+import express from 'express';
 import { z } from 'zod';
 
+import type { Playlist, Track } from '@yasq/shared';
 import {
   AchievementBonusMode,
   FirstBonusMultiplier,
@@ -13,13 +15,11 @@ import {
   INSTANCE_PATH,
   INT32_MAX_VALUE,
   Joker,
-  type Playlist,
   RoundTimings,
   STATIC_FILES_DIR,
   StreakBonusMultiplier,
   TEMP_FILES_DIR,
   TimeBonus,
-  type Track,
 } from '@yasq/shared';
 
 import { isAllowed } from '../src/config/permissions.js';

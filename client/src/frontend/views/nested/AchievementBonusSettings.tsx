@@ -1,7 +1,9 @@
-import { Signal, useSignal } from '@preact/signals';
+import type { Signal } from '@preact/signals';
+import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 
-import { AchievementBonuses, AchievementBonusMode, AchievementBonusRule, DEFAULT_RANDOM_COUNT } from '@yasq/shared';
+import type { AchievementBonuses, AchievementBonusRule } from '@yasq/shared';
+import { AchievementBonusMode, DEFAULT_RANDOM_COUNT } from '@yasq/shared';
 
 import { RadioGroup } from '@components/controls/RadioGroup';
 

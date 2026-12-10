@@ -4,7 +4,7 @@
  * for the domain models on the server.
  */
 
-import { type AchievementBonusRule, Joker } from './constants.js';
+import type { AchievementBonusRule, Joker } from './constants.js';
 import type {
   GlimpseHint,
   MultipleChoiceHint,

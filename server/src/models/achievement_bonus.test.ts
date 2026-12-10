@@ -2,13 +2,13 @@ import { beforeEach, describe, expect, it } from 'vitest';
 
 import type { TrackInfo } from '@yasq/shared';
 
+import type { AchievementRule } from './achievement_bonus.js';
 import {
   AchievementBonusAggregate,
   AchievementBonusFilter,
   AchievementBonusGoal,
   AchievementBonusManager,
   AchievementBonusMetric,
-  type AchievementRule,
 } from './achievement_bonus.js';
 import type { UserRoundResult } from './leaderboard.js';
 

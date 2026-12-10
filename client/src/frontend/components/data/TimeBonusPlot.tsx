@@ -13,16 +13,8 @@
 import { memo } from 'preact/compat';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 
-import {
-  getAvatarUrl,
-  getDisplayName,
-  MAX_TIME_MULTIPLIER,
-  MIN_TIME_MULTIPLIER,
-  Participant,
-  PlayerTimeBonusPoint,
-  TimeBonusPoint,
-  TimeBonusSummary,
-} from '@yasq/shared';
+import type { Participant, PlayerTimeBonusPoint, TimeBonusPoint, TimeBonusSummary } from '@yasq/shared';
+import { getAvatarUrl, getDisplayName, MAX_TIME_MULTIPLIER, MIN_TIME_MULTIPLIER } from '@yasq/shared';
 
 import { ZoomLens } from '@components/data/Icons';
 import { WithTooltip } from '@components/layout/Tooltip';

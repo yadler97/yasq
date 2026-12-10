@@ -1,11 +1,10 @@
+import type { AchievementBonusRule, TrackInfo } from '@yasq/shared';
 import {
   AchievementBonusAggregate,
   AchievementBonusFilter,
   AchievementBonusGoal,
   AchievementBonusMetric,
-  type AchievementBonusRule,
   DEFAULT_ACHIEVEMENT_BONUS_RULES,
-  type TrackInfo,
 } from '@yasq/shared';
 
 import { getAppSettings } from '../config/settings.js';

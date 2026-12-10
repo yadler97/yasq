@@ -2,12 +2,8 @@ import fs from 'fs';
 import { z } from 'zod';
 
 import { LogCategory, logger } from '../utils/logger.js';
-import {
-  formatListItemValidationIssue,
-  type ListItemValidationIssue,
-  resolveProperty,
-  ValidationError,
-} from './validate_config.js';
+import type { ListItemValidationIssue } from './validate_config.js';
+import { formatListItemValidationIssue, resolveProperty, ValidationError } from './validate_config.js';
 
 const permissionRuleSchema = z.object({
   type: z.enum(['whitelist', 'blacklist']),

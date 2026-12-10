@@ -1,4 +1,5 @@
-import { AchievementStateDto, GameStatsDto, getAvatarUrl, getDisplayName, Participant, TrackInfo } from '@yasq/shared';
+import type { AchievementStateDto, GameStatsDto, Participant, TrackInfo } from '@yasq/shared';
+import { getAvatarUrl, getDisplayName } from '@yasq/shared';
 
 import { DiscordAvatar } from '@components/data/DiscordAvatar';
 import { NonDraggableImg } from '@components/data/NonDraggableImg';

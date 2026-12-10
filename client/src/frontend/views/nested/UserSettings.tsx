@@ -5,7 +5,8 @@ import { TooltipDiv } from '@components/layout/Tooltip';
 
 import { setSignal } from '../../../utils/helper';
 import { alwaysShowScoreDetails, defaultReadyState, showKeyboardHints } from '../../../utils/preferences';
-import { ThemePreference, themePreference } from '../../../utils/switchTheme';
+import type { ThemePreference } from '../../../utils/switchTheme';
+import { themePreference } from '../../../utils/switchTheme';
 
 export const UserSettings = () => {
   return (

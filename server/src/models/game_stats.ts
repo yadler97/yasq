@@ -1,4 +1,5 @@
-import { BASE_POINTS, BonusType, type TrackInfo } from '@yasq/shared';
+import type { TrackInfo } from '@yasq/shared';
+import { BASE_POINTS, BonusType } from '@yasq/shared';
 
 import type { UserRoundResult } from './leaderboard.js';
 

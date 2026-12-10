@@ -2,16 +2,8 @@ import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 
 import { gameStatus, participants, useBackend } from '@globals';
-import {
-  capitalize,
-  Fallible,
-  getAvatarUrl,
-  getDisplayName,
-  Participant,
-  RoundDataDto,
-  RoundResultDto,
-  Tag,
-} from '@yasq/shared';
+import type { Fallible, Participant, RoundDataDto, RoundResultDto, Tag } from '@yasq/shared';
+import { capitalize, getAvatarUrl, getDisplayName } from '@yasq/shared';
 
 import { ReadyButton } from '@components/controls/ReadyButton';
 import { DiscordAvatar } from '@components/data/DiscordAvatar';

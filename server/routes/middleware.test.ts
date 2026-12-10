@@ -3,7 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { z } from 'zod';
 
 import { ApiError } from './errors.js';
-import { defineSchema, SanitizationMode, type UntypedObject, validateRequest } from './middleware.js';
+import type { UntypedObject } from './middleware.js';
+import { defineSchema, SanitizationMode, validateRequest } from './middleware.js';
 
 interface MockRequestOptions {
   body?: UntypedObject;

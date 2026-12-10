@@ -1,13 +1,7 @@
 import { expect as baseExpect, test } from '@playwright/test';
 
-import {
-  CURVE_ACCENT_COLOR,
-  type ExpectedCurveData,
-  type ExpectedGuess,
-  PLOT_WIDTH,
-  type TimeBonusPlotComponent,
-  type TimeRange,
-} from './TimeBonusPlot.object';
+import type { ExpectedCurveData, ExpectedGuess, TimeBonusPlotComponent, TimeRange } from './TimeBonusPlot.object';
+import { CURVE_ACCENT_COLOR, PLOT_WIDTH } from './TimeBonusPlot.object';
 
 export const internalExpect = baseExpect.extend({
   toHavePlayerTooltip,

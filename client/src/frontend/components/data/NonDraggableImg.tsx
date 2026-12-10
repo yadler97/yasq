@@ -1,4 +1,4 @@
-import { ImgHTMLAttributes } from 'preact';
+import type { ImgHTMLAttributes } from 'preact';
 
 export const NonDraggableImg = (props: ImgHTMLAttributes<HTMLImageElement>) => (
   <img

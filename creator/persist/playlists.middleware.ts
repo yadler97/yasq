@@ -1,8 +1,8 @@
 import fs from 'fs';
-import http from 'http';
-import { Connect } from 'vite';
+import type http from 'http';
+import type { Connect } from 'vite';
 
-import { Playlist } from '@yasq/shared';
+import type { Playlist } from '@yasq/shared';
 
 import { paths } from './paths.js';
 
