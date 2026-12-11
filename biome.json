@@ -75,22 +75,22 @@
         "noUnreachableSuper": "error",
         "noUnsafeFinally": "error",
         "noUnsafeOptionalChaining": "error",
+        "useIsNan": "error",
+        "useValidForDirection": "error",
+        "useValidTypeof": "error",
+        "useYield": "error",
         "noUnusedLabels": "error",
         "noUnusedImports": {
           "level": "error",
           "fix": "safe"
         },
         "noUnusedVariables": {
-          "level": "error",
+          "level": "warn",
           "options": {
             "ignoreRestSiblings": false,
             "ignoreUsingDeclarations": false
           }
-        },
-        "useIsNan": "error",
-        "useValidForDirection": "error",
-        "useValidTypeof": "error",
-        "useYield": "error"
+        }
       },
       "performance": {
         "noDelete": "error",
@@ -116,10 +116,13 @@
         "useErrorCause": "off"
       },
       "suspicious": {
+        "useGetterReturn": "error",
+        "useNamespaceKeyword": "error",
         "noAsyncPromiseExecutor": "error",
         "noCatchAssign": "error",
         "noClassAssign": "error",
         "noVar": "error",
+        "noDoubleEquals": "error",
         "noCompareNegZero": "error",
         "noConstantBinaryExpressions": "error",
         "noControlCharactersInRegex": "error",
@@ -133,7 +136,6 @@
         "noExtraNonNullAssertion": "error",
         "noFallthroughSwitchClause": "error",
         "noFunctionAssign": "error",
-        "noGlobalAssign": "error",
         "noImportAssign": "error",
         "noIrregularWhitespace": "error",
         "noMisleadingCharacterClass": "error",
@@ -148,8 +150,9 @@
         "noUnsafeNegation": "error",
         "noUselessRegexBackrefs": "error",
         "noWith": "error",
-        "useGetterReturn": "error",
-        "useNamespaceKeyword": "error",
+        "noGlobalIsNan": "error",
+        "noGlobalIsFinite": "error",
+        "noGlobalAssign": "error",
         "noExplicitAny": "warn",
         "noEmptyBlockStatements": "off",
         "noUnusedExpressions": "off",

@@ -53,7 +53,7 @@ export function registerPlaylistsMiddleware(server: { middlewares: Connect.Serve
       }
 
       // PUT /api/playlists/:index -> Update an existing playlist
-      if (req.method === 'PUT' && !isNaN(indexParam)) {
+      if (req.method === 'PUT' && Number.isFinite(indexParam)) {
         const chunks: Buffer[] = [];
         req.on('data', (chunk: Buffer) => chunks.push(chunk));
         req.on('end', () => {
@@ -79,7 +79,7 @@ export function registerPlaylistsMiddleware(server: { middlewares: Connect.Serve
       }
 
       // DELETE /api/playlists/:index -> Delete a playlist
-      if (req.method === 'DELETE' && !isNaN(indexParam)) {
+      if (req.method === 'DELETE' && Number.isFinite(indexParam)) {
         const playlists = readPlaylists();
 
         if (indexParam < 0 || indexParam >= playlists.length) {

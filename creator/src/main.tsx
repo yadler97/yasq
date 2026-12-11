@@ -30,6 +30,12 @@ type Route =
 
 type SelectedTagsState = Record<string, string[]>;
 
+/** Parses a URL path segment as a list index. Returns `null` for anything but a plain non-negative integer. */
+const parseIndex = (segment: string): number | null => {
+  const index = Number(segment);
+  return /^\d+$/.test(segment) && Number.isSafeInteger(index) ? index : null;
+};
+
 export function App() {
   const [tracks, setTracks] = useState<Track[]>([]);
   const [playlists, setPlaylists] = useState<Playlist[]>([]);
@@ -55,7 +61,7 @@ export function App() {
     const parts = path.split('/').filter(Boolean);
 
     const p = parseInt(params.get('page') || '1', 10);
-    const page = isNaN(p) || p < 1 ? 1 : p;
+    const page = Number.isFinite(p) ? Math.max(p, 1) : 1;
 
     if (parts[0] === 'settings') {
       return { type: 'settings' };
@@ -64,8 +70,8 @@ export function App() {
     if (parts[0] === 'permissions') {
       if (parts[1] === 'new') return { type: 'permissions-new' };
       if (parts.length === 3 && parts[2] === 'edit') {
-        const index = parseInt(parts[1], 10);
-        return { type: 'permissions-edit', index: isNaN(index) ? 0 : index };
+        const index = parseIndex(parts[1]);
+        if (index !== null) return { type: 'permissions-edit', index };
       }
       return { type: 'permissions-list', page };
     }
@@ -73,8 +79,8 @@ export function App() {
     if (parts[0] === 'playlists') {
       if (parts[1] === 'new') return { type: 'playlists-new' };
       if (parts.length === 3 && parts[2] === 'edit') {
-        const index = parseInt(parts[1], 10);
-        return { type: 'playlists-edit', index: isNaN(index) ? 0 : index };
+        const index = parseIndex(parts[1]);
+        if (index !== null) return { type: 'playlists-edit', index };
       }
       return { type: 'playlists-list', page };
     }
@@ -82,8 +88,8 @@ export function App() {
     // Default or /tracks routes
     if (parts[1] === 'new') return { type: 'tracks-new' };
     if (parts.length === 3 && parts[2] === 'edit') {
-      const index = parseInt(parts[1], 10);
-      return { type: 'tracks-edit', index: isNaN(index) ? 0 : index };
+      const index = parseIndex(parts[1]);
+      if (index !== null) return { type: 'tracks-edit', index };
     }
 
     return { type: 'tracks-list', page };

@@ -108,7 +108,7 @@ export function AchievementBonusSettingsPanel({ settingsSignal, rules }: Achieve
     const maxVal = allBonusTypes.length - 1;
     const clamped = Math.min(maxVal, Math.max(1, selectedCount));
 
-    const updatedCount = isNaN(clamped) ? DEFAULT_RANDOM_COUNT : clamped;
+    const updatedCount = Number.isFinite(clamped) ? clamped : DEFAULT_RANDOM_COUNT;
     cache.value = { ...cacheState, randomCount: updatedCount };
 
     // Only propagate to the shared settings if random is actually active.
