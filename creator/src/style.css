@@ -163,13 +163,12 @@ button {
   align-items: normal;
 }
 
-.creator-form h3,
-.creator-form h4 {
+.creator-form h3 {
   margin-top: 0;
   margin-bottom: 0.5rem;
 }
 
-.creator-form h4 {
+.settings-form h3 {
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--text-muted);

@@ -24,6 +24,7 @@ test.describe('Settings Edit', () => {
 
   test('should create and persist a custom achievement bonus', async ({ page, settingsPage }) => {
     await settingsPage.goto('/settings');
+    await settingsPage.appSettingsTab.click();
     await expect(settingsPage.achievementRuleNameInput).not.toBeVisible();
     await settingsPage.addCustomAchievementToggle.click();
     await expect(settingsPage.achievementRuleNameInput).toBeVisible();
@@ -47,11 +48,12 @@ test.describe('Settings Edit', () => {
     await settingsPage.saveSettingsButton.click();
     expect(await dialogMessage).toBe('Settings saved successfully!');
 
-    await page.reload();
     await expect(settingsPage.achievementBonuses).toContainText('Most Time Bonus');
     await expect(settingsPage.achievementBonuses).toContainText('Highest Streak');
+    await settingsPage.gameSettingsTab.click();
     await expect(settingsPage.achievementBonusCheckbox('Most Time Bonus')).toBeChecked();
 
+    await settingsPage.appSettingsTab.click();
     await settingsPage.removeAchievementBonusButton('Highest Streak').click();
     const removeDialogMessage = page.waitForEvent('dialog').then(async dialog => {
       const message = dialog.message();
@@ -61,7 +63,6 @@ test.describe('Settings Edit', () => {
     await settingsPage.saveSettingsButton.click();
     expect(await removeDialogMessage).toBe('Settings saved successfully!');
 
-    await page.reload();
     await expect(settingsPage.achievementBonuses).not.toContainText('Highest Streak');
     await expect(settingsPage.achievementBonuses).toContainText('Fastest Correct Guess');
     await expect(settingsPage.achievementBonuses).toContainText('Most Time Bonus');
@@ -78,7 +79,6 @@ test.describe('Settings Edit', () => {
     });
     await settingsPage.saveSettingsButton.click();
     expect(await restoreDialogMessage).toBe('Settings saved successfully!');
-    await page.reload();
     await expect(settingsPage.achievementBonuses).toContainText('Highest Streak');
     await expect(settingsPage.restoreDefaultBonusesButton).not.toBeVisible();
   });

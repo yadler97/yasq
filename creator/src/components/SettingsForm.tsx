@@ -448,7 +448,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
               </div>
             </div>
 
-            <h4>Achievement Bonuses</h4>
+            <h3>Achievement Bonuses</h3>
             <div className="field">
               <label>Mode</label>
               <div
