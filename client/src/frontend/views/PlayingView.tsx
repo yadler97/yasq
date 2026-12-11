@@ -257,7 +257,7 @@ export const PlayingView = ({ isHost }: { isHost: boolean }) => {
 
     try {
       const trackData = await backend.getCurrentTrack();
-      if (!trackData || !trackData.url || abortSignal.aborted) return;
+      if (!trackData?.url || abortSignal.aborted) return;
 
       if (isHost) activeTrackInfo.value = trackData;
 

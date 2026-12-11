@@ -10,8 +10,8 @@ export const PLAYER_TIME_BONUS_LABELS: Record<TOptionalTimeBonus, string> = {
 };
 
 export const HOST_TIME_BONUS_LABELS: Record<TOptionalTimeBonus, string> = {
-  [TimeBonus.LINEAR]: PLAYER_TIME_BONUS_LABELS[TimeBonus.LINEAR] + ' (linear)',
-  [TimeBonus.EXPONENTIAL]: PLAYER_TIME_BONUS_LABELS[TimeBonus.EXPONENTIAL] + ' (exponential)',
-  [TimeBonus.LOGISTIC]: PLAYER_TIME_BONUS_LABELS[TimeBonus.LOGISTIC] + ' (logistic)',
+  [TimeBonus.LINEAR]: `${PLAYER_TIME_BONUS_LABELS[TimeBonus.LINEAR]} (linear)`,
+  [TimeBonus.EXPONENTIAL]: `${PLAYER_TIME_BONUS_LABELS[TimeBonus.EXPONENTIAL]} (exponential)`,
+  [TimeBonus.LOGISTIC]: `${PLAYER_TIME_BONUS_LABELS[TimeBonus.LOGISTIC]} (logistic)`,
   NONE: '❌ No time bonus',
 };

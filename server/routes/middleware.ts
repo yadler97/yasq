@@ -98,7 +98,6 @@ export function defineSchema<Z extends z.ZodRawShape>(
     case SanitizationMode.NO_SANITIZATION:
       return z.compile(z.looseObject(objectStructure));
     case SanitizationMode.STRIP_UNKNOWN_PROPERTIES:
-    default:
       return z.compile(z.object(objectStructure));
   }
 }
@@ -132,7 +131,7 @@ type Flatten<T> = { [K in keyof T]: T[K] } & {};
 
 type MergeSchemas<B, P, Q> = Flatten<InferOrEmpty<B> & InferOrEmpty<P> & InferOrEmpty<Q>>;
 
-const enum RequestComponent {
+enum RequestComponent {
   BODY = 'body',
   PARAMS = 'params',
   QUERY = 'query',

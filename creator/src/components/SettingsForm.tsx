@@ -678,7 +678,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
               accept="audio/*"
               onChange={e => {
                 const files = (e.target as HTMLInputElement).files;
-                if (files && files[0]) {
+                if (files?.[0]) {
                   setFinalResultsJingleFile(files[0]);
                   handleSoundChange('finalResultsJingle', files[0].name);
                 }
@@ -735,7 +735,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
               accept="audio/*"
               onChange={e => {
                 const files = (e.target as HTMLInputElement).files;
-                if (files && files[0]) {
+                if (files?.[0]) {
                   setFinalResultsLoopFile(files[0]);
                   handleSoundChange('finalResultsLoop', files[0].name);
                 }

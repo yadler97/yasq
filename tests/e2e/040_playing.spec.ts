@@ -157,7 +157,7 @@ test.describe('Player UI', () => {
       await expect(playingPage.jokerObfuscationBtn).toBeDisabled();
       await expect(playingPage.hintContainer).toBeVisible();
       const validChars = /^[a-zA-Z0-9_\s\-!:'?]+$/;
-      const text = await playingPage.hintContainer.innerText();
+      const text = await playingPage.hintContainer.textContent();
       expect(text).toMatch(validChars);
     });
 
