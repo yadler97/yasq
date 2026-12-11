@@ -11,6 +11,8 @@ const ObfuscationIcon = ({ size = 24, className = '' }) => (
     strokeLinecap="round"
     strokeLinejoin="round"
     className={className}
+    role="img"
+    aria-label="Partially Hidden Letters Icon"
   >
     <path d="M2 19L7 5L12 19M5 14H9" />
     <line
@@ -36,6 +38,8 @@ const TriviaIcon = ({ size = 24, className = '' }) => (
     strokeLinecap="round"
     strokeLinejoin="round"
     className={className}
+    role="img"
+    aria-label="Trivia Zoom Lens Icon"
   >
     <circle
       cx="11"
@@ -64,6 +68,8 @@ const MultipleChoiceIcon = ({ size = 24, className = '' }) => (
     strokeLinecap="round"
     strokeLinejoin="round"
     className={className}
+    role="img"
+    aria-label="Multiple Choice Icon"
   >
     <rect
       x="3"
@@ -110,6 +116,8 @@ const SpyIcon = ({ size = 24, className = '' }) => (
     strokeLinecap="round"
     strokeLinejoin="round"
     className={className}
+    role="img"
+    aria-label="Spy Face Icon"
   >
     <path d="M16 9l.5-3c.2-1.5-1-2.5-4.5-2.5S7.3 4.5 7.5 6L8 9" />
     <path d="M3 11c4-2 14-2 18 0-1 1-8 2.5-10 2.5S4 12 3 11z" />
@@ -137,6 +145,8 @@ const GlimpseIcon = ({ size = 24, className = '' }) => (
     stroke="currentColor"
     xmlns="http://www.w3.org/2000/svg"
     className={className}
+    role="img"
+    aria-label="Eye in Frame Icon"
   >
     <path
       d="M5.89243 14.0598C5.29748 13.3697 5 13.0246 5 12C5 10.9754 5.29747 10.6303 5.89242 9.94021C7.08037 8.56222 9.07268 7 12 7C14.9273 7 16.9196 8.56222 18.1076 9.94021C18.7025 10.6303 19 10.9754 19 12C19 13.0246 18.7025 13.3697 18.1076 14.0598C16.9196 15.4378 14.9273 17 12 17C9.07268 17 7.08038 15.4378 5.89243 14.0598Z"
@@ -184,6 +194,8 @@ const ShieldIcon = ({ size = 24, className = '' }) => (
     strokeLinecap="round"
     strokeLinejoin="round"
     className={className}
+    role="img"
+    aria-label="Shield Icon"
   >
     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
   </svg>
@@ -201,6 +213,8 @@ export const InfoIcon = ({ size = 24, className = '' }) => (
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     className={className}
+    role="img"
+    aria-label="Info Icon"
   >
     <path
       d="M11 10.9794C11 10.4271 11.4477 9.97937 12 9.97937C12.5523 9.97937 13 10.4271 13 10.9794V16.9794C13 17.5317 12.5523 17.9794 12 17.9794C11.4477 17.9794 11 17.5317 11 16.9794V10.9794Z"
@@ -226,6 +240,8 @@ export const CrossIcon = ({ size = 24, className = '' }) => (
     viewBox="0 0 1024 1024"
     xmlns="http://www.w3.org/2000/svg"
     className={className}
+    role="img"
+    aria-label="Close Icon"
   >
     <path
       fill="currentColor"
@@ -245,6 +261,8 @@ export const ZoomLens = ({ size = 24, zoomIn = false, className = '' }) => (
     stroke-linecap="round"
     stroke-linejoin="round"
     className={className}
+    role="img"
+    aria-label={`Zoom lens with a ${zoomIn ? 'plus' : 'minus'} inside`}
   >
     <circle
       cx="11"
