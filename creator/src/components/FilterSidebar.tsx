@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'preact/hooks';
 
 import type { Track } from '@yasq/shared';
+
 import type { PermissionRule } from '../types';
 
 interface FilterSidebarProps {
@@ -126,9 +127,11 @@ export function FilterSidebar({
       {isTracksActive && Object.keys(availableTagsByCategory).length > 0 && (
         <div className="tag-filter-section">
           <div className="tag-filter-header">
-            <label>Filter by Tag</label>
+            <label for="clear-tags-btn">Filter by Tag</label>
             {activeTagCategories.length > 0 && (
               <button
+                id="clear-tags-btn"
+                type="button"
                 onClick={clearAllTags}
                 className="secondary-btn"
               >
@@ -194,9 +197,10 @@ export function FilterSidebar({
       {isPermissionsActive && (
         <div className="tag-filter-section">
           <div className="tag-filter-header">
-            <label>Filter by Permission Type</label>
+            <label for="clear-permission-types-btn">Filter by Permission Type</label>
             {selectedPermissionTypes.length > 0 && (
               <button
+                id="clear-permission-types-btn"
                 type="button"
                 onClick={clearPermissionTypes}
                 className="secondary-btn"

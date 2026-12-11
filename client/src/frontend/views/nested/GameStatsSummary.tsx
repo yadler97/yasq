@@ -1,4 +1,5 @@
-import { AchievementStateDto, GameStatsDto, getAvatarUrl, getDisplayName, Participant, TrackInfo } from '@yasq/shared';
+import type { AchievementStateDto, GameStatsDto, Participant, TrackInfo } from '@yasq/shared';
+import { getAvatarUrl, getDisplayName } from '@yasq/shared';
 
 import { DiscordAvatar } from '@components/data/DiscordAvatar';
 import { NonDraggableImg } from '@components/data/NonDraggableImg';
@@ -67,7 +68,7 @@ export const GameStatsSummary = ({
       <h2>📊 Game Highlights</h2>
       <div className="game-stats-grid">
         {statItems.map((item, index) => {
-          const users = item.users || [];
+          const users = item.users;
           const values = Array.isArray(item.value) ? item.value : [item.value];
 
           const content = (

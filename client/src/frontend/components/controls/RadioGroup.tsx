@@ -1,4 +1,5 @@
-import { CSSProperties, Fragment } from 'preact';
+import type { CSSProperties } from 'preact';
+import { Fragment } from 'preact';
 
 export interface RadioOption<T> {
   label: string;

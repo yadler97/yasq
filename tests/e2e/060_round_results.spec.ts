@@ -1,7 +1,8 @@
-import { expect, test } from './test_setup.js';
 import AxeBuilder from '@axe-core/playwright';
+
 import sessionData from '../../mock_data/fixtures/round_results.json';
 import { formatViolations, highlightAccessibilityViolations } from '../utils/accessibility.js';
+import { expect, test } from './test_setup.js';
 
 test.describe('Host UI', () => {
   test.use({
@@ -50,7 +51,7 @@ test.describe('Host UI', () => {
       .disableRules(['color-contrast', 'page-has-heading-one'])
       .analyze();
 
-    highlightAccessibilityViolations(page, accessibilityScanResults.violations);
+    await highlightAccessibilityViolations(page, accessibilityScanResults.violations);
 
     await testInfo.attach('violations', {
       body: JSON.stringify(accessibilityScanResults.violations, null, 2),
@@ -60,7 +61,7 @@ test.describe('Host UI', () => {
     expect(
       accessibilityScanResults.violations.length,
       `Accessibility violations found:${formatViolations(accessibilityScanResults.violations)}\n\nSee attached violations file for more details.`
-    ).toEqual(0);
+    ).toStrictEqual(0);
   });
 });
 
@@ -210,7 +211,7 @@ test.describe('Player UI', () => {
       .disableRules(['color-contrast', 'page-has-heading-one'])
       .analyze();
 
-    highlightAccessibilityViolations(page, accessibilityScanResults.violations);
+    await highlightAccessibilityViolations(page, accessibilityScanResults.violations);
 
     await testInfo.attach('violations', {
       body: JSON.stringify(accessibilityScanResults.violations, null, 2),
@@ -220,6 +221,6 @@ test.describe('Player UI', () => {
     expect(
       accessibilityScanResults.violations.length,
       `Accessibility violations found:${formatViolations(accessibilityScanResults.violations)}\n\nSee attached violations file for more details.`
-    ).toEqual(0);
+    ).toStrictEqual(0);
   });
 });

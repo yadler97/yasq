@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 
-import { type Playlist, type Track } from '@yasq/shared';
+import type { Playlist, Track } from '@yasq/shared';
+
 import defaultCover from '../../../client/src/assets/default.svg';
 
 interface PlaylistListProps {
@@ -58,6 +59,7 @@ export function PlaylistList({
     <>
       <div className="tab-actions">
         <button
+          type="button"
           onClick={() => onNavigate('/playlists/new', currentPage)}
           className="primary-btn"
         >
@@ -128,6 +130,7 @@ export function PlaylistList({
                   </div>
                   <div className="card-actions">
                     <button
+                      type="button"
                       onClick={() => toggleExpand(originalIndex)}
                       className="secondary-btn"
                     >
@@ -135,12 +138,14 @@ export function PlaylistList({
                       <span className={`arrow-indicator ${isExpanded ? 'open' : ''}`} />
                     </button>
                     <button
+                      type="button"
                       onClick={() => onNavigate(`/playlists/${originalIndex}/edit`, currentPage)}
                       className="secondary-btn"
                     >
                       Edit
                     </button>
                     <button
+                      type="button"
                       onClick={() => onDelete(originalIndex)}
                       className="danger-btn"
                     >
@@ -184,6 +189,7 @@ export function PlaylistList({
                                   </div>
                                   {matchedTrack && (
                                     <button
+                                      type="button"
                                       onClick={() => onPlayTrack(matchedTrack)}
                                       className="secondary-btn"
                                     >
@@ -209,6 +215,7 @@ export function PlaylistList({
         {totalPages > 1 && (
           <div className="pagination">
             <button
+              type="button"
               className="secondary-btn"
               disabled={currentPage === 1}
               onClick={() => onNavigate(`/playlists?page=${currentPage - 1}`)}
@@ -221,6 +228,7 @@ export function PlaylistList({
                 typeof page === 'number' ? (
                   <button
                     key={index}
+                    type="button"
                     className={`secondary-btn page-btn ${currentPage === page ? 'active' : ''}`}
                     onClick={() => onNavigate(`/playlists?page=${page}`)}
                   >
@@ -238,6 +246,7 @@ export function PlaylistList({
             </div>
 
             <button
+              type="button"
               className="secondary-btn"
               disabled={currentPage === totalPages}
               onClick={() => onNavigate(`/playlists?page=${currentPage + 1}`)}

@@ -1,10 +1,10 @@
 import type { NextFunction, Request, Response } from 'express';
+import { z } from 'zod';
 
-import { validateToken } from '../src/utils/helper.js';
 import type { GameInstance } from '../src/models/game_instance.js';
+import { validateToken } from '../src/utils/helper.js';
 import { LogCategory, logger } from '../src/utils/logger.js';
 import { ApiError } from './errors.js';
-import { z } from 'zod';
 
 declare global {
   namespace Express {
@@ -42,8 +42,8 @@ export const authenticateUser = async (req: Request, _res: Response, next: NextF
 export const isHost = (req: Request, _res: Response, next: NextFunction) => {
   const userId = req.userId;
 
-  if (!req.game?.isHost(userId!)) {
-    logger.warn(`Unauthorized host attempt by user ${userId}`, LogCategory.SECURITY, req.body.instanceId);
+  if (!userId || !req.game?.isHost(userId!)) {
+    logger.warn(`Unauthorized host attempt by user ${userId}`, LogCategory.SECURITY, req.body?.instanceId ?? null);
     throw new ApiError(403, 'Only host can perform this action', req);
   }
 
@@ -58,7 +58,7 @@ export type FetchGameMiddleware = (req: Request, _res: Response, next: NextFunct
 export const createFetchGameMiddleware = (instances: Record<string, GameInstance>): FetchGameMiddleware => {
   return (req: Request, _res: Response, next: NextFunction) => {
     const instanceId = (req.params?.instanceId || req.body?.instanceId || req.query?.instanceId) as string | undefined;
-    const game = instances[instanceId!];
+    const game = instanceId ? instances[instanceId] : undefined;
 
     if (!game) {
       throw new ApiError(400, `Instance '${instanceId}' not found`, req);
@@ -98,7 +98,6 @@ export function defineSchema<Z extends z.ZodRawShape>(
     case SanitizationMode.NO_SANITIZATION:
       return z.compile(z.looseObject(objectStructure));
     case SanitizationMode.STRIP_UNKNOWN_PROPERTIES:
-    default:
       return z.compile(z.object(objectStructure));
   }
 }
@@ -132,7 +131,7 @@ type Flatten<T> = { [K in keyof T]: T[K] } & {};
 
 type MergeSchemas<B, P, Q> = Flatten<InferOrEmpty<B> & InferOrEmpty<P> & InferOrEmpty<Q>>;
 
-const enum RequestComponent {
+enum RequestComponent {
   BODY = 'body',
   PARAMS = 'params',
   QUERY = 'query',

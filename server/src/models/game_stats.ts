@@ -1,5 +1,7 @@
+import type { TrackInfo } from '@yasq/shared';
+import { BASE_POINTS, BonusType } from '@yasq/shared';
+
 import type { UserRoundResult } from './leaderboard.js';
-import { BASE_POINTS, BonusType, type TrackInfo } from '@yasq/shared';
 
 export interface RoundStats {
   roundResults: UserRoundResult[];
@@ -13,13 +15,11 @@ export class GameStats {
   public bestScoringRound: RoundStats | null = null;
   public leastScoringRound: RoundStats | null = null;
 
-  constructor() {}
-
   private calculateTimeBonusSum(roundResults: UserRoundResult[]): number {
     return roundResults.reduce((sum, result) => {
       const basePoints = BASE_POINTS * result.scoreValue;
 
-      const timeBonus = result.awardedBonuses?.find(b => b.type === BonusType.TIME_BONUS);
+      const timeBonus = result.awardedBonuses.find(b => b.type === BonusType.TIME_BONUS);
       if (!timeBonus) return sum + basePoints;
 
       return sum + basePoints + timeBonus.toAbsolute(basePoints);

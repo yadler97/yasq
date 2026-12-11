@@ -1,5 +1,6 @@
-import type { Playlist, Track } from '@yasq/shared';
 import { useEffect, useState } from 'preact/hooks';
+
+import type { Playlist, Track } from '@yasq/shared';
 
 interface PlaylistFormProps {
   isEditing: boolean;
@@ -56,6 +57,7 @@ export function PlaylistForm({ isEditing, indexedPlaylist, tracks, onSuccess, on
     <>
       <div className="tab-actions">
         <button
+          type="button"
           onClick={onCancel}
           className="secondary-btn"
         >
@@ -80,8 +82,8 @@ export function PlaylistForm({ isEditing, indexedPlaylist, tracks, onSuccess, on
           />
         </div>
 
-        <div className="field">
-          <label>Select Tracks ({selectedTracks.length} selected)</label>
+        <fieldset className="field">
+          <legend>Select Tracks ({selectedTracks.length} selected)</legend>
           <div className="playlist-track-selector">
             {tracks.map((t, idx) => (
               <label
@@ -99,7 +101,7 @@ export function PlaylistForm({ isEditing, indexedPlaylist, tracks, onSuccess, on
               </label>
             ))}
           </div>
-        </div>
+        </fieldset>
 
         <div className="form-actions">
           <button

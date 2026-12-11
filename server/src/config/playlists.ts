@@ -1,13 +1,14 @@
-import fs from 'fs';
+import fs from 'node:fs';
 import { z } from 'zod';
 
-import { type Playlist, TRACK_AUDIO_DIR } from '@yasq/shared';
+import type { Playlist } from '@yasq/shared';
+import { TRACK_AUDIO_DIR } from '@yasq/shared';
 
 import { LogCategory, logger } from '../utils/logger.js';
+import type { ListItemValidationIssue } from './validate_config.js';
 import {
   fileExistsAtValidLocation,
   formatListItemValidationIssue,
-  type ListItemValidationIssue,
   resolveProperty,
   ValidationError,
 } from './validate_config.js';

@@ -1,27 +1,30 @@
-import dotenv from 'dotenv';
+import fs from 'node:fs';
+import path from 'node:path';
+import type { AudioPlayer } from '@discordjs/voice';
+import type {
+  ChatInputCommandInteraction,
+  Collection,
+  GuildMember,
+  MessageComponentInteraction,
+  StringSelectMenuInteraction,
+} from 'discord.js';
 import {
   ActionRowBuilder,
   AttachmentBuilder,
-  ChatInputCommandInteraction,
   Client,
-  Collection,
   EmbedBuilder,
   GatewayIntentBits,
-  GuildMember,
-  MessageComponentInteraction,
   MessageFlags,
   StringSelectMenuBuilder,
-  StringSelectMenuInteraction,
   TextChannel,
 } from 'discord.js';
-import type { AudioPlayer } from '@discordjs/voice';
-import path from 'path';
-import fs from 'fs';
+import dotenv from 'dotenv';
 
-import { capitalize, GAME_COVERS_DIR, getDisplayName, type Playlist, type Track, TRACK_AUDIO_DIR } from '@yasq/shared';
+import type { Playlist, Track } from '@yasq/shared';
+import { capitalize, GAME_COVERS_DIR, getDisplayName, TRACK_AUDIO_DIR } from '@yasq/shared';
 
-import { getPlayerRank, getTopLifetimePlayers, initDatabase } from './src/db.js';
 import { isAllowed } from './src/config/permissions.js';
+import { getPlayerRank, getTopLifetimePlayers, initDatabase } from './src/db.js';
 import { getAudioDuration, getFilePath } from './src/utils/helper.js';
 import { LogCategory, logger } from './src/utils/logger.js';
 
@@ -324,9 +327,7 @@ async function handlePlayCommand(interaction: ChatInputCommandInteraction) {
 
     await handlePlayback(selectInteraction, chosenTrack);
 
-    if (followUpResponse) {
-      await interaction.deleteReply(followUpResponse.id).catch(() => {});
-    }
+    await interaction.deleteReply(followUpResponse.id).catch(() => {});
   });
 
   collector.on('end', async (collected: Collection<string, StringSelectMenuInteraction>) => {

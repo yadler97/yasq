@@ -1,5 +1,6 @@
-import { Participant } from '@yasq/shared';
-import { Signal } from '@preact/signals';
+import type { Signal } from '@preact/signals';
+
+import type { Participant } from '@yasq/shared';
 
 const userCache = new Map<string, Participant>();
 

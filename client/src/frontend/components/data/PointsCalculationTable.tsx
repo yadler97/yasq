@@ -1,4 +1,5 @@
-import { BASE_POINTS, BonusType, PointsBonus } from '@yasq/shared';
+import type { PointsBonus } from '@yasq/shared';
+import { BASE_POINTS, BonusType } from '@yasq/shared';
 
 const BONUS_LABELS: Record<BonusType, string> = {
   [BonusType.TIME_BONUS]: 'Time bonus',

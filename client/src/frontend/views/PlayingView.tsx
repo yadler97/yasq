@@ -1,29 +1,27 @@
 import { useSignal } from '@preact/signals';
 import { useEffect, useRef } from 'preact/hooks';
 
+import { audioPlayer, gameStatus, isMac, participants, useBackend } from '@globals';
+import type { JokerHintDto, Playback, Tag } from '@yasq/shared';
 import {
   capitalize,
   getAvatarUrl,
   getDisplayName,
   Joker,
-  JokerHintDto,
   LogLevel,
   MAX_GUESS_LENGTH,
-  Playback,
   RoundTimings,
-  Tag,
 } from '@yasq/shared';
-import { audioPlayer, gameStatus, isMac, participants, useBackend } from '@globals';
 
-import { ALL_JOKER_ICONS } from '@components/data/Icons';
-import { NonDraggableImg } from '@components/data/NonDraggableImg';
 import { DiscordAvatar } from '@components/data/DiscordAvatar';
-import { TooltipDiv, WithTooltip } from '@components/layout/Tooltip';
+import { ALL_JOKER_ICONS } from '@components/data/Icons';
 import { LoadingSpinner } from '@components/data/LoadingSpinner';
+import { NonDraggableImg } from '@components/data/NonDraggableImg';
+import { TooltipDiv, WithTooltip } from '@components/layout/Tooltip';
 
-import { useKeyboardShortcut } from '../hooks/useKeyboardShortcut';
 import { getSyncedServerTime } from '../../backend/timing';
 import { findUser, getActionKeyLabel, UrlToAudioSource } from '../../utils/helper';
+import { useKeyboardShortcut } from '../hooks/useKeyboardShortcut';
 
 type SubmitFunction = (guess: string) => Promise<void>;
 
@@ -58,6 +56,7 @@ const renderJokerHint = (activeHint: JokerHintDto, submit: SubmitFunction) => {
               <div className="choice-button-wrapper">
                 <button
                   key={choice}
+                  type="button"
                   className="choice-button"
                   onClick={async e => {
                     e.preventDefault();
@@ -91,6 +90,7 @@ const renderJokerHint = (activeHint: JokerHintDto, submit: SubmitFunction) => {
           </div>
 
           <button
+            type="button"
             className="choice-button"
             onClick={async e => {
               e.preventDefault();
@@ -147,9 +147,21 @@ export const PlayingView = ({ isHost }: { isHost: boolean }) => {
 
   useEffect(() => {
     if (isHost) return;
-    backend.getAvailableJokers().then(data => {
-      availableJokers.value = data.available;
-    });
+    backend
+      .getAvailableJokers()
+      .then(data => {
+        availableJokers.value = data.available;
+      })
+      .catch(async reason => {
+        try {
+          await backend.logToServer(
+            LogLevel.ERROR,
+            `Failed to fetch available jokers on PlayingView! Reason: ${reason}`
+          );
+        } catch (logError) {
+          console.error('Could not log to server:', logError, reason);
+        }
+      });
   }, [gameStatus.value.state.round, isHost]);
 
   const handleJokerUsage = async (jokerType: Joker, targetId?: string) => {
@@ -245,7 +257,7 @@ export const PlayingView = ({ isHost }: { isHost: boolean }) => {
 
     try {
       const trackData = await backend.getCurrentTrack();
-      if (!trackData || !trackData.url || abortSignal.aborted) return;
+      if (!trackData?.url || abortSignal.aborted) return;
 
       if (isHost) activeTrackInfo.value = trackData;
 
@@ -476,6 +488,7 @@ export const PlayingView = ({ isHost }: { isHost: boolean }) => {
                     return (
                       <button
                         key={targetId}
+                        type="button"
                         className="spy-select-button"
                         onClick={() => handleJokerUsage(Joker.SPY, targetId)}
                       >
@@ -489,7 +502,12 @@ export const PlayingView = ({ isHost }: { isHost: boolean }) => {
                   })
                 )}
               </div>
-              <button onClick={() => (isSelectingSpyTarget.value = false)}>Cancel</button>
+              <button
+                type="button"
+                onClick={() => (isSelectingSpyTarget.value = false)}
+              >
+                Cancel
+              </button>
             </div>
           )}
 
@@ -505,7 +523,12 @@ export const PlayingView = ({ isHost }: { isHost: boolean }) => {
           {jokerError.value && (
             <div className="joker-error-container">
               <span>⚠️ {jokerError.value}</span>
-              <button onClick={() => (jokerError.value = null)}>Ok</button>
+              <button
+                type="button"
+                onClick={() => (jokerError.value = null)}
+              >
+                Ok
+              </button>
             </div>
           )}
 
@@ -594,8 +617,9 @@ export const PlayingView = ({ isHost }: { isHost: boolean }) => {
                     >
                       <WithTooltip text={tooltipText}>
                         <button
-                          className="joker-icon-btn"
+                          type="button"
                           id={`btn-joker-${type.toLowerCase().replace(/_/g, '-')}`}
+                          className="joker-icon-btn"
                           onClick={() => handleJokerUsage(type)}
                           disabled={isDisabled}
                         >

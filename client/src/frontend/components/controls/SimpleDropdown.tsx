@@ -44,6 +44,7 @@ export const SimpleDropdown = ({
       style={{ '--longest-text': `"${longestOption}"` }}
     >
       <button
+        type="button"
         className={`dropdown-trigger ${isFiltering ? 'active' : ''}`}
         onClick={() => (isOpen.value = !isOpen.value)}
         onKeyDown={e => {

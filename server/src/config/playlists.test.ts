@@ -1,8 +1,8 @@
+import fs from 'node:fs';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import fs from 'fs';
 
-import { LogCategory, logger } from '../utils/logger.js';
 import { setServerRootDir } from '../utils/helper.js';
+import { LogCategory, logger } from '../utils/logger.js';
 import { loadPlaylists } from './playlists.js';
 import { ValidationError } from './validate_config.js';
 
@@ -43,7 +43,7 @@ describe('loadPlaylists', () => {
 
     const result = loadPlaylists('playlists.json');
 
-    expect(result).toEqual(customPlaylists);
+    expect(result).toStrictEqual(customPlaylists);
     expect(debugSpy).toHaveBeenCalledWith("Loading playlists from 'playlists.json'.", LogCategory.SETUP);
   });
 

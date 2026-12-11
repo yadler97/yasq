@@ -16,7 +16,7 @@ export const RoundBubblesGroup = ({ rounds, userId }: RoundBubblesGroupProps) =>
     <div className="round-bubbles">
       {rounds.map((r, index) => (
         <RoundBubble
-          key={r.round ?? index}
+          key={r.round}
           roundResult={r}
           userId={userId}
           {...getTabProps(index)}

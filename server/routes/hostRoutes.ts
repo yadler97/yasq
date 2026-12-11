@@ -1,10 +1,12 @@
-import express, { type Router } from 'express';
-import path from 'path';
-import fs from 'fs';
-import { fileURLToPath } from 'url';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { APIChannel } from 'discord-api-types/v10';
+import type { Router } from 'express';
+import express from 'express';
+import { z } from 'zod';
 
-import type { GameInstance } from '../src/models/game_instance.js';
+import type { Playlist, Track } from '@yasq/shared';
 import {
   AchievementBonusMode,
   FirstBonusMultiplier,
@@ -13,24 +15,22 @@ import {
   INSTANCE_PATH,
   INT32_MAX_VALUE,
   Joker,
-  type Playlist,
   RoundTimings,
   STATIC_FILES_DIR,
   StreakBonusMultiplier,
   TEMP_FILES_DIR,
   TimeBonus,
-  type Track,
 } from '@yasq/shared';
-import { filterDiscordTextChannels, getCachedDisplayName, userDataCache } from '../src/utils/helper.js';
-import { isAllowed } from '../src/config/permissions.js';
-import { generateResultsImage } from '../src/ssr/export_results.js';
-import { LogCategory, logger } from '../src/utils/logger.js';
-import { getChannelsForGuild, postResultsToChannel } from '../src/utils/discord.js';
-import { getConfiguredAchievementBonusRules } from '../src/models/achievement_bonus.js';
 
-import { authenticateUser, createFetchGameMiddleware, defineSchema, isHost, validateRequest } from './middleware.js';
+import { isAllowed } from '../src/config/permissions.js';
+import { getConfiguredAchievementBonusRules } from '../src/models/achievement_bonus.js';
+import type { GameInstance } from '../src/models/game_instance.js';
+import { generateResultsImage } from '../src/ssr/export_results.js';
+import { getChannelsForGuild, postResultsToChannel } from '../src/utils/discord.js';
+import { filterDiscordTextChannels, getCachedDisplayName, userDataCache } from '../src/utils/helper.js';
+import { LogCategory, logger } from '../src/utils/logger.js';
 import { ApiError } from './errors.js';
-import { z } from 'zod';
+import { authenticateUser, createFetchGameMiddleware, defineSchema, isHost, validateRequest } from './middleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -351,7 +351,7 @@ export const setupHostRoutes = (
     guildId: z.string().trim().nonempty(),
   });
 
-  router.get(`/${INSTANCE_PATH}/guild/:guildId/channels`, fetchGame, async (req, res) => {
+  router.get(`/${INSTANCE_PATH}/guild/:guildId/channels`, async (req, res) => {
     const { guildId } = validateRequest(req, { params: getDiscordChannelsParamsSchema });
     const game = req.game!;
 

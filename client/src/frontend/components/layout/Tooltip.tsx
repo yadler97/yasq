@@ -1,12 +1,5 @@
-import {
-  cloneElement,
-  ComponentChildren,
-  createContext,
-  HTMLAttributes,
-  isValidElement,
-  RefObject,
-  VNode,
-} from 'preact';
+import type { ComponentChildren, HTMLAttributes, RefObject, VNode } from 'preact';
+import { cloneElement, createContext, isValidElement } from 'preact';
 import { useContext, useEffect, useId, useLayoutEffect, useRef } from 'preact/hooks';
 
 import { LONG_PRESS_MILLIS } from '@yasq/shared';

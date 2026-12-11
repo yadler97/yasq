@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 
-import { type Track } from '@yasq/shared';
+import type { Track } from '@yasq/shared';
+
 import defaultCover from '../../../client/src/assets/default.svg';
 
 interface TrackListProps {
@@ -54,6 +55,7 @@ export function TrackList({
     <>
       <div className="tab-actions">
         <button
+          type="button"
           onClick={() => onNavigate('/tracks/new', currentPage)}
           className="primary-btn"
         >
@@ -134,18 +136,21 @@ export function TrackList({
                   </div>
                   <div className="card-actions">
                     <button
+                      type="button"
                       onClick={() => onPlayTrack(track)}
                       className="secondary-btn"
                     >
                       {isThisPlaying ? '⏸ Pause' : '▶ Play'}
                     </button>
                     <button
+                      type="button"
                       onClick={() => onNavigate(`/tracks/${originalIndex}/edit`, currentPage)}
                       className="secondary-btn"
                     >
                       Edit
                     </button>
                     <button
+                      type="button"
                       onClick={() => onDelete(originalIndex)}
                       className="danger-btn"
                     >
@@ -161,6 +166,7 @@ export function TrackList({
         {totalPages > 1 && (
           <div className="pagination">
             <button
+              type="button"
               className="secondary-btn"
               disabled={currentPage === 1}
               onClick={() => onNavigate(`/tracks?page=${currentPage - 1}`)}
@@ -172,6 +178,7 @@ export function TrackList({
               {getPageNumbers(currentPage, totalPages).map((page, index) =>
                 typeof page === 'number' ? (
                   <button
+                    type="button"
                     key={index}
                     className={`secondary-btn page-btn ${currentPage === page ? 'active' : ''}`}
                     onClick={() => onNavigate(`/tracks?page=${page}`)}
@@ -190,6 +197,7 @@ export function TrackList({
             </div>
 
             <button
+              type="button"
               className="secondary-btn"
               disabled={currentPage === totalPages}
               onClick={() => onNavigate(`/tracks?page=${currentPage + 1}`)}

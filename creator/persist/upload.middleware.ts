@@ -1,7 +1,7 @@
-import { Connect } from 'vite';
-import fs from 'fs';
-import http from 'http';
-import path from 'path';
+import fs from 'node:fs';
+import type http from 'node:http';
+import path from 'node:path';
+import type { Connect } from 'vite';
 
 import { paths } from './paths.js';
 

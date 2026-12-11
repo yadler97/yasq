@@ -1,7 +1,10 @@
-import { Signal, useSignal } from '@preact/signals';
+import type { Signal } from '@preact/signals';
+import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 
-import { AchievementBonuses, AchievementBonusMode, AchievementBonusRule, DEFAULT_RANDOM_COUNT } from '@yasq/shared';
+import type { AchievementBonuses, AchievementBonusRule } from '@yasq/shared';
+import { AchievementBonusMode, DEFAULT_RANDOM_COUNT } from '@yasq/shared';
+
 import { RadioGroup } from '@components/controls/RadioGroup';
 
 type PanelMode = 'off' | AchievementBonusMode;
@@ -105,7 +108,7 @@ export function AchievementBonusSettingsPanel({ settingsSignal, rules }: Achieve
     const maxVal = allBonusTypes.length - 1;
     const clamped = Math.min(maxVal, Math.max(1, selectedCount));
 
-    const updatedCount = isNaN(clamped) ? DEFAULT_RANDOM_COUNT : clamped;
+    const updatedCount = Number.isFinite(clamped) ? clamped : DEFAULT_RANDOM_COUNT;
     cache.value = { ...cacheState, randomCount: updatedCount };
 
     // Only propagate to the shared settings if random is actually active.

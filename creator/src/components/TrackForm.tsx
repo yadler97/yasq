@@ -1,5 +1,6 @@
-import type { Tag, Track } from '@yasq/shared';
 import { useEffect, useMemo, useState } from 'preact/hooks';
+
+import type { Tag, Track } from '@yasq/shared';
 
 interface TrackFormProps {
   isEditing: boolean;
@@ -111,6 +112,7 @@ export function TrackForm({
     <>
       <div className="tab-actions">
         <button
+          type="button"
           onClick={onCancel}
           className="secondary-btn"
         >
@@ -164,7 +166,7 @@ export function TrackForm({
             required={!isEditing && !audioFilename}
             onChange={e => {
               const files = (e.target as HTMLInputElement).files;
-              if (files && files[0]) {
+              if (files?.[0]) {
                 setAudioFile(files[0]);
                 setAudioFilename(files[0].name);
               }
@@ -181,7 +183,7 @@ export function TrackForm({
             accept="image/*"
             onChange={e => {
               const files = (e.target as HTMLInputElement).files;
-              if (files && files[0]) {
+              if (files?.[0]) {
                 setCoverFile(files[0]);
                 setCoverFilename(files[0].name);
               }
@@ -190,8 +192,8 @@ export function TrackForm({
           {coverFilename && <small>Current cover file: {coverFilename}</small>}
         </div>
 
-        <div className="field">
-          <label>Tags</label>
+        <fieldset className="field">
+          <legend>Tags</legend>
           {tags.map((tag, index) => {
             const matchingValues = availableTagsByCategory[tag.type] || [];
             const valueListId = `tag-values-${index}`;
@@ -250,7 +252,7 @@ export function TrackForm({
           >
             + Add Tag
           </button>
-        </div>
+        </fieldset>
 
         <div className="form-actions">
           <button

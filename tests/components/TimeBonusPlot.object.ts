@@ -1,6 +1,8 @@
-import { CDPSession, expect, Locator, Page } from '@playwright/test';
+import type { CDPSession, Locator, Page } from '@playwright/test';
+import { expect } from '@playwright/test';
 
-import { getDisplayName, PlayerTimeBonusPoint, TimeBonusSummary } from '@yasq/shared';
+import type { PlayerTimeBonusPoint, TimeBonusSummary } from '@yasq/shared';
+import { getDisplayName } from '@yasq/shared';
 
 import type { TimeBonusPlotPayload } from '../../client/src/backend/apiFacade';
 

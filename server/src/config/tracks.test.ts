@@ -1,8 +1,8 @@
+import fs from 'node:fs';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import fs from 'fs';
 
-import { LogCategory, logger } from '../utils/logger.js';
 import { setServerRootDir } from '../utils/helper.js';
+import { LogCategory, logger } from '../utils/logger.js';
 import { loadTracks } from './tracks.js';
 import { ValidationError } from './validate_config.js';
 
@@ -50,7 +50,7 @@ describe('loadTrackas', () => {
 
     const result = loadTracks('custom.json');
 
-    expect(result).toEqual([
+    expect(result).toStrictEqual([
       {
         game: 'Game A',
         title: 'Track A',

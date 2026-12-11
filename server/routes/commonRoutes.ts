@@ -1,35 +1,34 @@
-import express, { type Router } from 'express';
-import path from 'path';
-import fs from 'fs';
-import { fileURLToPath } from 'url';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { Router } from 'express';
+import express from 'express';
+import { z } from 'zod';
 
-import type { GameInstance } from '../src/models/game_instance.js';
+import type { JokerHintDto, Participant, RoundResultDto, TimeBonusSummary, Track } from '@yasq/shared';
 import {
   APP_SOUNDS_DIR,
   deserializeError,
   GamePhase,
   INSTANCE_PATH,
   Joker,
-  type JokerHintDto,
   LogLevel,
   MAX_GUESS_LENGTH,
-  type Participant,
   STATIC_FILES_DIR,
   TEMP_FILES_DIR,
   TimeBonus,
-  type TimeBonusSummary,
-  type Track,
 } from '@yasq/shared';
-import { userDataCache } from '../src/utils/helper.js';
-import { generateResultsImage, isPlaywrightExecutableInstalled } from '../src/ssr/export_results.js';
-import { LogCategory, type LogContext, logger } from '../src/utils/logger.js';
-import { exchangeCodeForToken } from '../src/utils/discord.js';
-import { generateSampleTimeBonusSummary, SAMPLE_PARTICIPANTS } from '../src/utils/samples.js';
 
-import { authenticateUser, createFetchGameMiddleware, defineSchema, validateRequest } from './middleware.js';
-import { ApiError } from './errors.js';
-import { z } from 'zod';
 import { getAppSettings } from '../src/config/settings.js';
+import type { GameInstance } from '../src/models/game_instance.js';
+import { generateResultsImage, isPlaywrightExecutableInstalled } from '../src/ssr/export_results.js';
+import { exchangeCodeForToken } from '../src/utils/discord.js';
+import { userDataCache } from '../src/utils/helper.js';
+import type { LogContext } from '../src/utils/logger.js';
+import { LogCategory, logger } from '../src/utils/logger.js';
+import { generateSampleTimeBonusSummary, SAMPLE_PARTICIPANTS } from '../src/utils/samples.js';
+import { ApiError } from './errors.js';
+import { authenticateUser, createFetchGameMiddleware, defineSchema, validateRequest } from './middleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -330,7 +329,7 @@ export const setupCommonRoutes = (instances: Record<string, GameInstance>, getTr
 
     res.send({
       round: game.state.round,
-      result: roundResult,
+      result: roundResult satisfies RoundResultDto[],
       summary: roundSummary,
       correctAnswer: game.trackInfo?.track.game,
       trackTitle: game.trackInfo?.track.title,

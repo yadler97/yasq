@@ -1,0 +1,348 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "includes": ["**/*.{ts,tsx,js,jsx,json,md,css,yml,yaml}", "!!**/dist", "!!**/build"],
+    "ignoreUnknown": false
+  },
+  "formatter": {
+    "enabled": true,
+    "includes": ["**/*.{ts,tsx,js,jsx,json,md,css,yml,yaml}"],
+    "formatWithErrors": false,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineEnding": "lf",
+    "lineWidth": 120,
+    "attributePosition": "auto",
+    "bracketSameLine": false,
+    "bracketSpacing": true,
+    "expand": "auto",
+    "useEditorconfig": true
+  },
+  "linter": {
+    "enabled": true,
+    "domains": {
+      "types": "all"
+    },
+    "includes": [
+      "**",
+      "!!node_modules",
+      "!!**/node_modules",
+      "!!**/dist",
+      "!!**/build",
+      "!!**/data/temp",
+      "!!**/coverage",
+      "!!.git",
+      "!!.github",
+      "!!.turbo",
+      "!!.husky",
+      "!!.idea",
+      "!!**/.next",
+      "!!**/*.config.js",
+      "!!**/*.config.cjs",
+      "!!tests/**/playwright-report/**",
+      "!!tests/**/test-results/**"
+    ],
+    "rules": {
+      "preset": "none",
+      "complexity": {
+        "preset": "recommended",
+        "noAdjacentSpacesInRegex": "error",
+        "noExtraBooleanCast": "error",
+        "noUselessCatch": "error",
+        "noUselessEscapeInRegex": "error",
+        "noUselessTypeConstraint": "error",
+        "useOptionalChain": {
+          "level": "error",
+          "fix": "safe"
+        },
+        "noUselessConstructor": {
+          "level": "warn",
+          "fix": "safe"
+        },
+        "useSimpleNumberKeys": "off",
+        "noImportantStyles": "off",
+        "useLiteralKeys": "off",
+        "noUselessFragments": "off"
+      },
+      "correctness": {
+        "preset": "recommended",
+        "noConstAssign": "error",
+        "noConstantCondition": "error",
+        "noEmptyCharacterClassInRegex": "error",
+        "noEmptyPattern": "error",
+        "noGlobalObjectCalls": "error",
+        "noInvalidBuiltinInstantiation": "error",
+        "noInvalidConstructorSuper": "error",
+        "noNonoctalDecimalEscape": "error",
+        "noPrecisionLoss": "error",
+        "noSelfAssign": "error",
+        "noSetterReturn": "error",
+        "noChildrenProp": "error",
+        "noSwitchDeclarations": "error",
+        "noUndeclaredVariables": "error",
+        "noUnreachable": "error",
+        "noUnreachableSuper": "error",
+        "noUnsafeFinally": "error",
+        "noUnsafeOptionalChaining": "error",
+        "useIsNan": "error",
+        "useValidForDirection": "error",
+        "useValidTypeof": "error",
+        "useYield": "error",
+        "noUnusedLabels": "error",
+        "noUnusedImports": {
+          "level": "error",
+          "fix": "safe"
+        },
+        "noUnusedVariables": {
+          "level": "warn",
+          "options": {
+            "ignoreRestSiblings": false,
+            "ignoreUsingDeclarations": false
+          }
+        }
+      },
+      "performance": {
+        "preset": "recommended",
+        "noDelete": "error",
+        "noDynamicNamespaceImportAccess": "error",
+        "useDomNodeTextContent": "warn"
+      },
+      "style": {
+        "preset": "none",
+        "noCommonJs": "error",
+        "useImportsFirst": "error",
+        "useImportType": {
+          "level": "error",
+          "options": {
+            "style": "separatedType"
+          }
+        },
+        "useNodejsImportProtocol": {
+          "level": "error",
+          "fix": "safe"
+        },
+        "useTemplate": {
+          "level": "warn",
+          "fix": "safe"
+        },
+        "useArrayLiterals": "error",
+        "useAsConstAssertion": "error",
+        "noNamespace": "off",
+        "useBlockStatements": "off",
+        "useErrorCause": "off"
+      },
+      "suspicious": {
+        "preset": "recommended",
+        "useGetterReturn": "error",
+        "useIterableCallbackReturn": {
+          "level": "error",
+          "options": {
+            "checkForEach": false
+          }
+        },
+        "useNamespaceKeyword": "error",
+        "noAsyncPromiseExecutor": "error",
+        "noCatchAssign": "error",
+        "noClassAssign": "error",
+        "noVar": "error",
+        "noDoubleEquals": "error",
+        "noCompareNegZero": "error",
+        "noConstantBinaryExpressions": "error",
+        "noControlCharactersInRegex": "error",
+        "noDebugger": "error",
+        "noDuplicateCase": "error",
+        "noDuplicateClassMembers": "error",
+        "noDuplicateElseIf": "error",
+        "noDuplicateEnumValues": "error",
+        "noDuplicateObjectKeys": "error",
+        "noDuplicateParameters": "error",
+        "noExtraNonNullAssertion": "error",
+        "noUselessEscapeInString": "error",
+        "noFallthroughSwitchClause": "error",
+        "noFunctionAssign": "error",
+        "noImportAssign": "error",
+        "noIrregularWhitespace": "error",
+        "noMisleadingCharacterClass": "error",
+        "noMisleadingInstantiator": "error",
+        "noNonNullAssertedOptionalChain": "error",
+        "noPrototypeBuiltins": "error",
+        "noRedeclare": "error",
+        "noShadowRestrictedNames": "error",
+        "noSparseArray": "error",
+        "noConstEnum": "error",
+        "noUnassignedVariables": "error",
+        "noUnsafeDeclarationMerging": "error",
+        "noUnsafeNegation": "error",
+        "noUselessRegexBackrefs": "error",
+        "noWith": "error",
+        "noGlobalIsNan": "error",
+        "noGlobalIsFinite": "error",
+        "noGlobalAssign": "error",
+        "noExplicitAny": "warn",
+        "noEmptyBlockStatements": "off",
+        "noUnusedExpressions": "off",
+        "noExportsInTest": "off",
+        "noDuplicateProperties": "off",
+        "noConfusingVoidType": "off"
+      },
+      "a11y": {
+        "preset": "none",
+        "useButtonType": "error",
+        "noLabelWithoutControl": "error",
+        "noSvgWithoutTitle": "error",
+        "useSemanticElements": "info",
+        "noAutofocus": "off"
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noUselessAwait": "error"
+      }
+    }
+  },
+  "javascript": {
+    "formatter": {
+      "quoteProperties": "asNeeded",
+      "trailingCommas": "es5",
+      "semicolons": "always",
+      "arrowParentheses": "asNeeded",
+      "bracketSameLine": false,
+      "quoteStyle": "single",
+      "jsxQuoteStyle": "double",
+      "attributePosition": "multiline",
+      "bracketSpacing": true
+    },
+    "globals": ["navigator", "window", "document"]
+  },
+  "markdown": { "parser": { "frontmatter": true } },
+  "css": {
+    "formatter": {
+      "quoteStyle": "single"
+    }
+  },
+  "json": {
+    "formatter": {
+      "enabled": false
+    }
+  },
+  "yaml": {
+    "formatter": {
+      "enabled": true,
+      "quoteStyle": "single",
+      "bracketSpacing": false
+    }
+  },
+  "html": {
+    "formatter": {
+      "enabled": true,
+      "indentScriptAndStyle": false,
+      "selfCloseVoidElements": "always",
+      "attributePosition": "multiline"
+    }
+  },
+  "overrides": [
+    {
+      "includes": ["**/*.ts", "**/*.tsx"],
+      "linter": {
+        "rules": {
+          "complexity": { "noArguments": "error" },
+          "style": {
+            "useConst": "error",
+            "useSpreadOverApply": "error"
+          },
+          "suspicious": {
+            "noDuplicateClassMembers": "off",
+            "noDuplicateObjectKeys": "off",
+            "noDuplicateParameters": "off",
+            "noFunctionAssign": "off",
+            "noImportAssign": "off",
+            "noRedeclare": "off",
+            "noUnsafeNegation": "off",
+            "noWith": "off",
+            "useGetterReturn": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "tests/**", "**/*.test.ts", "client/playwright/**"
+      ],
+      "linter": {
+        "domains": {
+          "playwright": "all",
+          "test": "recommended"
+        },
+        "rules": {
+          "style": {
+            "noNonNullAssertion": "off"
+          },
+          "suspicious": {
+            "useExpect": "error",
+            "noConditionalExpect": "error",
+            "noSkippedTests": "info",
+            "useArraySortCompare": "off"
+          },
+          "nursery": {
+            "useExpectToHaveBeenCalled": "error",
+            "useSpyOn": "error",
+            "useExpectToStrictEqual": {
+              "level": "error",
+              "fix": "safe"
+            },
+            "noReturnInTest": "error"
+          },
+          "complexity": {
+            "noExcessiveNestedTestSuites": "warn"
+          },
+          "a11y": {
+            "noNoninteractiveTabindex": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.tsx"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noUnnecessaryConditions": "off"
+          }
+        }
+      }
+    }
+  ],
+  "assist": {
+    "enabled": true,
+    "actions": {
+      "source": {
+        "organizeImports": {
+          "level": "on",
+          "options": {
+            "groups": [
+              [":NODE:", ":BUN:"],
+              [":PACKAGE:", ":PACKAGE_WITH_PROTOCOL:", "!@yasq/**", "!@globals", "!@mock", "!@mock/**", "!@views/**", "!@components/**"],
+              ":BLANK_LINE:",
+              "@globals",
+              "@yasq/**",
+              ["@mock", "@mock/**"],
+              ":BLANK_LINE:",
+              ["@views/**", "!@views/nested/**"],
+              "@views/nested/**",
+              ":BLANK_LINE:",
+              "@components/**",
+              ":BLANK_LINE:",
+              [":ALIAS:", ":PATH:"],
+              ":BLANK_LINE:",
+              ":STYLE:"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

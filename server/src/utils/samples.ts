@@ -1,11 +1,6 @@
-import {
-  type Participant,
-  type PlayerTimeBonusPoint,
-  TIME_BONUS_SAMPLES,
-  TimeBonus,
-  type TimeBonusPoint,
-  type TimeBonusSummary,
-} from '@yasq/shared';
+import type { Participant, PlayerTimeBonusPoint, TimeBonus, TimeBonusPoint, TimeBonusSummary } from '@yasq/shared';
+import { TIME_BONUS_SAMPLES } from '@yasq/shared';
+
 import { GameInstance } from '../models/game_instance.js';
 
 const HOST_ID = 'host_123';

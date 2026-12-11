@@ -1,27 +1,19 @@
 import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 
-import {
-  capitalize,
-  Fallible,
-  getAvatarUrl,
-  getDisplayName,
-  Participant,
-  RoundDataDto,
-  RoundResultDto,
-  Tag,
-} from '@yasq/shared';
 import { gameStatus, participants, useBackend } from '@globals';
+import type { Fallible, Participant, RoundDataDto, RoundResultDto, Tag } from '@yasq/shared';
+import { capitalize, getAvatarUrl, getDisplayName } from '@yasq/shared';
 
+import { ReadyButton } from '@components/controls/ReadyButton';
+import { DiscordAvatar } from '@components/data/DiscordAvatar';
+import { LoadingSpinner } from '@components/data/LoadingSpinner';
 import { NonDraggableImg } from '@components/data/NonDraggableImg';
-import { RoundBubblesGroup } from '@components/data/RoundBubble';
 import { PointsCalculationTable } from '@components/data/PointsCalculationTable';
 import { RollingNumber } from '@components/data/RollingNumber';
-import { DiscordAvatar } from '@components/data/DiscordAvatar';
+import { RoundBubblesGroup } from '@components/data/RoundBubble';
 import { TimeBonusPlot } from '@components/data/TimeBonusPlot';
-import { ReadyButton } from '@components/controls/ReadyButton';
 import { TooltipDiv } from '@components/layout/Tooltip';
-import { LoadingSpinner } from '@components/data/LoadingSpinner';
 
 import { findUser } from '../../utils/helper';
 import { alwaysShowScoreDetails } from '../../utils/preferences';
@@ -164,32 +156,30 @@ export const RoundResultsView = ({ isHost }: { isHost: boolean }) => {
         {isHost ? (
           <>
             <div>
-              {results
-                .filter((res: RoundResultDto) => res.points !== null)
-                .map((res: RoundResultDto) => {
-                  const user = findUser(participants.value, res.userId!);
+              {results.map((res: RoundResultDto) => {
+                const user = findUser(participants.value, res.userId!);
 
-                  return (
-                    <div
-                      key={res.userId}
-                      className="player-result"
-                    >
-                      <DiscordAvatar
-                        src={getAvatarUrl(user)}
-                        userName={getDisplayName(user)}
+                return (
+                  <div
+                    key={res.userId}
+                    className="player-result"
+                  >
+                    <DiscordAvatar
+                      src={getAvatarUrl(user)}
+                      userName={getDisplayName(user)}
+                    />
+                    <div className="name">{getDisplayName(user)}</div>
+
+                    <div className="round-result-box">
+                      <RoundBubblesGroup
+                        rounds={[res]}
+                        userId={res.userId!}
                       />
-                      <div className="name">{getDisplayName(user)}</div>
-
-                      <div className="round-result-box">
-                        <RoundBubblesGroup
-                          rounds={[res]}
-                          userId={res.userId!}
-                        />
-                        <span className="time-display">{res.time!.toFixed(1)}s</span>
-                      </div>
+                      <span className="time-display">{res.time!.toFixed(1)}s</span>
                     </div>
-                  );
-                })}
+                  </div>
+                );
+              })}
               {lostStreaks.length > 0 && <div className="host-round-summary">{lostStreaksListHtml}</div>}
             </div>
             {hasTimeBonus && (
@@ -226,14 +216,14 @@ export const RoundResultsView = ({ isHost }: { isHost: boolean }) => {
                         id="guess"
                         className="user-guess guess-text"
                       >
-                        {userResult?.guess || 'No guess submitted'}
+                        {userResult.guess || 'No guess submitted'}
                       </span>
                     </div>
                     <div
                       id="score"
                       className="points-bubble"
                     >
-                      <RollingNumber target={userResult?.points || 0} /> pt.
+                      <RollingNumber target={userResult.points || 0} /> pt.
                     </div>
                   </div>
                 </>
@@ -310,8 +300,8 @@ export const RoundResultsView = ({ isHost }: { isHost: boolean }) => {
                           <h3 className="section-heading points-table-heading">Points calculation:</h3>
                           <div className="center-box">
                             <PointsCalculationTable
-                              baseMultiplier={userResult?.scoreValue}
-                              awardedBonuses={userResult?.awardedBonuses || []}
+                              baseMultiplier={userResult.scoreValue}
+                              awardedBonuses={userResult.awardedBonuses}
                             />
                           </div>
                           <hr className="divider" />
@@ -340,6 +330,7 @@ export const RoundResultsView = ({ isHost }: { isHost: boolean }) => {
 
       {isHost ? (
         <button
+          type="button"
           id="btn-next-round"
           disabled={!allPlayersReady}
           onClick={handleNextRound}

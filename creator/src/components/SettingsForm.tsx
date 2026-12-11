@@ -1,12 +1,12 @@
 import { useRef, useState } from 'preact/hooks';
 
+import type { AchievementBonusRule } from '@yasq/shared';
 import {
   AchievementBonusAggregate,
   AchievementBonusFilter,
   AchievementBonusGoal,
   AchievementBonusMetric,
   AchievementBonusMode,
-  type AchievementBonusRule,
   capitalize,
   DEFAULT_ACHIEVEMENT_BONUS_RULES,
   FirstBonusMultiplier,
@@ -328,29 +328,29 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
           />
         </div>
 
-        <div className="field">
-          <label>Enabled Jokers</label>
+        <fieldset className="field">
+          <legend>Enabled Jokers</legend>
           <div className="tag-checkboxes-list">
             {Object.values(Joker).map(joker => (
               <label
                 key={joker}
                 className="tag-checkbox-label"
               >
-                <div className="tag-checkbox-content">
+                <span className="tag-checkbox-content">
                   <input
                     type="checkbox"
                     checked={settings.gameSettings.enabledJokers.includes(joker)}
                     onChange={() => handleToggleJoker(joker)}
                   />
                   <span>{joker}</span>
-                </div>
+                </span>
               </label>
             ))}
           </div>
-        </div>
+        </fieldset>
 
-        <div className="field">
-          <label>First Bonus Multiplier</label>
+        <fieldset className="field">
+          <legend>First Bonus Multiplier</legend>
           <div className="radio-group-pills">
             {FIRST_BONUS_OPTIONS.map(opt => (
               <label
@@ -363,16 +363,16 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
                   value={opt.value}
                   checked={settings.gameSettings.firstBonusMultiplier === opt.value}
                   onChange={() => handleGameChange('firstBonusMultiplier', opt.value)}
-                  style={{ display: 'none' }}
+                  className="visually-hidden"
                 />
                 <span>{opt.label}</span>
               </label>
             ))}
           </div>
-        </div>
+        </fieldset>
 
-        <div className="field">
-          <label htmlFor="streakBonusMultiplier">Streak Bonus Multiplier</label>
+        <fieldset className="field">
+          <legend>Streak Bonus Multiplier</legend>
           <div className="radio-group-pills">
             {STREAK_BONUS_OPTIONS.map(opt => (
               <label
@@ -385,20 +385,20 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
                   value={opt.value}
                   checked={settings.gameSettings.streakBonusMultiplier === opt.value}
                   onChange={() => handleGameChange('streakBonusMultiplier', opt.value)}
-                  style={{ display: 'none' }}
+                  className="visually-hidden"
                 />
                 <span>{opt.label}</span>
               </label>
             ))}
           </div>
-        </div>
+        </fieldset>
 
-        <div className="field">
-          <label htmlFor="timeBonus">Time Bonus</label>
+        <fieldset className="field">
+          <legend>Time Bonus</legend>
           <div className="radio-group-pills">
             {TIME_BONUS_OPTIONS.map(opt => (
               <label
-                key={opt.value}
+                key={opt.label}
                 className={`radio-pill ${settings.gameSettings.timeBonus === opt.value ? 'active' : ''}`}
               >
                 <input
@@ -406,24 +406,24 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
                   name="timeBonus"
                   checked={settings.gameSettings.timeBonus === opt.value}
                   onChange={() => handleGameChange('timeBonus', opt.value)}
-                  style={{ display: 'none' }}
+                  className="visually-hidden"
                 />
                 <span>{opt.label}</span>
               </label>
             ))}
           </div>
-        </div>
+        </fieldset>
 
         <h4>Achievement Bonuses</h4>
-        <div className="field">
-          <label>Mode</label>
+        <fieldset className="field">
+          <legend>Mode</legend>
           <div
             className="radio-group-pills"
             style={{ gridTemplateColumns: `repeat(${achievementModeOptions.length}, 1fr)` }}
           >
             {achievementModeOptions.map(opt => (
               <label
-                key={opt.value}
+                key={opt.label}
                 className={`radio-pill ${currentMode === opt.value ? 'active' : ''}`}
               >
                 <input
@@ -431,35 +431,35 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
                   name="achievementMode"
                   checked={currentMode === opt.value}
                   onChange={() => handleAchievementModeChange(opt.value)}
-                  style={{ display: 'none' }}
+                  className="visually-hidden"
                 />
                 <span>{opt.label}</span>
               </label>
             ))}
           </div>
-        </div>
+        </fieldset>
 
         {achievementBonuses?.mode === AchievementBonusMode.MANUAL && (
-          <div className="field">
-            <label>Enabled Achievement Types</label>
+          <fieldset className="field">
+            <legend>Enabled Achievement Types</legend>
             <div className="tag-checkboxes-list">
               {availableRules.map(rule => (
                 <label
                   key={rule.name}
                   className="tag-checkbox-label"
                 >
-                  <div className="tag-checkbox-content">
+                  <span className="tag-checkbox-content">
                     <input
                       type="checkbox"
                       checked={achievementBonuses.enabledTypes?.includes(rule.name)}
                       onChange={() => handleToggleAchievementType(rule.name)}
                     />
                     <span>{rule.name === rule.name.toUpperCase() ? capitalize(rule.name) : rule.name}</span>
-                  </div>
+                  </span>
                 </label>
               ))}
             </div>
-          </div>
+          </fieldset>
         )}
 
         {achievementBonuses?.mode === AchievementBonusMode.RANDOM && (
@@ -489,7 +489,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
         <h3>App Settings</h3>
 
         <div className="tag-filter-header">
-          <label>Achievement Bonuses</label>
+          <h4 id="achievement-bonuses-heading">Achievement Bonuses</h4>
           {hasMissingDefaultRules && (
             <button
               type="button"
@@ -502,7 +502,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
         </div>
         <ul
           className="achievement-bonus-list"
-          aria-label="Achievement bonuses"
+          aria-labelledby="achievement-bonuses-heading"
         >
           {configuredRules.map(rule => (
             <li key={rule.name}>
@@ -678,7 +678,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
               accept="audio/*"
               onChange={e => {
                 const files = (e.target as HTMLInputElement).files;
-                if (files && files[0]) {
+                if (files?.[0]) {
                   setFinalResultsJingleFile(files[0]);
                   handleSoundChange('finalResultsJingle', files[0].name);
                 }
@@ -735,7 +735,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps) {
               accept="audio/*"
               onChange={e => {
                 const files = (e.target as HTMLInputElement).files;
-                if (files && files[0]) {
+                if (files?.[0]) {
                   setFinalResultsLoopFile(files[0]);
                   handleSoundChange('finalResultsLoop', files[0].name);
                 }

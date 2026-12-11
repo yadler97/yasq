@@ -157,6 +157,7 @@ export const HostTransferDropdown = () => {
         </div>
 
         <button
+          type="button"
           id="btn-confirm-transfer"
           disabled={!selectedPlayer.value || isTransferring.value}
           onClick={performTransfer}

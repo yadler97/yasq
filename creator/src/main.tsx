@@ -1,18 +1,17 @@
 import { render } from 'preact';
-import { useState, useEffect, useRef, useMemo } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 
-import { type Playlist, type Track } from '@yasq/shared';
+import type { Playlist, Track } from '@yasq/shared';
+
 import defaultCover from '../../client/src/assets/default.svg';
-
-import { TrackList } from './components/TrackList';
-import { TrackForm } from './components/TrackForm';
-import { PlaylistList } from './components/PlaylistList';
-import { PlaylistForm } from './components/PlaylistForm';
-import { SettingsForm } from './components/SettingsForm';
+import { FilterSidebar } from './components/FilterSidebar';
 import { PermissionsForm } from './components/PermissionsForm';
 import { PermissionsList } from './components/PermissionsList';
-import { FilterSidebar } from './components/FilterSidebar';
-
+import { PlaylistForm } from './components/PlaylistForm';
+import { PlaylistList } from './components/PlaylistList';
+import { SettingsForm } from './components/SettingsForm';
+import { TrackForm } from './components/TrackForm';
+import { TrackList } from './components/TrackList';
 import type { DiscordUser, PermissionRule } from './types';
 
 import './style.css';
@@ -30,6 +29,12 @@ type Route =
   | { type: 'permissions-edit'; index: number };
 
 type SelectedTagsState = Record<string, string[]>;
+
+/** Parses a URL path segment as a list index. Returns `null` for anything but a plain non-negative integer. */
+const parseIndex = (segment: string): number | null => {
+  const index = Number(segment);
+  return /^\d+$/.test(segment) && Number.isSafeInteger(index) ? index : null;
+};
 
 export function App() {
   const [tracks, setTracks] = useState<Track[]>([]);
@@ -56,7 +61,7 @@ export function App() {
     const parts = path.split('/').filter(Boolean);
 
     const p = parseInt(params.get('page') || '1', 10);
-    const page = isNaN(p) || p < 1 ? 1 : p;
+    const page = Number.isFinite(p) ? Math.max(p, 1) : 1;
 
     if (parts[0] === 'settings') {
       return { type: 'settings' };
@@ -65,8 +70,8 @@ export function App() {
     if (parts[0] === 'permissions') {
       if (parts[1] === 'new') return { type: 'permissions-new' };
       if (parts.length === 3 && parts[2] === 'edit') {
-        const index = parseInt(parts[1], 10);
-        return { type: 'permissions-edit', index: isNaN(index) ? 0 : index };
+        const index = parseIndex(parts[1]);
+        if (index !== null) return { type: 'permissions-edit', index };
       }
       return { type: 'permissions-list', page };
     }
@@ -74,8 +79,8 @@ export function App() {
     if (parts[0] === 'playlists') {
       if (parts[1] === 'new') return { type: 'playlists-new' };
       if (parts.length === 3 && parts[2] === 'edit') {
-        const index = parseInt(parts[1], 10);
-        return { type: 'playlists-edit', index: isNaN(index) ? 0 : index };
+        const index = parseIndex(parts[1]);
+        if (index !== null) return { type: 'playlists-edit', index };
       }
       return { type: 'playlists-list', page };
     }
@@ -83,8 +88,8 @@ export function App() {
     // Default or /tracks routes
     if (parts[1] === 'new') return { type: 'tracks-new' };
     if (parts.length === 3 && parts[2] === 'edit') {
-      const index = parseInt(parts[1], 10);
-      return { type: 'tracks-edit', index: isNaN(index) ? 0 : index };
+      const index = parseIndex(parts[1]);
+      if (index !== null) return { type: 'tracks-edit', index };
     }
 
     return { type: 'tracks-list', page };
@@ -297,9 +302,9 @@ export function App() {
   }, [permissions]);
 
   useEffect(() => {
-    fetchTracks();
-    fetchPlaylists();
-    fetchSettings();
+    void fetchTracks();
+    void fetchPlaylists();
+    void fetchSettings();
     void fetchPermissions().catch(error => {
       setPermissionsError(error instanceof Error ? error.message : 'Failed to load permissions.');
     });
@@ -318,20 +323,20 @@ export function App() {
       if (activeTrack?.audio === tracks[absoluteIndex]?.audio) {
         closePlayer();
       }
-      fetchTracks();
+      void fetchTracks();
     }
   };
 
   const deletePlaylist = async (absoluteIndex: number) => {
     if (!confirm('Are you sure you want to delete this playlist?')) return;
     const res = await fetch(`/api/playlists/${absoluteIndex}`, { method: 'DELETE' });
-    if (res.ok || res.status === 204) fetchPlaylists();
+    if (res.ok || res.status === 204) void fetchPlaylists();
   };
 
   const deletePermission = async (absoluteIndex: number) => {
     if (!confirm('Are you sure you want to delete this permission rule?')) return;
     const res = await fetch(`/api/permissions/${absoluteIndex}`, { method: 'DELETE' });
-    if (res.ok || res.status === 204) fetchPermissions();
+    if (res.ok || res.status === 204) void fetchPermissions();
   };
 
   const currentTracksPage = route.type === 'tracks-list' ? route.page : 1;
@@ -395,6 +400,7 @@ export function App() {
         <h2>YASQ Creator Dashboard</h2>
         <nav className="main-tabs">
           <button
+            type="button"
             className={`secondary-btn ${isTracksActive ? 'active' : ''}`}
             onClick={() => navigate('/tracks')}
           >
@@ -402,6 +408,7 @@ export function App() {
           </button>
 
           <button
+            type="button"
             className={`secondary-btn ${isPlaylistsActive ? 'active' : ''}`}
             onClick={() => navigate('/playlists')}
           >
@@ -409,6 +416,7 @@ export function App() {
           </button>
 
           <button
+            type="button"
             className={`secondary-btn ${isPermissionsActive ? 'active' : ''}`}
             onClick={() => navigate('/permissions')}
           >
@@ -416,6 +424,7 @@ export function App() {
           </button>
 
           <button
+            type="button"
             className={`secondary-btn ${isSettingsActive ? 'active' : ''}`}
             onClick={() => navigate('/settings')}
           >
@@ -561,6 +570,7 @@ export function App() {
         {activeTrack && (
           <aside className="card central-audio-player">
             <button
+              type="button"
               className="player-close-btn"
               onClick={closePlayer}
               aria-label="Close player"

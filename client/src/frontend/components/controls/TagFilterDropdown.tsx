@@ -1,4 +1,5 @@
-import { Signal, useSignal } from '@preact/signals';
+import type { Signal } from '@preact/signals';
+import { useSignal } from '@preact/signals';
 import { useEffect } from 'preact/hooks';
 
 export const TagFilterDropdown = ({
@@ -59,6 +60,7 @@ export const TagFilterDropdown = ({
     <div className="filter-dropdown">
       <div className="dropdown-trigger-wrapper">
         <button
+          type="button"
           className={`dropdown-trigger ${activeCount > 0 ? 'active' : ''}`}
           onClick={() => (isOpen.value = !isOpen.value)}
           onKeyDown={e => {
@@ -74,6 +76,7 @@ export const TagFilterDropdown = ({
 
         {activeCount > 0 && (
           <button
+            type="button"
             onClick={clearAll}
             title="Clear all filters"
           >

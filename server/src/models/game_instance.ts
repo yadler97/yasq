@@ -1,11 +1,25 @@
+import fs from 'node:fs';
+import fsAsync from 'node:fs/promises';
+import path from 'node:path';
+import { clearTimeout } from 'node:timers';
+import { fileURLToPath } from 'node:url';
 import MersenneTwister from 'mersenne-twister';
 import sharp from 'sharp';
-import path from 'path';
-import fs from 'fs';
-import fsAsync from 'fs/promises';
-import { fileURLToPath } from 'url';
-import { clearTimeout } from 'node:timers';
 
+import type {
+  GameSettings,
+  GlimpseHint,
+  MultipleChoiceHint,
+  ObfuscationHint,
+  Playback,
+  PlayerTimeBonusPoint,
+  SpyHint,
+  TimeBonusPoint,
+  TimeBonusSummary,
+  Track,
+  TrackInfo,
+  TriviaHint,
+} from '@yasq/shared';
 import {
   AchievementBonusMode,
   BASE_POINTS,
@@ -13,42 +27,30 @@ import {
   EXPONENTIAL_DECAY_INTENSITY,
   GAME_COVERS_DIR,
   GamePhase,
-  GameSettings,
   GLIMPSE_BLUR_INTENSITY,
-  type GlimpseHint,
   Joker,
   MAX_TIME_MULTIPLIER,
   MIN_TIME_MULTIPLIER,
-  type MultipleChoiceHint,
-  type ObfuscationHint,
-  type Playback,
-  type PlayerTimeBonusPoint,
   PointsBonus,
   RoundTimings,
-  type SpyHint,
   STATIC_FILES_DIR,
   TEMP_FILES_DIR,
   TIME_BONUS_SAMPLES,
   TimeBonus,
-  type TimeBonusPoint,
-  type TimeBonusSummary,
-  type Track,
   TRACK_AUDIO_DIR,
-  type TrackInfo,
-  type TriviaHint,
 } from '@yasq/shared';
 
+import { getGameSettings } from '../config/settings.js';
+import { saveLeaderboard } from '../db.js';
 import { getCachedDisplayName, getFilePath, hash } from '../utils/helper.js';
 import { LogCategory, logger } from '../utils/logger.js';
-import { Leaderboard, LeaderboardEntry, RoundResult, RoundSummary } from './leaderboard.js';
-import { GameStats } from './game_stats.js';
-import { saveLeaderboard } from '../db.js';
 import {
   AchievementBonusManager,
   AchievementBonusMetric,
   getConfiguredAchievementBonusRules,
 } from './achievement_bonus.js';
-import { getGameSettings } from '../config/settings.js';
+import { GameStats } from './game_stats.js';
+import { Leaderboard, LeaderboardEntry, RoundResult, RoundSummary } from './leaderboard.js';
 
 type UserId = string;
 
@@ -136,7 +138,7 @@ export class GameInstance {
     const achSettings = this.settings.achievementBonuses;
 
     if (achSettings?.mode === AchievementBonusMode.MANUAL) {
-      this.activeAchievementBonuses = achSettings.enabledTypes ?? [];
+      this.activeAchievementBonuses = achSettings.enabledTypes;
     } else if (achSettings?.mode === AchievementBonusMode.RANDOM) {
       // Choose `randomCount` uniformly random values across all achievement bonus types
       const shuffled = [...allTypes].sort(() => Math.random() - 0.5);
@@ -681,7 +683,7 @@ export class GameInstance {
       }
 
       // Apply the bonus and its configured reward to all users who hold or share the record
-      if (state.userIds && state.userIds.length > 0) {
+      if (state.userIds.length > 0) {
         const reward = state.rule.reward ?? 0;
 
         for (const userId of state.userIds) {

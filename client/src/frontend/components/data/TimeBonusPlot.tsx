@@ -10,22 +10,14 @@
  * the file.
  */
 
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { memo } from 'preact/compat';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 
-import {
-  getAvatarUrl,
-  getDisplayName,
-  MAX_TIME_MULTIPLIER,
-  MIN_TIME_MULTIPLIER,
-  Participant,
-  PlayerTimeBonusPoint,
-  TimeBonusPoint,
-  TimeBonusSummary,
-} from '@yasq/shared';
+import type { Participant, PlayerTimeBonusPoint, TimeBonusPoint, TimeBonusSummary } from '@yasq/shared';
+import { getAvatarUrl, getDisplayName, MAX_TIME_MULTIPLIER, MIN_TIME_MULTIPLIER } from '@yasq/shared';
 
-import { WithTooltip } from '@components/layout/Tooltip';
 import { ZoomLens } from '@components/data/Icons';
+import { WithTooltip } from '@components/layout/Tooltip';
 
 import { binarySearchClosestItem, findUser, getPointerX } from '../../../utils/helper';
 import { useRovingTabIndex } from '../../hooks/useRovingTabIndex';
@@ -51,7 +43,8 @@ type CurvePoint = TimeBonusPoint;
 
 /** A general representation of a data point (either a sample of the curve or a player's time bonus point). */
 type DataPoint =
-  { type: DataPointType.CURVE; item: CurvePoint } | { type: DataPointType.PLAYER; item: PlayerTimeBonusPoint };
+  | { type: DataPointType.CURVE; item: CurvePoint }
+  | { type: DataPointType.PLAYER; item: PlayerTimeBonusPoint };
 
 /**
  * Various constants used throughout the {@link TimeBonusPlot} component to affect
@@ -526,7 +519,7 @@ export const TimeBonusPlot = ({ data, participants, currentPlayer }: TimeBonusPl
   const getPlayerName = (playerGuess: PlayerTimeBonusPoint) => {
     if (playerGuess.playerId === currentPlayerId) return 'You';
     const participant = findUser(participants, playerGuess.playerId);
-    return participant !== null ? getDisplayName(participant) : 'Unknown Player';
+    return getDisplayName(participant);
   };
 
   const getGuessLabel = (guess: PlayerTimeBonusPoint) => {
@@ -747,6 +740,7 @@ export const TimeBonusPlot = ({ data, participants, currentPlayer }: TimeBonusPl
           ref={svgRef}
           viewBox={`0 0 ${plot.width} ${svgHeight}`}
           class="time-bonus-plot"
+          role="presentation"
         >
           <defs>{plotDefinitions}</defs>
 
@@ -818,9 +812,8 @@ export const TimeBonusPlot = ({ data, participants, currentPlayer }: TimeBonusPl
         </svg>
 
         {/* Invisible but tab-navigable markers at the player points */}
-        <div
-          class="plot-keyboard-layer"
-          role="group"
+        <fieldset
+          class="inputs-group plot-keyboard-layer"
           aria-label="Player guesses. Use the left and right arrow keys to move between players."
         >
           {visiblePlayerGuessesSortedByTime.map((playerGuess, index) => {
@@ -860,7 +853,7 @@ export const TimeBonusPlot = ({ data, participants, currentPlayer }: TimeBonusPl
               />
             );
           })}
-        </div>
+        </fieldset>
 
         {/* Tooltip displaying some information about the currently hovered curve or player point */}
         {hoverTarget && hoverPlotPosition && (

@@ -1,8 +1,8 @@
-import { Connect } from 'vite';
-import fs from 'fs';
-import http from 'http';
+import fs from 'node:fs';
+import type http from 'node:http';
+import type { Connect } from 'vite';
 
-import { Track } from '@yasq/shared';
+import type { Track } from '@yasq/shared';
 
 import { paths } from './paths.js';
 

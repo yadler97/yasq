@@ -1,4 +1,5 @@
-import { Locator, Page } from '@playwright/test';
+import type { Locator, Page } from '@playwright/test';
+
 import { CreatorPage } from './CreatorPage';
 
 export class TrackPage extends CreatorPage {
@@ -34,7 +35,7 @@ export class TrackPage extends CreatorPage {
     this.clearSearchButton = page.locator('.clear-search-btn');
     this.sortSelect = page.getByLabel('Sort by:');
     this.tagFilterSection = page.locator('.tag-filter-section');
-    this.clearTagFiltersButton = this.tagFilterSection.getByRole('button', { name: 'Clear All' });
+    this.clearTagFiltersButton = this.tagFilterSection.locator('#clear-tags-btn');
   }
 
   getTagTypeInput(index = 0): Locator {

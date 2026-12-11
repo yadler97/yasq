@@ -1,8 +1,9 @@
 import { gameStatus, participants, useBackend } from '@globals';
 
-import { ReadyButton } from '@components/controls/ReadyButton';
-import { InviteButton } from '@components/controls/InviteButton';
 import { GameSettings } from '@views/nested/GameSettings';
+
+import { InviteButton } from '@components/controls/InviteButton';
+import { ReadyButton } from '@components/controls/ReadyButton';
 
 export const LobbyView = ({ isHost }: { isHost: boolean }) => {
   const backend = useBackend();
@@ -38,6 +39,7 @@ export const LobbyView = ({ isHost }: { isHost: boolean }) => {
         {isHost ? (
           <>
             <button
+              type="button"
               id="btn-start"
               disabled={!allPlayersAreReady}
               onClick={handleStart}

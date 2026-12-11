@@ -1,29 +1,29 @@
 import { useSignal } from '@preact/signals';
-import { TargetedEvent } from 'preact';
+import type { TargetedEvent } from 'preact';
 
+import { audioPlayer, gameStatus, useBackend } from '@globals';
+import type { AchievementBonuses, GameSettings, TimeBonus } from '@yasq/shared';
 import {
-  AchievementBonuses,
   DEFAULT_ENABLED_JOKERS,
   DEFAULT_MAX_GUESS_TIME,
   DEFAULT_ROUNDS,
   FirstBonusMultiplier,
-  GameSettings,
   Joker,
-  sortByEnumOrder,
   StreakBonusMultiplier,
-  TimeBonus,
+  sortByEnumOrder,
 } from '@yasq/shared';
-import { audioPlayer, gameStatus, useBackend } from '@globals';
 
 import { AchievementBonusSettingsPanel } from '@views/nested/AchievementBonusSettings';
-import { ALL_JOKER_ICONS } from '@components/data/Icons';
+
 import { HostTransferDropdown } from '@components/controls/HostTransferDropdown';
+import { RadioGroup } from '@components/controls/RadioGroup';
+import { ALL_JOKER_ICONS } from '@components/data/Icons';
 import { TimeBonusPlot } from '@components/data/TimeBonusPlot';
 import { WithTooltip } from '@components/layout/Tooltip';
-import { RadioGroup } from '@components/controls/RadioGroup';
 
 import { HOST_TIME_BONUS_LABELS } from '../../common/constants';
-import { OptionalTimeBonus, TOptionalTimeBonus } from '../../common/types';
+import type { TOptionalTimeBonus } from '../../common/types';
+import { OptionalTimeBonus } from '../../common/types';
 import { formatBonusMultiplier } from '../../utils/helper';
 import { useTimeBonusSamples } from '../hooks/useTimeBonusSamples';
 
@@ -138,10 +138,10 @@ export const SetupView = ({ isHost }: { isHost: boolean }) => {
             />
           </label>
 
-          <div>
-            <label className="setting-item">
+          <fieldset className="inputs-group">
+            <legend className="setting-item">
               <span>Active Jokers</span>
-            </label>
+            </legend>
             <div className="joker-config-row">
               {ALL_JOKER_ICONS.map(Icon => {
                 const isActive = activeJokers.value.has(Icon.jokerType);
@@ -167,7 +167,7 @@ export const SetupView = ({ isHost }: { isHost: boolean }) => {
                 );
               })}
             </div>
-          </div>
+          </fieldset>
 
           <div className="advanced-settings-section">
             <button
@@ -260,6 +260,7 @@ export const SetupView = ({ isHost }: { isHost: boolean }) => {
           </div>
 
           <button
+            type="button"
             id="btn-start"
             disabled={isSubmitting.value}
             onClick={handleConfirmSettings}

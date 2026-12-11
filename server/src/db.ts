@@ -1,11 +1,11 @@
 import { mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-
 import Database from 'better-sqlite3';
 import dotenv from 'dotenv';
 
-import type { Leaderboard } from './models/leaderboard.js';
 import { DATABASE_DIR } from '@yasq/shared';
+
+import type { Leaderboard } from './models/leaderboard.js';
 import { LogCategory, logger } from './utils/logger.js';
 
 dotenv.config({ path: '../.env' });
@@ -114,7 +114,7 @@ export async function saveLeaderboard(leaderboard: Leaderboard): Promise<void> {
           entryId,
           r.round,
           r.guess ?? 'No guess submitted',
-          r.points ?? 0,
+          r.points,
           r.scoreValue,
           r.isFirst ? 1 : 0, // better-sqlite3 refuses to bind JS booleans
           r.time ?? '30.0'

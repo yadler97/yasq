@@ -1,4 +1,5 @@
 import { effect, signal } from '@preact/signals';
+
 import { parseLiteral } from './helper';
 
 /**

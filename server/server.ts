@@ -1,16 +1,36 @@
-import express from 'express';
+import fs from 'node:fs';
+import { createServer } from 'node:http';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
-import path from 'path';
-import fs from 'fs';
-import { fileURLToPath } from 'url';
-import { createServer } from 'http';
+import express from 'express';
 import MockDate from 'mockdate';
 
+import type { Playlist, Track } from '@yasq/shared';
+import {
+  API_ROOT,
+  APP_SOUNDS_DIR,
+  GAME_COVERS_DIR,
+  GameEvent,
+  HOST_PREFIX,
+  SAMPLE_DATA_DIR,
+  STATIC_FILES_DIR,
+  TEMP_FILES_DIR,
+  TEST_PREFIX,
+  TRACK_AUDIO_DIR,
+} from '@yasq/shared';
+
 import { setupCommonRoutes } from './routes/commonRoutes.js';
-import { setupHostRoutes } from './routes/hostRoutes.js';
 import { handleErrors, handleNotFound } from './routes/errors.js';
+import { setupHostRoutes } from './routes/hostRoutes.js';
 import { setMockState, setupMockRoutes } from './routes/mockRoutes.js';
-import { GameInstance } from './src/models/game_instance.js';
+import { loadPermissions } from './src/config/permissions.js';
+import { loadPlaylists } from './src/config/playlists.js';
+import { loadSettingsConfig } from './src/config/settings.js';
+import { loadTracks } from './src/config/tracks.js';
+import type { ValidationError } from './src/config/validate_config.js';
+import type { GameInstance } from './src/models/game_instance.js';
+import { setupWebsocketServer } from './src/socket_server.js';
 import {
   broadcastGameStatus,
   getDataSourceDir,
@@ -19,27 +39,7 @@ import {
   setServerRootDir,
   setupTempDir,
 } from './src/utils/helper.js';
-import {
-  API_ROOT,
-  APP_SOUNDS_DIR,
-  GAME_COVERS_DIR,
-  GameEvent,
-  HOST_PREFIX,
-  type Playlist,
-  SAMPLE_DATA_DIR,
-  STATIC_FILES_DIR,
-  TEMP_FILES_DIR,
-  TEST_PREFIX,
-  type Track,
-  TRACK_AUDIO_DIR,
-} from '@yasq/shared';
-import { loadPermissions } from './src/config/permissions.js';
-import { loadSettingsConfig } from './src/config/settings.js';
-import { setupWebsocketServer } from './src/socket_server.js';
 import { LogCategory, logger } from './src/utils/logger.js';
-import { loadTracks } from './src/config/tracks.js';
-import type { ValidationError } from './src/config/validate_config.js';
-import { loadPlaylists } from './src/config/playlists.js';
 
 dotenv.config({ path: '../.env' });
 
@@ -202,7 +202,7 @@ export function setupServer() {
   // Watch for file changes and update cache
   const tracksWatcher = setupFileWatcher(tracksPath, () => {
     try {
-      const previousTracks = cachedTracks ?? [];
+      const previousTracks = cachedTracks;
       cachedTracks = loadTracks(tracksPath);
       socketServer.emit(GameEvent.TRACKS_UPDATED);
 
@@ -223,7 +223,7 @@ export function setupServer() {
 
   const playlistsWatcher = setupFileWatcher(playlistsPath, () => {
     try {
-      const previousPlaylists = cachedPlaylists ?? [];
+      const previousPlaylists = cachedPlaylists;
       cachedPlaylists = loadPlaylists(playlistsPath);
       socketServer.emit(GameEvent.PLAYLISTS_UPDATED);
 
