@@ -4,7 +4,7 @@ import { formatViolations, highlightAccessibilityViolations } from '../utils/acc
 import { expect, test } from './test_setup.js';
 
 test.describe('Playlist Creation', () => {
-  test.use({ creatorDataFixture: 'single-track' });
+  test.use({ creatorDataFixture: 'multiple-tracks' });
 
   test('should create a playlist with one track', async ({ playlistPage }) => {
     await playlistPage.goto('/playlists');
@@ -12,11 +12,38 @@ test.describe('Playlist Creation', () => {
 
     await expect(playlistPage.playlistForm.getByRole('heading', { name: 'Add New Playlist' })).toBeVisible();
     await playlistPage.playlistNameInput.fill('Playlist A');
-    await expect(playlistPage.trackCheckboxes).toHaveCount(1);
-    await playlistPage.trackCheckboxes.check();
+    await expect(playlistPage.trackCheckboxes).toHaveCount(3);
+    await playlistPage.trackCheckboxes.first().check();
     await playlistPage.savePlaylistButton.click();
 
     await expect(playlistPage.getPlaylistCard('Playlist A')).toContainText('1 tracks included');
+  });
+
+  test('should search tracks and save them in the chosen playlist order', async ({ playlistPage }) => {
+    await playlistPage.goto('/playlists');
+    await playlistPage.addPlaylistButton.click();
+    await playlistPage.playlistNameInput.fill('Ordered Playlist');
+
+    await playlistPage.trackSearchInput.fill('Track B');
+    await expect(playlistPage.trackCheckboxes).toHaveCount(1);
+    await playlistPage.getTrackCheckbox('Game B').check();
+
+    await playlistPage.trackSearchInput.fill('Track A');
+    await expect(playlistPage.trackCheckboxes).toHaveCount(1);
+    await playlistPage.getTrackCheckbox('Game A').check();
+
+    await expect(playlistPage.playlistOrderItems).toHaveText(['Game B - Track B', 'Game A - Track A']);
+    await playlistPage.getMoveTrackUpButton('Track A').click();
+    await expect(playlistPage.playlistOrderItems).toHaveText(['Game A - Track A', 'Game B - Track B']);
+    await playlistPage.getMoveTrackDownButton('Track A').click();
+    await expect(playlistPage.playlistOrderItems).toHaveText(['Game B - Track B', 'Game A - Track A']);
+
+    await playlistPage.savePlaylistButton.click();
+    const playlistCard = playlistPage.getPlaylistCard('Ordered Playlist');
+    await expect(playlistCard).toContainText('2 tracks included');
+    await playlistCard.getByRole('button', { name: 'View Tracks' }).click();
+
+    await expect(playlistPage.getPlaylistTrackNames('Ordered Playlist')).toHaveText(['Game B', 'Game A']);
   });
 });
 

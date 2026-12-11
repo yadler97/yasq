@@ -135,7 +135,7 @@ export function TrackList({
                   <div className="card-actions">
                     <button
                       onClick={() => onPlayTrack(track)}
-                      className="secondary-btn"
+                      className={isThisPlaying ? 'primary-btn' : 'secondary-btn'}
                     >
                       {isThisPlaying ? '⏸ Pause' : '▶ Play'}
                     </button>

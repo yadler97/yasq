@@ -3,6 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Track } from '@yasq/shared';
 
 import type { DiscordUser, PermissionRule } from '../types';
+import { matchesSearch } from '../utils/search';
 
 interface DiscordGuild {
   id: string;
@@ -116,12 +117,8 @@ export function PermissionsForm({ isEditing, indexedRule, tracks, onSuccess, onC
     }
   };
 
-  const filteredUsers = users.filter(user =>
-    `${user.displayName} ${user.username} ${user.id}`.toLowerCase().includes(userQuery.toLowerCase())
-  );
-  const filteredTracks = tracks.filter(track =>
-    `${track.game} ${track.title} ${track.audio}`.toLowerCase().includes(trackQuery.toLowerCase())
-  );
+  const filteredUsers = users.filter(user => matchesSearch(userQuery, user.displayName, user.username, user.id));
+  const filteredTracks = tracks.filter(track => matchesSearch(trackQuery, track.game, track.title, track.audio));
   const manualUserIds = selectedUserIds.filter(userId => !users.some(user => user.id === userId));
   const showManualUserIdInput = !guildId || guilds.length === 0 || (!isLoadingMembers && users.length === 0);
 

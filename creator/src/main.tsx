@@ -12,6 +12,7 @@ import { SettingsForm } from './components/SettingsForm';
 import { PermissionsForm } from './components/PermissionsForm';
 import { PermissionsList } from './components/PermissionsList';
 import { FilterSidebar } from './components/FilterSidebar';
+import { matchesSearch } from './utils/search';
 
 import type { DiscordUser, PermissionRule } from './types';
 
@@ -31,6 +32,13 @@ type Route =
 
 type SelectedTagsState = Record<string, string[]>;
 
+const formatPlayerTime = (time: number) => {
+  if (!Number.isFinite(time)) return '0:00';
+  const minutes = Math.floor(time / 60);
+  const seconds = Math.floor(time % 60);
+  return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+};
+
 export function App() {
   const [tracks, setTracks] = useState<Track[]>([]);
   const [playlists, setPlaylists] = useState<Playlist[]>([]);
@@ -45,7 +53,56 @@ export function App() {
 
   const [activeTrack, setActiveTrack] = useState<Track | null>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [playbackQueue, setPlaybackQueue] = useState<Track[]>([]);
+  const [queuePosition, setQueuePosition] = useState(0);
+  const [activePlaylistIndex, setActivePlaylistIndex] = useState<number | null>(null);
+  const [autoPlayNext, setAutoPlayNext] = useState(true);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [volume, setVolume] = useState(1);
+  const [showVolumeControl, setShowVolumeControl] = useState(false);
   const audioRef = useRef<HTMLAudioElement>(null);
+  const volumeToggleRef = useRef<HTMLButtonElement>(null);
+  const lastAudibleVolume = useRef(1);
+  const playRequestId = useRef(0);
+  const playbackGeneration = useRef(0);
+
+  const playAudio = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+
+    const requestId = ++playRequestId.current;
+    const trackAudio = activeTrack?.audio;
+    void audio.play().catch(error => {
+      if (requestId !== playRequestId.current || audioRef.current !== audio) return;
+
+      console.error('Failed to play audio:', trackAudio, error);
+      setIsPlaying(false);
+    });
+  };
+
+  const pauseAudio = () => {
+    playRequestId.current++;
+    playbackGeneration.current++;
+    audioRef.current?.pause();
+  };
+
+  useEffect(() => {
+    if (!activeTrack || !audioRef.current) return;
+
+    const audio = audioRef.current;
+    audio.volume = volume;
+    audio.currentTime = 0;
+    setCurrentTime(0);
+    setDuration(0);
+    playAudio();
+  }, [activeTrack]);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = volume;
+    }
+  }, [volume]);
 
   const [pageSize, setPageSize] = useState<number>(10);
 
@@ -112,10 +169,7 @@ export function App() {
 
   const baseTracks = useMemo(() => {
     return indexedTracks.filter(({ track }) => {
-      return (
-        track.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        track.game.toLowerCase().includes(searchQuery.toLowerCase())
-      );
+      return matchesSearch(searchQuery, track.title, track.game);
     });
   }, [tracks, searchQuery]);
 
@@ -132,26 +186,21 @@ export function App() {
   }, [baseTracks, activeTagCategories]);
 
   const indexedPlaylists = playlists.map((playlist, originalIndex) => ({ playlist, originalIndex }));
-  const filteredPlaylists = indexedPlaylists.filter(({ playlist }) =>
-    playlist.name.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredPlaylists = indexedPlaylists.filter(({ playlist }) => matchesSearch(searchQuery, playlist.name));
   const trackDetailsByAudio = new Map(tracks.map(track => [track.audio, track]));
   const filteredPermissions = permissions
     .map((rule, originalIndex) => ({ rule, originalIndex }))
     .filter(({ rule }) => {
       const matchesType = selectedPermissionTypes.length === 0 || selectedPermissionTypes.includes(rule.type);
-      const searchableText = [
+      const searchableValues = [
         rule.type,
         ...rule.userIds.flatMap(userId => [userId, permissionUserProfiles[userId]?.username ?? '']),
         ...rule.files.flatMap(file => {
           const track = trackDetailsByAudio.get(file);
           return [file, track?.game ?? '', track?.title ?? ''];
         }),
-      ]
-        .join(' ')
-        .toLowerCase();
-      const matchesSearch = !searchQuery || searchableText.includes(searchQuery.toLowerCase());
-      return matchesType && matchesSearch;
+      ];
+      return matchesType && matchesSearch(searchQuery, ...searchableValues);
     });
 
   const tracksTotalPages = Math.ceil(filteredTracks.length / pageSize) || 1;
@@ -306,9 +355,13 @@ export function App() {
   }, []);
 
   const closePlayer = () => {
-    audioRef.current?.pause();
+    pauseAudio();
     setActiveTrack(null);
     setIsPlaying(false);
+    setPlaybackQueue([]);
+    setQueuePosition(0);
+    setActivePlaylistIndex(null);
+    setShowVolumeControl(false);
   };
 
   const deleteTrack = async (absoluteIndex: number) => {
@@ -325,7 +378,18 @@ export function App() {
   const deletePlaylist = async (absoluteIndex: number) => {
     if (!confirm('Are you sure you want to delete this playlist?')) return;
     const res = await fetch(`/api/playlists/${absoluteIndex}`, { method: 'DELETE' });
-    if (res.ok || res.status === 204) fetchPlaylists();
+    if (res.ok || res.status === 204) {
+      if (activePlaylistIndex === absoluteIndex) {
+        playbackGeneration.current++;
+        const trackIndex = tracks.findIndex(track => track.audio === activeTrack?.audio);
+        setPlaybackQueue(tracks);
+        setQueuePosition(Math.max(trackIndex, 0));
+        setActivePlaylistIndex(null);
+      } else if (activePlaylistIndex !== null && activePlaylistIndex > absoluteIndex) {
+        setActivePlaylistIndex(index => (index === null ? null : index - 1));
+      }
+      fetchPlaylists();
+    }
   };
 
   const deletePermission = async (absoluteIndex: number) => {
@@ -379,15 +443,53 @@ export function App() {
   const handlePlayTrack = (track: Track) => {
     if (activeTrack?.audio === track.audio) {
       if (isPlaying) {
-        audioRef.current?.pause();
+        pauseAudio();
       } else {
-        audioRef.current?.play();
+        playAudio();
       }
     } else {
+      playbackGeneration.current++;
+      const selectedTrackIndex = tracks.findIndex(candidate => candidate.audio === track.audio);
+      setPlaybackQueue(selectedTrackIndex === -1 ? [track] : tracks);
+      setQueuePosition(Math.max(selectedTrackIndex, 0));
+      setActivePlaylistIndex(null);
       setActiveTrack(track);
-      setIsPlaying(true);
     }
   };
+
+  const handlePlayPlaylist = (playlist: Playlist, absoluteIndex: number) => {
+    if (activePlaylistIndex === absoluteIndex && activeTrack) {
+      if (isPlaying) {
+        pauseAudio();
+      } else if (audioRef.current?.ended && playbackQueue[0]) {
+        playQueueTrack(0);
+      } else {
+        playAudio();
+      }
+      return;
+    }
+
+    const queue = playlist.tracks
+      .map(audioFilename => tracks.find(track => track.audio === audioFilename))
+      .filter((track): track is Track => track !== undefined);
+    if (queue.length === 0) return;
+
+    playbackGeneration.current++;
+    setPlaybackQueue(queue);
+    setQueuePosition(0);
+    setActivePlaylistIndex(absoluteIndex);
+    setActiveTrack(queue[0]);
+  };
+
+  const playQueueTrack = (position: number) => {
+    const track = playbackQueue[position];
+    if (!track) return;
+    playbackGeneration.current++;
+    setQueuePosition(position);
+    setActiveTrack(track);
+  };
+
+  const activePlaybackGeneration = playbackGeneration.current;
 
   return (
     <div className="creator-wrapper">
@@ -490,7 +592,9 @@ export function App() {
               onNavigate={navigate}
               onDelete={deletePlaylist}
               onPlayTrack={handlePlayTrack}
+              onPlayPlaylist={handlePlayPlaylist}
               activeTrack={activeTrack}
+              activePlaylistIndex={activePlaylistIndex}
               isPlaying={isPlaying}
               hasActiveFilters={Boolean(searchQuery) || activeTagCategories.length > 0}
               getPageNumbers={getPageNumbers}
@@ -561,7 +665,7 @@ export function App() {
         {activeTrack && (
           <aside className="card central-audio-player">
             <button
-              className="player-close-btn"
+              className="secondary-btn player-small-btn player-close-btn"
               onClick={closePlayer}
               aria-label="Close player"
             >
@@ -586,14 +690,167 @@ export function App() {
               </div>
             </div>
             <audio
+              key={activeTrack.audio}
               ref={audioRef}
-              controls
-              autoPlay
               src={`/music/${activeTrack.audio}`}
+              className="player-audio-engine"
+              aria-hidden="true"
+              tabIndex={-1}
               onPlay={() => setIsPlaying(true)}
               onPause={() => setIsPlaying(false)}
-              onEnded={() => setIsPlaying(false)}
+              onTimeUpdate={e => setCurrentTime(e.currentTarget.currentTime)}
+              onLoadedMetadata={e => setDuration(e.currentTarget.duration)}
+              onError={e => {
+                console.error(`Unable to load audio file "${activeTrack.audio}":`, e.currentTarget.error);
+                setIsPlaying(false);
+              }}
+              onEnded={e => {
+                const audio = e.currentTarget;
+                if (
+                  audioRef.current !== audio ||
+                  !audio.ended ||
+                  activePlaybackGeneration !== playbackGeneration.current
+                ) {
+                  return;
+                }
+
+                if (autoPlayNext && queuePosition < playbackQueue.length - 1) {
+                  playQueueTrack(queuePosition + 1);
+                } else {
+                  setIsPlaying(false);
+                }
+              }}
             />
+            {activePlaylistIndex !== null && (
+              <p className="player-playlist-meta">
+                <strong>{playlists[activePlaylistIndex]?.name ?? 'Playlist'}</strong>
+                <span>
+                  ({queuePosition + 1}/{playbackQueue.length})
+                </span>
+              </p>
+            )}
+            <div className="player-controls">
+              <div className="player-transport-controls">
+                <button
+                  type="button"
+                  className={`secondary-btn player-small-btn ${autoPlayNext ? 'active' : ''}`}
+                  aria-label={autoPlayNext ? 'Autoplay enabled' : 'Autoplay disabled'}
+                  aria-pressed={autoPlayNext}
+                  title="Autoplay"
+                  onClick={() => setAutoPlayNext(current => !current)}
+                >
+                  ⇄
+                </button>
+                <div className="player-track-transport">
+                  {playbackQueue.length > 1 && (
+                    <button
+                      className="secondary-btn"
+                      onClick={() => playQueueTrack((queuePosition - 1 + playbackQueue.length) % playbackQueue.length)}
+                      aria-label="Previous track"
+                    >
+                      ⏮
+                    </button>
+                  )}
+                  <button
+                    className="primary-btn player-play-btn"
+                    onClick={() => {
+                      if (isPlaying) {
+                        pauseAudio();
+                      } else {
+                        playAudio();
+                      }
+                    }}
+                    aria-label={isPlaying ? 'Pause' : 'Play'}
+                  >
+                    {isPlaying ? '⏸' : '▶'}
+                  </button>
+                  {playbackQueue.length > 1 && (
+                    <button
+                      className="secondary-btn"
+                      onClick={() => playQueueTrack((queuePosition + 1) % playbackQueue.length)}
+                      aria-label="Next track"
+                    >
+                      ⏭
+                    </button>
+                  )}
+                </div>
+                <div className="player-volume-section">
+                  <button
+                    type="button"
+                    className="secondary-btn player-small-btn"
+                    ref={volumeToggleRef}
+                    aria-label="Volume settings"
+                    aria-expanded={showVolumeControl}
+                    aria-controls="player-volume-popover"
+                    onClick={() => setShowVolumeControl(current => !current)}
+                  >
+                    {volume === 0 ? '🔇' : volume < 0.5 ? '🔉' : '🔊'}
+                  </button>
+                  {showVolumeControl && (
+                    <div
+                      id="player-volume-popover"
+                      className="player-volume-popover"
+                      role="group"
+                      aria-label="Volume controls"
+                      onKeyDown={e => {
+                        if (e.key === 'Escape') {
+                          setShowVolumeControl(false);
+                          volumeToggleRef.current?.focus();
+                        }
+                      }}
+                    >
+                      <button
+                        type="button"
+                        className="secondary-btn player-mute-btn"
+                        aria-label={volume === 0 ? 'Unmute' : 'Mute'}
+                        aria-pressed={volume === 0}
+                        onClick={() => {
+                          const nextVolume = volume === 0 ? lastAudibleVolume.current : 0;
+                          if (volume > 0) lastAudibleVolume.current = volume;
+                          setVolume(nextVolume);
+                          if (audioRef.current) audioRef.current.volume = nextVolume;
+                        }}
+                      >
+                        {volume === 0 ? '🔇' : '🔊'}
+                      </button>
+                      <input
+                        type="range"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value={volume}
+                        aria-label="Volume"
+                        onInput={e => {
+                          const nextVolume = Number((e.currentTarget as HTMLInputElement).value);
+                          setVolume(nextVolume);
+                          if (nextVolume > 0) lastAudibleVolume.current = nextVolume;
+                          if (audioRef.current) audioRef.current.volume = nextVolume;
+                        }}
+                      />
+                      <span className="player-volume-value">{Math.round(volume * 100)}%</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+              <div className="player-seek-controls">
+                <span>{formatPlayerTime(currentTime)}</span>
+                <input
+                  type="range"
+                  min="0"
+                  max={duration || 0}
+                  step="0.1"
+                  value={Math.min(currentTime, duration || 0)}
+                  aria-label="Seek"
+                  disabled={!duration}
+                  onInput={e => {
+                    const time = Number((e.currentTarget as HTMLInputElement).value);
+                    setCurrentTime(time);
+                    if (audioRef.current) audioRef.current.currentTime = time;
+                  }}
+                />
+                <span>{formatPlayerTime(duration)}</span>
+              </div>
+            </div>
           </aside>
         )}
       </div>

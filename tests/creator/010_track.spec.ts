@@ -191,3 +191,23 @@ test.describe('Accessibility', () => {
     ).toEqual(0);
   });
 });
+
+test.describe('Track Audio Player', () => {
+  test.use({ creatorDataFixture: 'multiple-tracks' });
+
+  test('should play the next and previous tracks from the track list', async ({ trackPage }) => {
+    await trackPage.goto('/tracks');
+    await trackPage.getTrackPlayButton('Track A').click();
+
+    await expect(trackPage.currentPlayerGame).toHaveText('Game A');
+    await expect(trackPage.currentPlayerTitle).toHaveText('Track A');
+
+    await trackPage.nextTrackButton.click();
+    await expect(trackPage.currentPlayerGame).toHaveText('Game B');
+    await expect(trackPage.currentPlayerTitle).toHaveText('Track B');
+
+    await trackPage.previousTrackButton.click();
+    await expect(trackPage.currentPlayerGame).toHaveText('Game A');
+    await expect(trackPage.currentPlayerTitle).toHaveText('Track A');
+  });
+});

@@ -1,6 +1,8 @@
 import type { Playlist, Track } from '@yasq/shared';
 import { useEffect, useState } from 'preact/hooks';
 
+import { matchesSearch } from '../utils/search';
+
 interface PlaylistFormProps {
   isEditing: boolean;
   indexedPlaylist?: { playlist: Playlist; originalIndex: number };
@@ -13,6 +15,7 @@ export function PlaylistForm({ isEditing, indexedPlaylist, tracks, onSuccess, on
   // Playlist Form State
   const [playlistName, setPlaylistName] = useState('');
   const [selectedTracks, setSelectedTracks] = useState<string[]>([]);
+  const [trackSearch, setTrackSearch] = useState('');
 
   useEffect(() => {
     if (isEditing) {
@@ -25,6 +28,7 @@ export function PlaylistForm({ isEditing, indexedPlaylist, tracks, onSuccess, on
       setPlaylistName('');
       setSelectedTracks([]);
     }
+    setTrackSearch('');
   }, [isEditing, indexedPlaylist]);
 
   const submitPlaylist = async (e: Event) => {
@@ -51,6 +55,17 @@ export function PlaylistForm({ isEditing, indexedPlaylist, tracks, onSuccess, on
       setSelectedTracks([...selectedTracks, audioFilename]);
     }
   };
+
+  const moveTrack = (index: number, offset: number) => {
+    const targetIndex = index + offset;
+    if (targetIndex < 0 || targetIndex >= selectedTracks.length) return;
+
+    const reorderedTracks = [...selectedTracks];
+    [reorderedTracks[index], reorderedTracks[targetIndex]] = [reorderedTracks[targetIndex], reorderedTracks[index]];
+    setSelectedTracks(reorderedTracks);
+  };
+
+  const matchingTracks = tracks.filter(track => matchesSearch(trackSearch, track.game, track.title, track.audio));
 
   return (
     <>
@@ -81,24 +96,95 @@ export function PlaylistForm({ isEditing, indexedPlaylist, tracks, onSuccess, on
         </div>
 
         <div className="field">
-          <label>Select Tracks ({selectedTracks.length} selected)</label>
-          <div className="playlist-track-selector">
-            {tracks.map((t, idx) => (
-              <label
-                key={idx}
-                className="playlist-track-item"
+          <label htmlFor="playlist-track-search">Add Tracks ({selectedTracks.length} selected)</label>
+          <div className="search-input-wrapper">
+            <input
+              id="playlist-track-search"
+              type="text"
+              placeholder="Search tracks by game, title, or filename..."
+              value={trackSearch}
+              onInput={e => setTrackSearch((e.target as HTMLInputElement).value)}
+            />
+            {trackSearch && (
+              <button
+                type="button"
+                onClick={() => setTrackSearch('')}
+                className="secondary-btn clear-search-btn"
+                aria-label="Clear track search"
               >
-                <input
-                  type="checkbox"
-                  checked={selectedTracks.includes(t.audio)}
-                  onChange={() => toggleTrackInPlaylist(t.audio)}
-                />
-                <span>
-                  <strong>{t.game}</strong> - {t.title} <small>({t.audio})</small>
-                </span>
-              </label>
-            ))}
+                &times;
+              </button>
+            )}
           </div>
+          <div className="playlist-track-selector">
+            {matchingTracks.length === 0 ? (
+              <p className="empty-text">No tracks match your search.</p>
+            ) : (
+              matchingTracks.map(t => (
+                <label
+                  key={t.audio}
+                  className="playlist-track-item"
+                >
+                  <input
+                    type="checkbox"
+                    checked={selectedTracks.includes(t.audio)}
+                    onChange={() => toggleTrackInPlaylist(t.audio)}
+                  />
+                  <span>
+                    <strong>{t.game}</strong> - {t.title} <small>({t.audio})</small>
+                  </span>
+                </label>
+              ))
+            )}
+          </div>
+        </div>
+
+        <div className="field">
+          <label>Playlist order</label>
+          {selectedTracks.length === 0 ? (
+            <p className="empty-text">Add tracks above to arrange the playlist.</p>
+          ) : (
+            <ol className="playlist-order-list">
+              {selectedTracks.map((audioFilename, index) => {
+                const track = tracks.find(candidate => candidate.audio === audioFilename);
+                return (
+                  <li
+                    key={`${audioFilename}-${index}`}
+                    className="playlist-order-item"
+                  >
+                    <span>{track ? `${track.game} - ${track.title}` : `${audioFilename} (Unknown track)`}</span>
+                    <div className="playlist-order-actions">
+                      <button
+                        type="button"
+                        className="secondary-btn"
+                        aria-label={`Move ${track?.title ?? audioFilename} up`}
+                        disabled={index === 0}
+                        onClick={() => moveTrack(index, -1)}
+                      >
+                        ↑
+                      </button>
+                      <button
+                        type="button"
+                        className="secondary-btn"
+                        aria-label={`Move ${track?.title ?? audioFilename} down`}
+                        disabled={index === selectedTracks.length - 1}
+                        onClick={() => moveTrack(index, 1)}
+                      >
+                        ↓
+                      </button>
+                      <button
+                        type="button"
+                        className="danger-btn"
+                        onClick={() => toggleTrackInPlaylist(audioFilename)}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          )}
         </div>
 
         <div className="form-actions">
