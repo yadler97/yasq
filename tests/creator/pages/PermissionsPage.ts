@@ -41,7 +41,7 @@ export class PermissionsPage extends CreatorPage {
     this.trackSearchInput = page.locator('#permission-track-search');
     this.clearTrackSearchButton = this.permissionForm.getByRole('button', { name: 'Clear track search' });
     this.clearTrackSelectionsButton = this.permissionForm.getByRole('button', { name: 'Clear selected tracks' });
-    this.clearPermissionFiltersButton = page.locator('.tag-filter-section').getByRole('button', { name: 'Clear' });
+    this.clearPermissionFiltersButton = page.locator('.tag-filter-section').locator('#clear-permission-types-btn');
     this.addRuleButton = page.getByRole('button', { name: 'Add Rule', exact: true });
     this.updateRuleButton = page.getByRole('button', { name: 'Update Rule' });
   }

@@ -138,10 +138,10 @@ export const SetupView = ({ isHost }: { isHost: boolean }) => {
             />
           </label>
 
-          <div>
-            <label className="setting-item">
+          <fieldset className="inputs-group">
+            <legend className="setting-item">
               <span>Active Jokers</span>
-            </label>
+            </legend>
             <div className="joker-config-row">
               {ALL_JOKER_ICONS.map(Icon => {
                 const isActive = activeJokers.value.has(Icon.jokerType);
@@ -167,7 +167,7 @@ export const SetupView = ({ isHost }: { isHost: boolean }) => {
                 );
               })}
             </div>
-          </div>
+          </fieldset>
 
           <div className="advanced-settings-section">
             <button
