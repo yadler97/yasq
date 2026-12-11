@@ -192,8 +192,8 @@ export function TrackForm({
           {coverFilename && <small>Current cover file: {coverFilename}</small>}
         </div>
 
-        <div className="field">
-          <label>Tags</label>
+        <fieldset className="field">
+          <legend>Tags</legend>
           {tags.map((tag, index) => {
             const matchingValues = availableTagsByCategory[tag.type] || [];
             const valueListId = `tag-values-${index}`;
@@ -252,7 +252,7 @@ export function TrackForm({
           >
             + Add Tag
           </button>
-        </div>
+        </fieldset>
 
         <div className="form-actions">
           <button

@@ -125,9 +125,9 @@ export function FilterSidebar({
       </div>
 
       {isTracksActive && Object.keys(availableTagsByCategory).length > 0 && (
-        <div className="tag-filter-section">
+        <fieldset className="field tag-filter-section">
           <div className="tag-filter-header">
-            <label>Filter by Tag</label>
+            <legend>Filter by Tag</legend>
             {activeTagCategories.length > 0 && (
               <button
                 type="button"
@@ -190,13 +190,13 @@ export function FilterSidebar({
               </div>
             );
           })}
-        </div>
+        </fieldset>
       )}
 
       {isPermissionsActive && (
-        <div className="tag-filter-section">
+        <fieldset className="field tag-filter-section">
           <div className="tag-filter-header">
-            <label>Filter by Permission Type</label>
+            <legend>Filter by Permission Type</legend>
             {selectedPermissionTypes.length > 0 && (
               <button
                 type="button"
@@ -224,7 +224,7 @@ export function FilterSidebar({
               </label>
             ))}
           </div>
-        </div>
+        </fieldset>
       )}
     </>
   );

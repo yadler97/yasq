@@ -811,9 +811,8 @@ export const TimeBonusPlot = ({ data, participants, currentPlayer }: TimeBonusPl
         </svg>
 
         {/* Invisible but tab-navigable markers at the player points */}
-        <div
-          class="plot-keyboard-layer"
-          role="group"
+        <fieldset
+          class="inputs-group plot-keyboard-layer"
           aria-label="Player guesses. Use the left and right arrow keys to move between players."
         >
           {visiblePlayerGuessesSortedByTime.map((playerGuess, index) => {
@@ -853,7 +852,7 @@ export const TimeBonusPlot = ({ data, participants, currentPlayer }: TimeBonusPl
               />
             );
           })}
-        </div>
+        </fieldset>
 
         {/* Tooltip displaying some information about the currently hovered curve or player point */}
         {hoverTarget && hoverPlotPosition && (

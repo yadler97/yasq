@@ -162,7 +162,9 @@
       },
       "a11y": {
         "preset": "none",
-        "useButtonType": "error"
+        "useButtonType": "error",
+        "noLabelWithoutControl": "error",
+        "useSemanticElements": "info"
       },
       "nursery": {
         "noFloatingPromises": "error",
@@ -236,7 +238,7 @@
     },
     {
       "includes": [
-        "tests/**", "**/*.test.ts"
+        "tests/**", "**/*.test.ts", "client/playwright/**"
       ],
       "linter": {
         "domains": {
@@ -264,6 +266,9 @@
           },
           "complexity": {
             "noExcessiveNestedTestSuites": "warn"
+          },
+          "a11y": {
+            "noNoninteractiveTabindex": "off"
           }
         }
       }
