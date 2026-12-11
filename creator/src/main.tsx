@@ -91,11 +91,18 @@ export function App() {
     if (!activeTrack || !audioRef.current) return;
 
     const audio = audioRef.current;
+    audio.volume = volume;
     audio.currentTime = 0;
     setCurrentTime(0);
     setDuration(0);
     playAudio();
   }, [activeTrack]);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = volume;
+    }
+  }, [volume]);
 
   const [pageSize, setPageSize] = useState<number>(10);
 
@@ -658,7 +665,7 @@ export function App() {
         {activeTrack && (
           <aside className="card central-audio-player">
             <button
-              className="player-close-btn"
+              className="secondary-btn player-small-btn player-close-btn"
               onClick={closePlayer}
               aria-label="Close player"
             >
@@ -726,13 +733,13 @@ export function App() {
               <div className="player-transport-controls">
                 <button
                   type="button"
-                  className={`secondary-btn player-autoplay-btn ${autoPlayNext ? 'active' : ''}`}
+                  className={`secondary-btn player-small-btn ${autoPlayNext ? 'active' : ''}`}
                   aria-label={autoPlayNext ? 'Autoplay enabled' : 'Autoplay disabled'}
                   aria-pressed={autoPlayNext}
                   title="Autoplay"
                   onClick={() => setAutoPlayNext(current => !current)}
                 >
-                  ↻
+                  ⇄
                 </button>
                 <div className="player-track-transport">
                   {playbackQueue.length > 1 && (
@@ -770,7 +777,7 @@ export function App() {
                 <div className="player-volume-section">
                   <button
                     type="button"
-                    className="secondary-btn player-volume-toggle"
+                    className="secondary-btn player-small-btn"
                     ref={volumeToggleRef}
                     aria-label="Volume settings"
                     aria-expanded={showVolumeControl}
