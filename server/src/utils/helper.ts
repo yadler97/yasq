@@ -43,7 +43,7 @@ export async function validateToken(token: string) {
   // 2. Actual Discord Call
   try {
     const discordUser = (await getDiscordUser(token)) as Participant;
-    if (!discordUser || !discordUser.id) return null;
+    if (!discordUser.id) return null;
 
     const userId = discordUser.id;
     const profile: Participant = {

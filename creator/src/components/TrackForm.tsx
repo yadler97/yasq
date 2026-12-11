@@ -166,7 +166,7 @@ export function TrackForm({
             required={!isEditing && !audioFilename}
             onChange={e => {
               const files = (e.target as HTMLInputElement).files;
-              if (files && files[0]) {
+              if (files?.[0]) {
                 setAudioFile(files[0]);
                 setAudioFilename(files[0].name);
               }
@@ -183,7 +183,7 @@ export function TrackForm({
             accept="image/*"
             onChange={e => {
               const files = (e.target as HTMLInputElement).files;
-              if (files && files[0]) {
+              if (files?.[0]) {
                 setCoverFile(files[0]);
                 setCoverFilename(files[0].name);
               }

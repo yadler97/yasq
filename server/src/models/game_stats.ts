@@ -15,8 +15,6 @@ export class GameStats {
   public bestScoringRound: RoundStats | null = null;
   public leastScoringRound: RoundStats | null = null;
 
-  constructor() {}
-
   private calculateTimeBonusSum(roundResults: UserRoundResult[]): number {
     return roundResults.reduce((sum, result) => {
       const basePoints = BASE_POINTS * result.scoreValue;

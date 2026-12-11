@@ -1219,7 +1219,7 @@ describe('GameInstance - getPartialHint', () => {
       cover: '',
       tags: [],
     } satisfies Track;
-    const newGame = new GameInstance('NEW_' + INSTANCE_ID, HOST);
+    const newGame = new GameInstance(`NEW_${INSTANCE_ID}`, HOST);
 
     await game.selectNextTrack(track);
     await newGame.selectNextTrack(track);

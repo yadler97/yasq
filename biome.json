@@ -50,14 +50,27 @@
     "rules": {
       "preset": "none",
       "complexity": {
+        "preset": "recommended",
         "noAdjacentSpacesInRegex": "error",
         "noExtraBooleanCast": "error",
         "noUselessCatch": "error",
         "noUselessEscapeInRegex": "error",
         "noUselessTypeConstraint": "error",
-        "useSimpleNumberKeys": "off"
+        "useOptionalChain": {
+          "level": "error",
+          "fix": "safe"
+        },
+        "noUselessConstructor": {
+          "level": "warn",
+          "fix": "safe"
+        },
+        "useSimpleNumberKeys": "off",
+        "noImportantStyles": "off",
+        "useLiteralKeys": "off",
+        "noUselessFragments": "off"
       },
       "correctness": {
+        "preset": "recommended",
         "noConstAssign": "error",
         "noConstantCondition": "error",
         "noEmptyCharacterClassInRegex": "error",
@@ -94,10 +107,13 @@
         }
       },
       "performance": {
+        "preset": "recommended",
         "noDelete": "error",
-        "noDynamicNamespaceImportAccess": "error"
+        "noDynamicNamespaceImportAccess": "error",
+        "useDomNodeTextContent": "warn"
       },
       "style": {
+        "preset": "none",
         "noCommonJs": "error",
         "useImportsFirst": "error",
         "useImportType": {
@@ -110,6 +126,10 @@
           "level": "error",
           "fix": "safe"
         },
+        "useTemplate": {
+          "level": "warn",
+          "fix": "safe"
+        },
         "useArrayLiterals": "error",
         "useAsConstAssertion": "error",
         "noNamespace": "off",
@@ -117,7 +137,14 @@
         "useErrorCause": "off"
       },
       "suspicious": {
+        "preset": "recommended",
         "useGetterReturn": "error",
+        "useIterableCallbackReturn": {
+          "level": "error",
+          "options": {
+            "checkForEach": false
+          }
+        },
         "useNamespaceKeyword": "error",
         "noAsyncPromiseExecutor": "error",
         "noCatchAssign": "error",
@@ -147,6 +174,7 @@
         "noRedeclare": "error",
         "noShadowRestrictedNames": "error",
         "noSparseArray": "error",
+        "noConstEnum": "error",
         "noUnassignedVariables": "error",
         "noUnsafeDeclarationMerging": "error",
         "noUnsafeNegation": "error",
@@ -158,14 +186,17 @@
         "noExplicitAny": "warn",
         "noEmptyBlockStatements": "off",
         "noUnusedExpressions": "off",
-        "noExportsInTest": "off"
+        "noExportsInTest": "off",
+        "noDuplicateProperties": "off",
+        "noConfusingVoidType": "off"
       },
       "a11y": {
         "preset": "none",
         "useButtonType": "error",
         "noLabelWithoutControl": "error",
         "noSvgWithoutTitle": "error",
-        "useSemanticElements": "info"
+        "useSemanticElements": "info",
+        "noAutofocus": "off"
       },
       "nursery": {
         "noFloatingPromises": "error",
