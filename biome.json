@@ -69,6 +69,7 @@
         "noPrecisionLoss": "error",
         "noSelfAssign": "error",
         "noSetterReturn": "error",
+        "noChildrenProp": "error",
         "noSwitchDeclarations": "error",
         "noUndeclaredVariables": "error",
         "noUnreachable": "error",
@@ -134,6 +135,7 @@
         "noDuplicateObjectKeys": "error",
         "noDuplicateParameters": "error",
         "noExtraNonNullAssertion": "error",
+        "noUselessEscapeInString": "error",
         "noFallthroughSwitchClause": "error",
         "noFunctionAssign": "error",
         "noImportAssign": "error",
@@ -158,6 +160,10 @@
         "noUnusedExpressions": "off",
         "noExportsInTest": "off"
       },
+      "a11y": {
+        "preset": "none",
+        "useButtonType": "error"
+      },
       "nursery": {
         "noFloatingPromises": "error",
         "noUselessAwait": "error"
@@ -166,17 +172,17 @@
   },
   "javascript": {
     "formatter": {
-      "jsxQuoteStyle": "double",
       "quoteProperties": "asNeeded",
       "trailingCommas": "es5",
       "semicolons": "always",
       "arrowParentheses": "asNeeded",
       "bracketSameLine": false,
       "quoteStyle": "single",
+      "jsxQuoteStyle": "double",
       "attributePosition": "multiline",
       "bracketSpacing": true
     },
-    "globals": []
+    "globals": ["navigator", "window", "document"]
   },
   "markdown": { "parser": { "frontmatter": true } },
   "css": {
@@ -227,10 +233,6 @@
           }
         }
       }
-    },
-    {
-      "includes": ["**/*.{js,jsx,ts,tsx}"],
-      "javascript": { "globals": ["navigator", "window", "document"] }
     },
     {
       "includes": [

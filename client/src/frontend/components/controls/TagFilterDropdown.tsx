@@ -60,6 +60,7 @@ export const TagFilterDropdown = ({
     <div className="filter-dropdown">
       <div className="dropdown-trigger-wrapper">
         <button
+          type="button"
           className={`dropdown-trigger ${activeCount > 0 ? 'active' : ''}`}
           onClick={() => (isOpen.value = !isOpen.value)}
           onKeyDown={e => {
@@ -75,6 +76,7 @@ export const TagFilterDropdown = ({
 
         {activeCount > 0 && (
           <button
+            type="button"
             onClick={clearAll}
             title="Clear all filters"
           >

@@ -156,6 +156,7 @@ export const TrackSelectionView = ({ isHost }: { isHost: boolean }) => {
           />
           {searchTerm.value && (
             <button
+              type="button"
               onClick={() => (searchTerm.value = '')}
               title="Clear search"
             >
@@ -165,6 +166,7 @@ export const TrackSelectionView = ({ isHost }: { isHost: boolean }) => {
         </div>
 
         <button
+          type="button"
           disabled={filteredTracks.value.filter(t => !t.played).length === 0}
           onClick={selectRandom}
           title="Select a random track from the current list"
@@ -230,6 +232,7 @@ export const TrackSelectionView = ({ isHost }: { isHost: boolean }) => {
               </div>
 
               <button
+                type="button"
                 className="track-select-btn"
                 disabled={track.played}
                 onClick={async e => {

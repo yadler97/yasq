@@ -49,6 +49,7 @@ export const ReadyButton = ({ promptText }: ReadyButtonProps) => {
   return (
     <div className="shortcut-badge-btn-wrapper">
       <button
+        type="button"
         id="btn-ready"
         className={`ready-btn ${isReady ? 'ready' : ''} ${hasInteracted ? 'interacted' : ''}`}
         onClick={handleReady}

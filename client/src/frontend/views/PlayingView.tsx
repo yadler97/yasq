@@ -56,6 +56,7 @@ const renderJokerHint = (activeHint: JokerHintDto, submit: SubmitFunction) => {
               <div className="choice-button-wrapper">
                 <button
                   key={choice}
+                  type="button"
                   className="choice-button"
                   onClick={async e => {
                     e.preventDefault();
@@ -89,6 +90,7 @@ const renderJokerHint = (activeHint: JokerHintDto, submit: SubmitFunction) => {
           </div>
 
           <button
+            type="button"
             className="choice-button"
             onClick={async e => {
               e.preventDefault();
@@ -486,6 +488,7 @@ export const PlayingView = ({ isHost }: { isHost: boolean }) => {
                     return (
                       <button
                         key={targetId}
+                        type="button"
                         className="spy-select-button"
                         onClick={() => handleJokerUsage(Joker.SPY, targetId)}
                       >
@@ -499,7 +502,12 @@ export const PlayingView = ({ isHost }: { isHost: boolean }) => {
                   })
                 )}
               </div>
-              <button onClick={() => (isSelectingSpyTarget.value = false)}>Cancel</button>
+              <button
+                type="button"
+                onClick={() => (isSelectingSpyTarget.value = false)}
+              >
+                Cancel
+              </button>
             </div>
           )}
 
@@ -515,7 +523,12 @@ export const PlayingView = ({ isHost }: { isHost: boolean }) => {
           {jokerError.value && (
             <div className="joker-error-container">
               <span>⚠️ {jokerError.value}</span>
-              <button onClick={() => (jokerError.value = null)}>Ok</button>
+              <button
+                type="button"
+                onClick={() => (jokerError.value = null)}
+              >
+                Ok
+              </button>
             </div>
           )}
 
@@ -604,8 +617,9 @@ export const PlayingView = ({ isHost }: { isHost: boolean }) => {
                     >
                       <WithTooltip text={tooltipText}>
                         <button
-                          className="joker-icon-btn"
+                          type="button"
                           id={`btn-joker-${type.toLowerCase().replace(/_/g, '-')}`}
+                          className="joker-icon-btn"
                           onClick={() => handleJokerUsage(type)}
                           disabled={isDisabled}
                         >

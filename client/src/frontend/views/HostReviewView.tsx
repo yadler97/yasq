@@ -142,6 +142,7 @@ export const HostReviewView = ({ isHost }: { isHost: boolean }) => {
       )}
 
       <button
+        type="button"
         id="btn-submit-reviewed-results"
         onClick={handleSubmit}
       >

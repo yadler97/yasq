@@ -61,6 +61,7 @@ const ReadyButtonStory = ({
         <ReadyButton promptText={promptText} />
 
         <button
+          type="button"
           id="toggle-settings-btn"
           onClick={() => {
             defaultReadyState.value = !defaultReadyState.value;

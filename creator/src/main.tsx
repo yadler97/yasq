@@ -400,6 +400,7 @@ export function App() {
         <h2>YASQ Creator Dashboard</h2>
         <nav className="main-tabs">
           <button
+            type="button"
             className={`secondary-btn ${isTracksActive ? 'active' : ''}`}
             onClick={() => navigate('/tracks')}
           >
@@ -407,6 +408,7 @@ export function App() {
           </button>
 
           <button
+            type="button"
             className={`secondary-btn ${isPlaylistsActive ? 'active' : ''}`}
             onClick={() => navigate('/playlists')}
           >
@@ -414,6 +416,7 @@ export function App() {
           </button>
 
           <button
+            type="button"
             className={`secondary-btn ${isPermissionsActive ? 'active' : ''}`}
             onClick={() => navigate('/permissions')}
           >
@@ -421,6 +424,7 @@ export function App() {
           </button>
 
           <button
+            type="button"
             className={`secondary-btn ${isSettingsActive ? 'active' : ''}`}
             onClick={() => navigate('/settings')}
           >
@@ -566,6 +570,7 @@ export function App() {
         {activeTrack && (
           <aside className="card central-audio-player">
             <button
+              type="button"
               className="player-close-btn"
               onClick={closePlayer}
               aria-label="Close player"

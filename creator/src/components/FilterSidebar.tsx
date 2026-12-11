@@ -130,6 +130,7 @@ export function FilterSidebar({
             <label>Filter by Tag</label>
             {activeTagCategories.length > 0 && (
               <button
+                type="button"
                 onClick={clearAllTags}
                 className="secondary-btn"
               >

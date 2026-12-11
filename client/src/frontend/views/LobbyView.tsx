@@ -39,6 +39,7 @@ export const LobbyView = ({ isHost }: { isHost: boolean }) => {
         {isHost ? (
           <>
             <button
+              type="button"
               id="btn-start"
               disabled={!allPlayersAreReady}
               onClick={handleStart}

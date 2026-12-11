@@ -122,6 +122,7 @@ export const Sidebar = () => {
             <div className="volume-stack">
               <WithTooltip text={volume.value === 0 ? 'Unmute' : 'Mute'}>
                 <button
+                  type="button"
                   className="mute-button"
                   onClick={toggleMute}
                 >

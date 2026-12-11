@@ -26,6 +26,7 @@ export function InviteButton() {
 
   const buttonElement = (
     <button
+      type="button"
       disabled={!canInvite}
       onClick={async () => {
         try {

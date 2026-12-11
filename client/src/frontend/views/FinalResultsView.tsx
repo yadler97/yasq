@@ -163,6 +163,7 @@ export const FinalResultsView = ({ isHost }: { isHost: boolean }) => {
             {canExport && (
               <div className="export-section">
                 <button
+                  type="button"
                   id="btn-download-image"
                   onClick={handleDownload}
                   disabled={isDownloading}
@@ -196,6 +197,7 @@ export const FinalResultsView = ({ isHost }: { isHost: boolean }) => {
                 </select>
 
                 <button
+                  type="button"
                   onClick={handlePostToChannel}
                   disabled={isPosting || hasPosted || !selectedChannel}
                 >
@@ -209,6 +211,7 @@ export const FinalResultsView = ({ isHost }: { isHost: boolean }) => {
             )}
 
             <button
+              type="button"
               id="btn-restart"
               disabled={!allPlayersReady}
               onClick={handleRestart}

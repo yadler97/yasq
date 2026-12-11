@@ -57,6 +57,7 @@ export function PlaylistForm({ isEditing, indexedPlaylist, tracks, onSuccess, on
     <>
       <div className="tab-actions">
         <button
+          type="button"
           onClick={onCancel}
           className="secondary-btn"
         >

@@ -205,6 +205,7 @@ export function PermissionsList({
         {totalPages > 1 && (
           <div className="pagination">
             <button
+              type="button"
               className="secondary-btn"
               disabled={currentPage === 1}
               onClick={() => onNavigate(`/permissions?page=${currentPage - 1}`)}
@@ -216,6 +217,7 @@ export function PermissionsList({
                 typeof page === 'number' ? (
                   <button
                     key={index}
+                    type="button"
                     className={`secondary-btn page-btn ${currentPage === page ? 'active' : ''}`}
                     onClick={() => onNavigate(`/permissions?page=${page}`)}
                   >
@@ -232,6 +234,7 @@ export function PermissionsList({
               )}
             </div>
             <button
+              type="button"
               className="secondary-btn"
               disabled={currentPage === totalPages}
               onClick={() => onNavigate(`/permissions?page=${currentPage + 1}`)}

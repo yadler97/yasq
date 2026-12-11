@@ -87,6 +87,7 @@ export const GameSettings = ({ onSettingsEdit }: { onSettingsEdit?: () => Promis
             {activeTimeBonusSample && (
               <WithTooltip text="Click for more info">
                 <button
+                  type="button"
                   className="time-bonus-info-btn"
                   onClick={openTimeBonusDialog}
                 >
@@ -162,6 +163,7 @@ export const GameSettings = ({ onSettingsEdit }: { onSettingsEdit?: () => Promis
 
       {onSettingsEdit !== undefined && (
         <button
+          type="button"
           id="settings-edit-btn"
           onClick={onSettingsEdit}
           title="Edit Game Settings"

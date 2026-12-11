@@ -330,6 +330,7 @@ export const RoundResultsView = ({ isHost }: { isHost: boolean }) => {
 
       {isHost ? (
         <button
+          type="button"
           id="btn-next-round"
           disabled={!allPlayersReady}
           onClick={handleNextRound}

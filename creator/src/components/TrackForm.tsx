@@ -112,6 +112,7 @@ export function TrackForm({
     <>
       <div className="tab-actions">
         <button
+          type="button"
           onClick={onCancel}
           className="secondary-btn"
         >

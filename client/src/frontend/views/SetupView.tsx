@@ -260,6 +260,7 @@ export const SetupView = ({ isHost }: { isHost: boolean }) => {
           </div>
 
           <button
+            type="button"
             id="btn-start"
             disabled={isSubmitting.value}
             onClick={handleConfirmSettings}
