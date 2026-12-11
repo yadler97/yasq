@@ -164,6 +164,7 @@
         "preset": "none",
         "useButtonType": "error",
         "noLabelWithoutControl": "error",
+        "noSvgWithoutTitle": "error",
         "useSemanticElements": "info"
       },
       "nursery": {

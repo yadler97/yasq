@@ -740,6 +740,7 @@ export const TimeBonusPlot = ({ data, participants, currentPlayer }: TimeBonusPl
           ref={svgRef}
           viewBox={`0 0 ${plot.width} ${svgHeight}`}
           class="time-bonus-plot"
+          role="presentation"
         >
           <defs>{plotDefinitions}</defs>
 
