@@ -108,10 +108,10 @@ export const FinalResultsView = ({ isHost }: { isHost: boolean }) => {
   };
 
   useEffect(() => {
-    if (!isHost) return;
+    if (!isHost || !discordSdk.guildId) return;
 
     backend
-      .getDiscordChannels(discordSdk.guildId!)
+      .getDiscordChannels(discordSdk.guildId)
       .then((data: any) => setChannels(data))
       .catch(() => setChannels([]));
   }, [isHost]);

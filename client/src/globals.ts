@@ -47,7 +47,13 @@ export const discordSdk: AbstractDiscordSdk = getDiscordSdk();
 export const backend = signal<BackendApiFacade | null>(null);
 export const participants = signal<Participant[]>([]);
 
-export const BackendContext = createContext<BackendApiFacade>(null!);
+const uninitializedBackend = new Proxy({} as BackendApiFacade, {
+  get() {
+    throw new Error('useBackend was called before <BackendContext.Provider> was set');
+  },
+});
+
+export const BackendContext = createContext<BackendApiFacade>(uninitializedBackend);
 export const useBackend = (): BackendApiFacade => useContext(BackendContext);
 
 export const gameStatus = signal<GameStatus>({

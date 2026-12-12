@@ -49,11 +49,16 @@ export const syncClockWithServer = async (sampleCount = 8): Promise<number> => {
   samples.sort((a, b) => a.roundTripTime - b.roundTripTime);
 
   // Use offset from the fastest packet exchange
-  serverClockOffset = samples[0]!.clientOffset;
-  latency = samples[0]!.roundTripTime / 2;
-  console.log(`[TimeSync] Clock synced. Offset: ${serverClockOffset.toFixed(2)}ms, latency: ${latency}ms)`);
+  const fastestSample = samples[0];
+  if (fastestSample) {
+    serverClockOffset = fastestSample.clientOffset;
+    latency = fastestSample.roundTripTime / 2;
+    console.log(`[TimeSync] Clock synced. Offset: ${serverClockOffset.toFixed(2)}ms, latency: ${latency}ms)`);
 
-  emitGameEvent(GameEvent.TIME_SYNCED, -serverClockOffset, latency);
+    emitGameEvent(GameEvent.TIME_SYNCED, -serverClockOffset, latency);
+  } else {
+    console.log('[TimeSync] Failed to sync clock.');
+  }
 
   return serverClockOffset;
 };

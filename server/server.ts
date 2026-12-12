@@ -87,8 +87,9 @@ export function validateDataSource(
   // Ensure source path actually exists
   if (!fs.existsSync(resolvedTarget)) {
     // Fallback: If there is only one subdirectory in dataRoot and the user did not explicitly set a DATA_SOURCE, take that one
-    if (!process.env.DATA_SOURCE && dataSubdirectories.length === 1) {
-      const assumedDataSource = dataSubdirectories[0]!.name;
+    const firstSubdir = dataSubdirectories[0];
+    if (!process.env.DATA_SOURCE && dataSubdirectories.length === 1 && firstSubdir) {
+      const assumedDataSource = firstSubdir.name;
       process.env.DATA_SOURCE = assumedDataSource;
       resolvedTarget = path.join(dataRoot, assumedDataSource);
     } else {

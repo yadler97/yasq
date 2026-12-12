@@ -1,7 +1,7 @@
 import { signal } from '@preact/signals';
 import { render } from 'preact';
 
-import { backend, BackendContext, discordSdk, gameStatus, isMac, participants } from '@globals';
+import { BackendContext, backend, discordSdk, gameStatus, isMac, participants } from '@globals';
 import { GamePhase } from '@yasq/shared';
 
 import { FinalResultsView } from '@views/FinalResultsView';
@@ -134,7 +134,11 @@ const renderView = (isHost: boolean) => {
   }
 };
 
-render(<App />, document.getElementById('app')!);
+const appRoot = document.getElementById('app');
+if (!appRoot) {
+  throw new Error('Boot failed: No element with id "app" found in index.html');
+}
+render(<App />, appRoot);
 
 export const initializeApplication = async () => {
   isInitializing.value = true;

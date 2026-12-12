@@ -233,8 +233,9 @@ export class BackendApiFacade {
   }
 
   public async getSampleTimeBonusSummary(bonusType: TimeBonus): Promise<TimeBonusPlotPayload> {
-    if (this.sampleBonusCache.has(bonusType)) {
-      return this.sampleBonusCache.get(bonusType)!;
+    const cachedPayload = this.sampleBonusCache.get(bonusType);
+    if (cachedPayload !== undefined) {
+      return cachedPayload;
     }
 
     const response = await BackendApiFacade.apiFetch(`/samples/time-bonus/${bonusType}/summary`);

@@ -611,4 +611,8 @@ export function App() {
   );
 }
 
-render(<App />, document.getElementById('app')!);
+const appRoot = document.getElementById('app');
+if (!appRoot) {
+  throw new Error('Boot failed: No element with id "app" found in index.html');
+}
+render(<App />, appRoot);

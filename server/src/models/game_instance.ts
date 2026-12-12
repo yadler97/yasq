@@ -149,15 +149,15 @@ export class GameInstance {
   }
 
   public submitGuess(userId: UserId, guessText: string): { current: number; total: number } {
-    this.guesses[this.state.round] ??= {};
+    const roundGuesses = (this.guesses[this.state.round] ??= {});
 
     const timeTaken = this.state.playback
       ? Math.min(Date.now() - this.state.playback.startTime, this.settings.maxGuessTime)
       : this.settings.maxGuessTime;
 
-    this.guesses[this.state.round]![userId] = new UserGuess(guessText, timeTaken);
+    roundGuesses[userId] = new UserGuess(guessText, timeTaken);
     const totalPlayers = Array.from(this.registeredUsers).filter(userId => !this.isHost(userId)).length;
-    const guessersCount = Object.keys(this.guesses[this.state.round] ?? {}).length;
+    const guessersCount = Object.keys(roundGuesses).length;
 
     if (guessersCount >= totalPlayers) {
       this.state.phase = GamePhase.HOST_REVIEW;

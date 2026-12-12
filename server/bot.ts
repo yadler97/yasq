@@ -165,7 +165,7 @@ async function handleRankCommand(interaction: ChatInputCommandInteraction) {
         name: getDisplayName({
           ...targetUser,
           avatar: targetUser.avatar ?? '',
-          global_name: targetUser.globalName!,
+          global_name: targetUser.globalName ?? undefined,
           ...(member?.nickname ? { nickname: member.nickname } : {}),
         }),
         iconURL: targetUser.displayAvatarURL(),
@@ -247,8 +247,8 @@ async function handlePlayCommand(interaction: ChatInputCommandInteraction) {
     }
 
     // Clean up audio player from playlist command if it exists
-    if (activeAudioPlayers.has(interaction.guildId!)) {
-      activeAudioPlayers.delete(interaction.guildId!);
+    if (interaction.guildId && activeAudioPlayers.has(interaction.guildId)) {
+      activeAudioPlayers.delete(interaction.guildId);
     }
 
     try {
@@ -404,7 +404,9 @@ async function handlePlaylistCommand(interaction: ChatInputCommandInteraction) {
               .send(`✅ Finished playing playlist **${playlist.name}**.`)
               .catch(() => {});
           }
-          activeAudioPlayers.delete(interaction.guildId!);
+          if (interaction.guildId) {
+            activeAudioPlayers.delete(interaction.guildId);
+          }
           return;
         }
 
@@ -444,14 +446,16 @@ async function handlePlaylistCommand(interaction: ChatInputCommandInteraction) {
         }
       };
 
-      activeAudioPlayers.set(interaction.guildId!, {
-        player: voiceSession.player,
-        voiceChannelId: voiceSession.targetVoiceChannel.id,
-        skipFn: () => {
-          // Stopping the player triggers the Idle event, which loads the next track
-          voiceSession.player.stop();
-        },
-      });
+      if (interaction.guildId) {
+        activeAudioPlayers.set(interaction.guildId, {
+          player: voiceSession.player,
+          voiceChannelId: voiceSession.targetVoiceChannel.id,
+          skipFn: () => {
+            // Stopping the player triggers the Idle event, which loads the next track
+            voiceSession.player.stop();
+          },
+        });
+      }
 
       voiceSession.player.on(voice.AudioPlayerStatus.Idle, () => {
         playNextTrack();
@@ -536,7 +540,7 @@ async function handlePlaylistCommand(interaction: ChatInputCommandInteraction) {
 }
 
 async function handleSkipCommand(interaction: ChatInputCommandInteraction) {
-  const activeSession = activeAudioPlayers.get(interaction.guildId!);
+  const activeSession = interaction.guildId ? activeAudioPlayers.get(interaction.guildId) : undefined;
   if (!activeSession) {
     await interaction.reply({
       content: '❌ There is no active playlist playing right now.',
@@ -575,7 +579,7 @@ async function handleSkipCommand(interaction: ChatInputCommandInteraction) {
 
 async function handleLeaveCommand(interaction: ChatInputCommandInteraction) {
   const voice = await import('@discordjs/voice');
-  const connection = voice.getVoiceConnection(interaction.guildId!);
+  const connection = interaction.guildId ? voice.getVoiceConnection(interaction.guildId) : undefined;
 
   if (!connection) {
     await interaction.reply({
@@ -608,8 +612,8 @@ async function handleLeaveCommand(interaction: ChatInputCommandInteraction) {
 
   connection.destroy();
 
-  if (activeAudioPlayers.has(interaction.guildId!)) {
-    activeAudioPlayers.delete(interaction.guildId!);
+  if (interaction.guildId && activeAudioPlayers.has(interaction.guildId)) {
+    activeAudioPlayers.delete(interaction.guildId);
   }
 
   await interaction.reply('👋 Bye!');

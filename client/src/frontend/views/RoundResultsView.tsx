@@ -157,7 +157,7 @@ export const RoundResultsView = ({ isHost }: { isHost: boolean }) => {
           <>
             <div>
               {results.map((res: RoundResultDto) => {
-                const user = findUser(participants.value, res.userId!);
+                const user = findUser(participants.value, res.userId);
 
                 return (
                   <div
@@ -173,9 +173,9 @@ export const RoundResultsView = ({ isHost }: { isHost: boolean }) => {
                     <div className="round-result-box">
                       <RoundBubblesGroup
                         rounds={[res]}
-                        userId={res.userId!}
+                        userId={res.userId}
                       />
-                      <span className="time-display">{res.time!.toFixed(1)}s</span>
+                      <span className="time-display">{res.time ? `${res.time.toFixed(1)}s` : '-'}</span>
                     </div>
                   </div>
                 );

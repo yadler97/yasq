@@ -1,4 +1,5 @@
-import type { NextFunction, Request, Response } from 'express';
+import type { Request, RequestHandler, Response, Router } from 'express';
+import express from 'express';
 import { z } from 'zod';
 
 import type { GameInstance } from '../src/models/game_instance.js';
@@ -6,57 +7,126 @@ import { validateToken } from '../src/utils/helper.js';
 import { LogCategory, logger } from '../src/utils/logger.js';
 import { ApiError } from './errors.js';
 
-declare global {
-  namespace Express {
-    // Extend Request type by additional optional fields
-    interface Request {
-      userId?: string;
-      token?: string;
-      game?: GameInstance;
+type Locals = Record<string, unknown>;
+type NoLocals = Record<never, never>;
+export type AuthLocals = { userId: string; token: string };
+export type GameLocals = { game: GameInstance };
+
+/** Adds new locals (validated request data) to the already accumulated ones */
+export type Step<In extends Locals, Out extends Locals> = (req: Request, locals: In) => Out | Promise<Out>;
+/** Validates specific properties about the request or its locals */
+export type Guard<In extends Locals> = (req: Request, locals: In) => void | Promise<void>;
+export type Handler<L extends Locals> = (req: Request, res: Response<unknown, L>) => unknown;
+
+type HttpMethod = 'get' | 'post' | 'put' | 'patch' | 'delete';
+
+interface RouteDefinition {
+  method: HttpMethod;
+  path: string;
+  handlers: RequestHandler[];
+}
+
+export class RouteScope<L extends Locals> {
+  protected constructor(
+    protected readonly routes: RouteDefinition[],
+    private readonly prefix: string,
+    private readonly stages: readonly RequestHandler[]
+  ) {}
+
+  /** Routes registered on the returned scope get this path prefix and inherit the current chain. */
+  scope(prefix: string): RouteScope<L> {
+    return new RouteScope<L>(this.routes, this.prefix + prefix, this.stages);
+  }
+
+  with<Out extends Locals>(step: Step<L, Out>): RouteScope<L & Out> {
+    return new RouteScope<L & Out>(this.routes, this.prefix, [
+      ...this.stages,
+      async (req, res, next) => {
+        Object.assign(res.locals, await step(req, res.locals as L));
+        next();
+      },
+    ]);
+  }
+
+  guard(check: Guard<L>): RouteScope<L> {
+    return new RouteScope<L>(this.routes, this.prefix, [
+      ...this.stages,
+      async (req, res, next) => {
+        await check(req, res.locals as L);
+        next();
+      },
+    ]);
+  }
+
+  get(path: string, handler: Handler<L>) {
+    this.add('get', path, handler);
+  }
+  post(path: string, handler: Handler<L>) {
+    this.add('post', path, handler);
+  }
+  put(path: string, handler: Handler<L>) {
+    this.add('put', path, handler);
+  }
+  patch(path: string, handler: Handler<L>) {
+    this.add('patch', path, handler);
+  }
+  delete(path: string, handler: Handler<L>) {
+    this.add('delete', path, handler);
+  }
+
+  private add(method: HttpMethod, path: string, handler: Handler<L>) {
+    this.routes.push({ method, path: this.prefix + path, handlers: [...this.stages, handler as RequestHandler] });
+  }
+}
+
+/** The root scope. Only it can produce the Express router. */
+export class RouteBuilder extends RouteScope<NoLocals> {
+  constructor() {
+    super([], '', []);
+  }
+
+  build(): Router {
+    const router = express.Router();
+    for (const { method, path, handlers } of this.routes) {
+      router[method](path, ...handlers);
     }
+    return router;
   }
 }
 
 /**
  * Authenticate a user via the Discord OAuth2 API based on the request's authorization header.
  */
-export const authenticateUser = async (req: Request, _res: Response, next: NextFunction) => {
+export const authenticateUser: Step<NoLocals, AuthLocals> = async req => {
   const authHeader = req.headers.authorization;
   if (!authHeader) throw new ApiError(401, 'No token provided', req);
 
   const token = authHeader.split(' ')[1] || '';
   const userId = await validateToken(token);
 
-  if (!userId) {
-    throw new ApiError(401, 'Invalid Discord token', req);
-  }
+  if (!userId) throw new ApiError(401, 'Invalid Discord token', req);
 
-  req.token = token;
-  req.userId = userId;
-  next();
+  return { token, userId };
 };
 
 /**
  * Checks if the requesting user is the game's host.
  */
-export const isHost = (req: Request, _res: Response, next: NextFunction) => {
-  const userId = req.userId;
-
-  if (!userId || !req.game?.isHost(userId!)) {
-    logger.warn(`Unauthorized host attempt by user ${userId}`, LogCategory.SECURITY, req.body?.instanceId ?? null);
+export const isHost: Guard<AuthLocals & GameLocals> = (req, { userId, game }) => {
+  if (!game.isHost(userId)) {
+    logger.warn(`Unauthorized host attempt by user ${userId}`, LogCategory.SECURITY, game.instanceId);
     throw new ApiError(403, 'Only host can perform this action', req);
   }
-
-  next();
 };
 
 /**
  * Fetches the correct {@link GameInstance} based on the `instanceId` targeted by the request.
  */
-export type FetchGameMiddleware = (req: Request, _res: Response, next: NextFunction) => void;
+export type FetchGameMiddleware = Step<NoLocals, GameLocals>;
 
-export const createFetchGameMiddleware = (instances: Record<string, GameInstance>): FetchGameMiddleware => {
-  return (req: Request, _res: Response, next: NextFunction) => {
+export const createFetchGameMiddleware =
+  (instances: Record<string, GameInstance>): FetchGameMiddleware =>
+  req => {
     const instanceId = (req.params?.instanceId || req.body?.instanceId || req.query?.instanceId) as string | undefined;
     const game = instanceId ? instances[instanceId] : undefined;
 
@@ -64,10 +134,8 @@ export const createFetchGameMiddleware = (instances: Record<string, GameInstance
       throw new ApiError(400, `Instance '${instanceId}' not found`, req);
     }
 
-    req.game = game;
-    next();
+    return { game };
   };
-};
 
 export enum SanitizationMode {
   NO_SANITIZATION = 'loose',

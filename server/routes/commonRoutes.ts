@@ -2,7 +2,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { Router } from 'express';
-import express from 'express';
 import { z } from 'zod';
 
 import type { JokerHintDto, Participant, RoundResultDto, TimeBonusSummary, Track } from '@yasq/shared';
@@ -28,23 +27,30 @@ import type { LogContext } from '../src/utils/logger.js';
 import { LogCategory, logger } from '../src/utils/logger.js';
 import { generateSampleTimeBonusSummary, SAMPLE_PARTICIPANTS } from '../src/utils/samples.js';
 import { ApiError } from './errors.js';
-import { authenticateUser, createFetchGameMiddleware, defineSchema, validateRequest } from './middleware.js';
+import {
+  authenticateUser,
+  createFetchGameMiddleware,
+  defineSchema,
+  RouteBuilder,
+  validateRequest,
+} from './middleware.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export const setupCommonRoutes = (instances: Record<string, GameInstance>, getTracks: () => Track[]): Router => {
   const fetchGame = createFetchGameMiddleware(instances);
-  const router = express.Router();
 
-  // Automatically run this middleware for all paths starting with an instance resource identifier
-  router.use(`/${INSTANCE_PATH}`, fetchGame);
+  const allRoutes = new RouteBuilder();
+
+  const instanceRoutes = allRoutes.scope(`/${INSTANCE_PATH}`).with(fetchGame);
+  const postAuthInstanceRoutes = instanceRoutes.with(authenticateUser);
 
   const requestAuthTokenBodySchema = defineSchema({
     code: z.string().trim().nonempty(),
   });
 
-  router.post('/auth/token', async (req, res) => {
+  allRoutes.post('/auth/token', async (req, res) => {
     const { code } = validateRequest(req, requestAuthTokenBodySchema);
 
     try {
@@ -72,7 +78,7 @@ export const setupCommonRoutes = (instances: Record<string, GameInstance>, getTr
     error: z.union([z.string(), serializedErrorSchema]).optional(),
   });
 
-  router.post('/log', (req, res) => {
+  allRoutes.post('/log', (req, res) => {
     const { level, message, instanceId, userId, error } = validateRequest(req, logSchema);
 
     const logContext: LogContext = {
@@ -90,11 +96,9 @@ export const setupCommonRoutes = (instances: Record<string, GameInstance>, getTr
     ready: z.boolean(),
   });
 
-  router.patch(`/${INSTANCE_PATH}/ready`, authenticateUser, async (req, res) => {
+  postAuthInstanceRoutes.patch(`/ready`, async (req, res) => {
     const { ready: isReady } = validateRequest(req, setReadyBodySchema);
-
-    const userId = req.userId!;
-    const game = req.game!;
+    const { userId, game } = res.locals;
 
     if (isReady) {
       game.readyPlayers.add(userId);
@@ -118,7 +122,7 @@ export const setupCommonRoutes = (instances: Record<string, GameInstance>, getTr
     setupDuration: z.number(),
   });
 
-  router.patch(`/${INSTANCE_PATH}/round/:roundNumber/ready`, authenticateUser, async (req, res) => {
+  postAuthInstanceRoutes.patch(`/round/:roundNumber/ready`, async (req, res) => {
     const {
       roundNumber,
       ready: isReady,
@@ -128,8 +132,7 @@ export const setupCommonRoutes = (instances: Record<string, GameInstance>, getTr
       body: setRoundReadyBodySchema,
     });
 
-    const userId = req.userId!;
-    const game = req.game!;
+    const { userId, game } = res.locals;
 
     // Check if current game state conflicts with the request
     if (roundNumber !== game.state.round) {
@@ -146,9 +149,8 @@ export const setupCommonRoutes = (instances: Record<string, GameInstance>, getTr
     res.sendStatus(status);
   });
 
-  router.get(`/${INSTANCE_PATH}/current-track`, authenticateUser, async (req, res) => {
-    const userId = req.userId!;
-    const game = req.game!;
+  postAuthInstanceRoutes.get(`/current-track`, async (_req, res) => {
+    const { userId, game } = res.locals;
 
     if (game?.state.phase === GamePhase.PLAYING) {
       const trackInfo = game.trackInfo;
@@ -171,9 +173,8 @@ export const setupCommonRoutes = (instances: Record<string, GameInstance>, getTr
     res.send({ url: null });
   });
 
-  router.get(`/${INSTANCE_PATH}/available-jokers`, authenticateUser, async (req, res) => {
-    const userId = req.userId!;
-    const game = req.game!;
+  postAuthInstanceRoutes.get(`/available-jokers`, async (_req, res) => {
+    const { userId, game } = res.locals;
 
     // Filter out the ones the user has already used
     const available = [...game.settings.enabledJokers].filter(joker => game.canUseJoker(userId, joker));
@@ -189,11 +190,9 @@ export const setupCommonRoutes = (instances: Record<string, GameInstance>, getTr
     targetId: z.string().trim().nonempty().optional(),
   });
 
-  router.patch(`/${INSTANCE_PATH}/jokers`, authenticateUser, async (req, res) => {
+  postAuthInstanceRoutes.patch(`/jokers`, async (req, res) => {
     const { type, targetId } = validateRequest(req, useJokerBodySchema);
-
-    const userId = req.userId!;
-    const game = req.game!;
+    const { userId, game } = res.locals;
 
     if (!game.settings.enabledJokers.has(type)) {
       throw new ApiError(403, 'Joker not enabled for this game', req);
@@ -275,11 +274,9 @@ export const setupCommonRoutes = (instances: Record<string, GameInstance>, getTr
     guess: z.string().max(MAX_GUESS_LENGTH, 'Guess must be between 1 and 100 characters'),
   });
 
-  router.post(`/${INSTANCE_PATH}/guesses`, authenticateUser, async (req, res) => {
+  postAuthInstanceRoutes.post(`/guesses`, async (req, res) => {
     const { guess } = validateRequest(req, sendGuessBodySchema);
-
-    const userId = req.userId!;
-    const game = req.game!;
+    const { userId, game } = res.locals;
 
     if (!game.registeredUsers.has(userId)) {
       throw new ApiError(403, `User ${userId} is not registered with this instance.`, req);
@@ -301,9 +298,9 @@ export const setupCommonRoutes = (instances: Record<string, GameInstance>, getTr
     res.send({ status: 'submitted' });
   });
 
-  router.get(`/${INSTANCE_PATH}/round-results`, async (req, res) => {
+  instanceRoutes.get(`/round-results`, async (req, res) => {
     const userId = (req.query.user_id || req.query.userId) as string;
-    const game = req.game!;
+    const { game } = res.locals;
 
     if (game?.state.phase !== GamePhase.ROUND_RESULTS) {
       throw new ApiError(409, 'Results not ready yet.', req);
@@ -340,8 +337,8 @@ export const setupCommonRoutes = (instances: Record<string, GameInstance>, getTr
     });
   });
 
-  router.get(`/${INSTANCE_PATH}/final-results`, async (req, res) => {
-    const game = req.game!;
+  instanceRoutes.get(`/final-results`, async (req, res) => {
+    const { game } = res.locals;
 
     if (game?.state.phase !== GamePhase.FINAL_RESULTS) {
       throw new ApiError(409, 'Game has not finished yet.', req);
@@ -396,7 +393,7 @@ export const setupCommonRoutes = (instances: Record<string, GameInstance>, getTr
     timeBonusType: z.enum(TimeBonus),
   });
 
-  router.get(`/samples/time-bonus/:timeBonusType/summary`, async (req, res) => {
+  allRoutes.get(`/samples/time-bonus/:timeBonusType/summary`, async (req, res) => {
     const { timeBonusType: bonusType } = validateRequest(req, { params: getTimeBonusSampleParamsSchema });
 
     const participants: Participant[] = SAMPLE_PARTICIPANTS;
@@ -408,5 +405,5 @@ export const setupCommonRoutes = (instances: Record<string, GameInstance>, getTr
     });
   });
 
-  return router;
+  return allRoutes.build();
 };

@@ -1,5 +1,4 @@
 import type { Router } from 'express';
-import express from 'express';
 import { z } from 'zod';
 
 import { INSTANCE_PATH } from '@yasq/shared';
@@ -10,20 +9,22 @@ import { Leaderboard } from '../src/models/leaderboard.js';
 import { userDataCache } from '../src/utils/helper.js';
 import { LogCategory, logger } from '../src/utils/logger.js';
 import { ApiError } from './errors.js';
-import { createFetchGameMiddleware, defineSchema, validateRequest } from './middleware.js';
+import { createFetchGameMiddleware, defineSchema, RouteBuilder, validateRequest } from './middleware.js';
 
 export const setupMockRoutes = (
   instances: Record<string, GameInstance>,
   notifyGameSubscribers: (updatedGame: GameInstance) => void
 ): Router => {
   const fetchGame = createFetchGameMiddleware(instances);
-  const router = express.Router();
+
+  const allRoutes = new RouteBuilder();
+  const instanceRoutes = allRoutes.scope(`/${INSTANCE_PATH}`).with(fetchGame);
 
   const createInstanceParamsSchema = defineSchema({
     instanceId: z.string().trim().nonempty(),
   });
 
-  router.post(`/${INSTANCE_PATH}`, (req, res) => {
+  allRoutes.post(`/${INSTANCE_PATH}`, (req, res) => {
     const { instanceId } = validateRequest(req, createInstanceParamsSchema);
 
     const createdGame = setMockState(req.body);
@@ -35,8 +36,8 @@ export const setupMockRoutes = (
     res.status(200).send({ message: 'Mock data loaded', instance: createdGame });
   });
 
-  router.patch(`/${INSTANCE_PATH}`, fetchGame, (req, res) => {
-    const game = req.game!;
+  instanceRoutes.patch(`/`, (req, res) => {
+    const { game } = res.locals;
 
     if (!game) {
       throw new ApiError(404, 'Instance not found', req);
@@ -99,8 +100,8 @@ export const setupMockRoutes = (
     res.status(200).send({ message: 'Instance updated', instance: game });
   });
 
-  router.delete(`/${INSTANCE_PATH}`, fetchGame, (req, res) => {
-    const game = req.game!;
+  instanceRoutes.delete(`/`, (_req, res) => {
+    const { game } = res.locals;
     const instanceId = game.instanceId;
 
     if (instances[instanceId]) {
@@ -114,7 +115,7 @@ export const setupMockRoutes = (
     res.status(204).send();
   });
 
-  return router;
+  return allRoutes.build();
 };
 
 export function setMockState(stateData: any): GameInstance {
@@ -130,8 +131,19 @@ export function setMockState(stateData: any): GameInstance {
     };
   }
 
-  // Assign standard properties
-  Object.assign(game, stateData);
+  const { settings: settingsOverride, ...rest } = stateData;
+  Object.assign(game, rest);
+
+  // Treat settings separate to ensure enabled jokers are a Set
+  if (settingsOverride) {
+    game.settings = {
+      ...game.settings,
+      ...settingsOverride,
+      enabledJokers: settingsOverride.enabledJokers
+        ? new Set(settingsOverride.enabledJokers)
+        : game.settings.enabledJokers,
+    };
+  }
 
   // Assign complex fields and Sets
   if (stateData.registeredUsers) {
@@ -141,13 +153,6 @@ export function setMockState(stateData: any): GameInstance {
 
   if (stateData.readyPlayers) {
     game.readyPlayers = new Set(stateData.readyPlayers);
-  }
-
-  if (stateData.settings?.enabledJokers) {
-    game.settings = {
-      ...game.settings,
-      enabledJokers: new Set(stateData.settings.enabledJokers),
-    };
   }
 
   if (stateData.leaderboard) {

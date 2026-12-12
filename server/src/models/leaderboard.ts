@@ -101,10 +101,14 @@ export class Leaderboard {
   }
 
   public getOrCreate(userId: string): LeaderboardEntry {
-    if (!this.hasEntry(userId)) {
-      this.addEntry(new LeaderboardEntry(userId));
+    let entry = this.getEntry(userId);
+
+    if (!entry) {
+      entry = new LeaderboardEntry(userId);
+      this.addEntry(entry);
     }
-    return this.getEntry(userId)!;
+
+    return entry;
   }
 
   // Add an entry and maintain the sorted order

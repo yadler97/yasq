@@ -80,12 +80,14 @@ export function loadPermissions(permissionsPath: string): void {
 }
 
 export function isAllowed(userId: string, filename: string): boolean {
-  if (WHITELISTS.has(filename)) {
-    return WHITELISTS.get(filename)!.has(userId);
+  const explicitlyAllowedUsers = WHITELISTS.get(filename);
+  if (explicitlyAllowedUsers !== undefined) {
+    return explicitlyAllowedUsers.has(userId);
   }
 
-  if (BLACKLISTS.has(filename)) {
-    return !BLACKLISTS.get(filename)!.has(userId);
+  const forbiddenUsers = BLACKLISTS.get(filename);
+  if (forbiddenUsers !== undefined) {
+    return !forbiddenUsers.has(userId);
   }
 
   return true;

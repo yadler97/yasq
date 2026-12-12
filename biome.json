@@ -94,6 +94,7 @@
         "useValidTypeof": "error",
         "useYield": "error",
         "noUnusedLabels": "error",
+        "noUnusedFunctionParameters": "warn",
         "noUnusedImports": {
           "level": "error",
           "fix": "safe"
@@ -132,6 +133,7 @@
         },
         "useArrayLiterals": "error",
         "useAsConstAssertion": "error",
+        "noNonNullAssertion": "error",
         "noNamespace": "off",
         "useBlockStatements": "off",
         "useErrorCause": "off"
@@ -188,7 +190,8 @@
         "noUnusedExpressions": "off",
         "noExportsInTest": "off",
         "noDuplicateProperties": "off",
-        "noConfusingVoidType": "off"
+        "noConfusingVoidType": "off",
+        "noAssignInExpressions": "off"
       },
       "a11y": {
         "preset": "none",

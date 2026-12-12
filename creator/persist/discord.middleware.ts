@@ -72,7 +72,11 @@ async function fetchGuildMembers(guildId: string, botToken: string): Promise<Dis
     );
 
     if (members.length < 1000) break;
-    after = members[members.length - 1]!.user.id;
+
+    const lastMember = members[members.length - 1];
+    if (lastMember) {
+      after = lastMember.user.id;
+    }
   }
 
   users.sort((first, second) => first.displayName.localeCompare(second.displayName));

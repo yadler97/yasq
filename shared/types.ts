@@ -25,9 +25,9 @@ import {
 export interface Participant {
   id: string;
   username: string;
-  nickname?: string;
-  global_name?: string;
-  avatar?: string;
+  nickname?: string | undefined;
+  global_name?: string | undefined;
+  avatar?: string | undefined;
 }
 
 export interface Tag {
