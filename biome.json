@@ -167,6 +167,17 @@
           }
         },
         "noSubstr": "error",
+        "useFilenamingConvention": {
+          "level": "error",
+          "options": {
+            "strictCase": true,
+            "requireAscii": true,
+            "filenameCases": [
+              "camelCase",
+              "export"
+            ]
+          }
+        },
         "noNamespace": "off",
         "useBlockStatements": "off",
         "useErrorCause": "off"
@@ -358,6 +369,116 @@
           },
           "suspicious": {
             "noUnnecessaryConditions": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["tests/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": {
+                "filenameCases": [
+                  "camelCase",
+                  "snake_case"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["client/playwright/stories/**/*.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": {
+                "match": "(.+?)[.](story)[.]tsx",
+                "filenameCases": [
+                  "PascalCase"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["client/**/frontend/**/*.tsx", "tests/e2e/pages/**", "tests/creator/pages/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": {
+                "strictCase": true,
+                "requireAscii": true,
+                "filenameCases": [
+                  "PascalCase"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["server/**/src/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": {
+                "strictCase": true,
+                "requireAscii": true,
+                "filenameCases": [
+                  "snake_case"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "tests/e2e/*.ts", "tests/creator/*.ts", "!!tests/**/test_setup.ts"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": {
+                "match": "[0-9]+_[a-z_]+[.]spec[.]ts"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": [
+        "tests/components/**/*.ts"
+      ],
+      "linter": {
+        "rules": {
+          "style": {
+            "useFilenamingConvention": {
+              "level": "error",
+              "options": {
+                "strictCase": true,
+                "match": "([^.]+)[.]((?:desktop|mobile)[.]spec|assertions|object)[.]ts",
+                "filenameCases": ["PascalCase"]
+              }
+            }
           }
         }
       }
