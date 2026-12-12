@@ -669,7 +669,7 @@ button:focus-visible {
 
 .central-audio-player .player-meta {
   display: flex;
-  gap: 10px;
+  gap: 1rem;
 }
 
 .player-meta .track-info {
