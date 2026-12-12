@@ -63,7 +63,7 @@ export const GameSettings = ({ onSettingsEdit }: { onSettingsEdit?: () => Promis
                       <TooltipDiv
                         {...getTabProps(index)}
                         text={JokerIcon?.description || 'Description not available'}
-                        className={`joker-indicator`}
+                        className={'joker-indicator'}
                         role="img"
                         onKeyDown={e => handleKeyDown(e, index, false)}
                       >

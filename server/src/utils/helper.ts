@@ -168,7 +168,7 @@ export function getDataSourceDir(): string {
 }
 
 export function getFilePath(fileName: string) {
-  if (!serverRootDir) throw Error('FATAL: Server root directory has not been set!');
+  if (!serverRootDir) throw new Error('FATAL: Server root directory has not been set!');
 
   return isMockMode()
     ? path.join(serverRootDir, '..', 'mock_data', fileName)

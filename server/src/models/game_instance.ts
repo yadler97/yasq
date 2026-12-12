@@ -333,7 +333,7 @@ export class GameInstance {
     for (let i = 0; i <= samples; i++) {
       const time = (i / samples) * this.settings.maxGuessTime;
       const multiplier = this.calculateTimeMultiplier(time, firstPartiallyCorrectTime);
-      curvePoints.push({ time: time, multiplier: multiplier });
+      curvePoints.push({ time, multiplier });
     }
 
     const playerTimePoints: PlayerTimeBonusPoint[] = [...this.registeredUsers.values()]
@@ -354,7 +354,7 @@ export class GameInstance {
 
     return {
       totalTime: this.settings.maxGuessTime,
-      curvePoints: curvePoints,
+      curvePoints,
       playerGuessTimes: playerTimePoints,
     };
   }
@@ -422,7 +422,7 @@ export class GameInstance {
 
   public playNextTrack(startTime: number) {
     if (!this.trackInfo) {
-      logger.error(`Tried to run playNextTrack without selecting a track first.`, LogCategory.GAME, this.instanceId);
+      logger.error('Tried to run playNextTrack without selecting a track first.', LogCategory.GAME, this.instanceId);
       return;
     }
 

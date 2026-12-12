@@ -152,7 +152,7 @@ export class Leaderboard {
         const r = entry.roundHistory.findLast(rh => rh.round === round);
         return {
           userId: entry.userId,
-          round: round,
+          round,
           guess: r?.guess ?? undefined,
           points: r?.points ?? 0,
           scoreValue: r?.scoreValue ?? 0.0,

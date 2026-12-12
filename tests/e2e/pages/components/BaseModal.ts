@@ -11,7 +11,7 @@ export abstract class BaseModal extends BaseComponent {
     super(page, componentSelector);
 
     this.modal = this.component;
-    this.title = this.modal.locator(`.modal-title`).first();
+    this.title = this.modal.locator('.modal-title').first();
     this.closeBtn = this.modal.locator('button[data-action="close"]');
   }
 }

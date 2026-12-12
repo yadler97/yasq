@@ -84,10 +84,10 @@ export async function saveLeaderboard(leaderboard: Leaderboard): Promise<void> {
   const conn = getDb();
   if (!conn) return;
 
-  const insertGame = conn.prepare(`INSERT INTO games DEFAULT VALUES RETURNING game_id`);
-  const insertUser = conn.prepare(`INSERT INTO users (user_id) VALUES (?) ON CONFLICT (user_id) DO NOTHING`);
+  const insertGame = conn.prepare('INSERT INTO games DEFAULT VALUES RETURNING game_id');
+  const insertUser = conn.prepare('INSERT INTO users (user_id) VALUES (?) ON CONFLICT (user_id) DO NOTHING');
   const insertEntry = conn.prepare(
-    `INSERT INTO entries (game_id, user_id, total_score) VALUES (?, ?, ?) RETURNING entry_id`
+    'INSERT INTO entries (game_id, user_id, total_score) VALUES (?, ?, ?) RETURNING entry_id'
   );
   const insertRound = conn.prepare(
     `INSERT INTO rounds (entry_id, round_num, guess, points, score_value, is_first, time_taken)

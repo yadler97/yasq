@@ -196,7 +196,7 @@ export class AchievementBonusManager {
 
       if (!isCumulative && (trackInfo || roundResults) && isBetter) {
         state.extraData = {
-          ...(trackInfo ? { trackInfo: trackInfo } : {}),
+          ...(trackInfo ? { trackInfo } : {}),
           ...(roundResults ? { round: roundResults[0]?.round } : {}),
         };
       }

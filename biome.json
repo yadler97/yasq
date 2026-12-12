@@ -64,6 +64,7 @@
           "level": "warn",
           "fix": "safe"
         },
+        "noBannedTypes": "error",
         "useSimpleNumberKeys": "off",
         "noImportantStyles": "off",
         "useLiteralKeys": "off",
@@ -116,6 +117,8 @@
       "style": {
         "preset": "none",
         "noCommonJs": "error",
+        "useConst": "error",
+        "useThrowOnlyError": "error",
         "useImportsFirst": "error",
         "useImportType": {
           "level": "error",
@@ -132,8 +135,38 @@
           "fix": "safe"
         },
         "useArrayLiterals": "error",
+        "useConsistentArrayType": {
+          "level": "error",
+          "options": {
+            "syntax": "shorthand"
+          }
+        },
+        "useConsistentArrowReturn": "error",
         "useAsConstAssertion": "error",
+        "useConsistentBuiltinInstantiation": {
+          "level": "error",
+          "fix": "safe"
+        },
+        "useConsistentEnumValueType": "error",
+        "useConsistentMethodSignatures": "error",
+        "useConsistentObjectDefinitions": {
+          "level": "error",
+          "options": {
+            "syntax": "shorthand"
+          }
+        },
+        "useDefaultParameterLast": "error",
+        "useEnumInitializers": "error",
+        "useExportType": "error",
         "noNonNullAssertion": "error",
+        "noUnusedTemplateLiteral": "error",
+        "noExcessiveLinesPerFile": {
+          "level": "warn",
+          "options": {
+            "maxLines": 1000
+          }
+        },
+        "noSubstr": "error",
         "noNamespace": "off",
         "useBlockStatements": "off",
         "useErrorCause": "off"
@@ -148,6 +181,7 @@
           }
         },
         "useNamespaceKeyword": "error",
+        "useErrorMessage": "error",
         "noAsyncPromiseExecutor": "error",
         "noCatchAssign": "error",
         "noClassAssign": "error",
@@ -282,7 +316,14 @@
         },
         "rules": {
           "style": {
-            "noNonNullAssertion": "off"
+            "useConsistentMemberAccessibility": {
+              "level": "error",
+              "options": {
+                "accessibility": "noPublic"
+              }
+            },
+            "noNonNullAssertion": "off",
+            "noMagicNumbers": "off"
           },
           "suspicious": {
             "useExpect": "error",
@@ -312,8 +353,21 @@
       "includes": ["**/*.tsx"],
       "linter": {
         "rules": {
+          "style": {
+            "useConsistentArrowReturn": "off"
+          },
           "suspicious": {
             "noUnnecessaryConditions": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["**/*.css"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noExcessiveLinesPerFile": "off"
           }
         }
       }

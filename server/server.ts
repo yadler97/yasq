@@ -188,7 +188,7 @@ export function setupServer() {
 
   try {
     loadPermissions(permissionsPath);
-    logger.info(`✓ Permissions loaded successfully`, LogCategory.SETUP);
+    logger.info('✓ Permissions loaded successfully', LogCategory.SETUP);
   } catch (error) {
     const err = error as ValidationError;
     logger.warn(`${err.message}\nSkipping permissions loading.`, LogCategory.SETUP, null);
@@ -249,7 +249,7 @@ export function setupServer() {
   const permissionsWatcher = setupFileWatcher(permissionsPath, () => {
     try {
       loadPermissions(permissionsPath);
-      logger.info(`✓ Permissions reloaded successfully`, LogCategory.SETUP);
+      logger.info('✓ Permissions reloaded successfully', LogCategory.SETUP);
     } catch (error) {
       const err = error as ValidationError;
       logger.warn(

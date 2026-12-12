@@ -208,7 +208,7 @@ export class TimeBonusPlotComponent {
 
   private cdpSession?: CDPSession;
 
-  public static async create(mount: Mount, story = 'TimeBonusPlot/Linear') {
+  static async create(mount: Mount, story = 'TimeBonusPlot/Linear') {
     const component = await mount(story);
     const plot = new TimeBonusPlotComponent(component);
     const peripherals = new TimeBonusPlotPeripherals(component);

@@ -11,7 +11,7 @@ test.describe('Host UI', () => {
     sessionConfig: {
       playerCount: 3,
       userIndex: 0,
-      sessionData: sessionData,
+      sessionData,
     },
   });
 
@@ -68,7 +68,7 @@ test.describe('Player UI', () => {
     sessionConfig: {
       playerCount: 5,
       userIndex: 1,
-      sessionData: sessionData,
+      sessionData,
     },
   });
 

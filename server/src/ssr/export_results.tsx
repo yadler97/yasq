@@ -56,7 +56,7 @@ export async function generateResultsImage(
   try {
     cssContent = fs.readFileSync(cssFilePath, 'utf8');
   } catch (err: unknown) {
-    logger.error(`Could not load client-side stylesheet`, LogCategory.GAME, instanceId, err as Error);
+    logger.error('Could not load client-side stylesheet', LogCategory.GAME, instanceId, err as Error);
   }
   const logoData = fs.readFileSync(logoFilePath).toString('base64');
   cssContent = cssContent.replaceAll("url('/logo.svg')", `url('data:image/svg+xml;base64,${logoData}')`);
@@ -76,7 +76,7 @@ export async function generateResultsImage(
     await enrichParticipantsWithGuildNicknames(participantsList, instanceId);
   } catch (error: unknown) {
     logger.warn(
-      `Failed to fetch guild user data. Make sure bot has required permissions. Continuing with global user names.`,
+      'Failed to fetch guild user data. Make sure bot has required permissions. Continuing with global user names.',
       LogCategory.DISCORD,
       instanceId,
       error as Error

@@ -73,7 +73,7 @@ async function fetchGuildMembers(guildId: string, botToken: string): Promise<Dis
 
     if (members.length < 1000) break;
 
-    const lastMember = members[members.length - 1];
+    const lastMember = members.at(-1);
     if (lastMember) {
       after = lastMember.user.id;
     }

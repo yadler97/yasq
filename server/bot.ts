@@ -289,8 +289,8 @@ async function handlePlayCommand(interaction: ChatInputCommandInteraction) {
     .setPlaceholder('Select a track to play...')
     .addOptions(
       matches.map((track, index) => ({
-        label: track.title.substring(0, 100),
-        description: track.game.substring(0, 100),
+        label: track.title.slice(0, 100),
+        description: track.game.slice(0, 100),
         value: String(index),
       }))
     );
@@ -503,8 +503,8 @@ async function handlePlaylistCommand(interaction: ChatInputCommandInteraction) {
     .setPlaceholder('Select a playlist to play...')
     .addOptions(
       targetPlaylists.slice(0, 25).map(playlist => ({
-        label: playlist.name.substring(0, 100),
-        description: `Tracks: ${playlist.tracks.length}`.substring(0, 100),
+        label: playlist.name.slice(0, 100),
+        description: `Tracks: ${playlist.tracks.length}`.slice(0, 100),
         value: playlist.name,
       }))
     );
@@ -512,7 +512,7 @@ async function handlePlaylistCommand(interaction: ChatInputCommandInteraction) {
   const row = new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(selectMenu);
 
   const followUpResponse = await interaction.followUp({
-    content: `Please select a playlist:`,
+    content: 'Please select a playlist:',
     components: [row],
     flags: MessageFlags.Ephemeral,
   });

@@ -84,9 +84,7 @@ describe('loadTrackas', () => {
       },
     ];
 
-    vi.mocked(fs.existsSync).mockImplementation(filePath => {
-      return !String(filePath).endsWith('track002.mp3');
-    });
+    vi.mocked(fs.existsSync).mockImplementation(filePath => !String(filePath).endsWith('track002.mp3'));
     vi.mocked(fs.readFileSync).mockReturnValue(JSON.stringify(invalidConfig));
 
     let error: unknown;

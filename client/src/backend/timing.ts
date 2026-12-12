@@ -8,9 +8,7 @@ let latency = 0; // One-way communication delay to server in milliseconds
 /**
  * Returns the current timestamp synchronized with the server clock.
  */
-export const getSyncedServerTime = (): number => {
-  return Date.now() + serverClockOffset;
-};
+export const getSyncedServerTime = (): number => Date.now() + serverClockOffset;
 
 /**
  * Measures the offset of the client's device clock to the server's internal clock (accounting for both clock inaccuracy

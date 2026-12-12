@@ -8,7 +8,7 @@ test.use({
   sessionConfig: {
     playerCount: 3,
     userIndex: 0,
-    sessionData: sessionData,
+    sessionData,
   },
 });
 

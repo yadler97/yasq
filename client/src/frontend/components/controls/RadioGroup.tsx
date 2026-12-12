@@ -34,7 +34,7 @@ export function RadioGroup<T extends string | number | boolean>({
   return (
     <div
       id={groupId}
-      className={`radio-group`}
+      className={'radio-group'}
       style={style}
     >
       {activeIndex >= 0 && (

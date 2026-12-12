@@ -36,7 +36,7 @@ export const setupMockRoutes = (
     res.status(200).send({ message: 'Mock data loaded', instance: createdGame });
   });
 
-  instanceRoutes.patch(`/`, (req, res) => {
+  instanceRoutes.patch('/', (req, res) => {
     const { game } = res.locals;
 
     if (!game) {
@@ -100,14 +100,14 @@ export const setupMockRoutes = (
     res.status(200).send({ message: 'Instance updated', instance: game });
   });
 
-  instanceRoutes.delete(`/`, (_req, res) => {
+  instanceRoutes.delete('/', (_req, res) => {
     const { game } = res.locals;
     const instanceId = game.instanceId;
 
     if (instances[instanceId]) {
       game.dispose();
       delete instances[instanceId];
-      logger.debug(`Successfully deleted test instance`, LogCategory.GENERAL, instanceId);
+      logger.debug('Successfully deleted test instance', LogCategory.GENERAL, instanceId);
 
       return res.status(200).send({ message: `Instance ${instanceId} deleted` });
     }
