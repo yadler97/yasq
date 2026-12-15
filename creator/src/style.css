@@ -838,7 +838,7 @@ button:focus-visible {
   text-align: right;
 }
 
-.player-autoplay-btn.active {
+.player-small-btn.active {
   background: var(--blurple);
   color: var(--text-white);
 }

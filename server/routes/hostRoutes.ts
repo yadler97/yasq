@@ -223,7 +223,10 @@ export const setupHostRoutes = (
         const userJokers = game.usedJokers[userId] || {};
 
         // Find which joker (if any) was used in this round
-        const jokerUsed = Object.keys(userJokers).find(joker => userJokers[joker as Joker] === currentRound);
+        const jokerUsed = Object.keys(userJokers).find(joker => {
+          const uses = userJokers[joker as Joker];
+          return uses?.includes(currentRound);
+        });
 
         return [userId, { ...guess, joker: jokerUsed }];
       })

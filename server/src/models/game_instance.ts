@@ -10,6 +10,7 @@ import {
   AchievementBonusMode,
   BASE_POINTS,
   BonusType,
+  DEFAULT_JOKER_RULE,
   EXPONENTIAL_DECAY_INTENSITY,
   GAME_COVERS_DIR,
   GamePhase,
@@ -17,6 +18,8 @@ import {
   GLIMPSE_BLUR_INTENSITY,
   type GlimpseHint,
   Joker,
+  JokerUsageGame,
+  JokerUsageRound,
   MAX_TIME_MULTIPLIER,
   MIN_TIME_MULTIPLIER,
   type MultipleChoiceHint,
@@ -67,7 +70,7 @@ export class GameInstance {
   public leaderboard: Leaderboard = new Leaderboard();
   public trackHistory: string[] = [];
   public lastWinnerId: UserId | null = null;
-  public usedJokers: Record<UserId, Partial<Record<Joker, number>>> = {};
+  public usedJokers: Record<UserId, Partial<Record<Joker, number[]>>> = {};
   public streaks: Record<UserId, number> = {};
   public currentRoundLostStreaks: Record<UserId, number> = {};
   public gameStats: GameStats = new GameStats();
@@ -109,6 +112,7 @@ export class GameInstance {
   public setupGame(settings: GameSettings<Iterable<Joker>>): void {
     this.settings = {
       ...settings,
+      jokerRule: settings.jokerRule ?? DEFAULT_JOKER_RULE,
       maxGuessTime: settings.maxGuessTime * 1000,
       enabledJokers: new Set(settings.enabledJokers),
     };
@@ -286,7 +290,8 @@ export class GameInstance {
     if (scoreMultiplier === 1) {
       this.streaks[userId] += 1;
     } else if (scoreMultiplier === 0) {
-      const hasShield = this.usedJokers[userId]?.[Joker.SHIELD] === this.state.round;
+      const shieldUses = this.usedJokers[userId]?.[Joker.SHIELD];
+      const hasShield = shieldUses?.includes(this.state.round) ?? false;
       if (!hasShield) {
         this.streaks[userId] = 0;
       }
@@ -534,11 +539,28 @@ export class GameInstance {
       this.usedJokers[userId] = {};
     }
 
-    // Check if joker was used in the past
-    if (jokerType in this.usedJokers[userId]) return false;
+    const rule = this.settings.jokerRule;
+    const jokerUses = this.usedJokers[userId][jokerType];
 
-    // Check if any joker has already been used in this round
-    return !Object.values(this.usedJokers[userId]).includes(this.state.round);
+    if (jokerUses?.includes(this.state.round)) return false;
+    if (rule.usageGame === JokerUsageGame.CLASSIC && jokerUses !== undefined) {
+      return false;
+    }
+
+    if (rule.usageGame === JokerUsageGame.BUDGET) {
+      const spentBudget = Object.values(this.usedJokers[userId]).reduce(
+        (total, uses) => total + (uses.length * (uses.length + 1)) / 2,
+        0
+      );
+      const nextCost = (jokerUses?.length ?? 0) + 1;
+      if (spentBudget + nextCost > rule.budget) return false;
+    }
+
+    if (rule.usageRound === JokerUsageRound.ONE_PER_ROUND) {
+      return !Object.values(this.usedJokers[userId]).some(uses => uses.includes(this.state.round));
+    }
+
+    return true;
   }
 
   private hashWithGameState(str: string): number {
@@ -658,7 +680,8 @@ export class GameInstance {
       this.usedJokers[userId] = {};
     }
 
-    this.usedJokers[userId][joker] = this.state.round;
+    const previousUses = this.usedJokers[userId][joker];
+    this.usedJokers[userId][joker] = [...(previousUses ?? []), this.state.round];
   }
 
   public pickNewHost(): boolean {
