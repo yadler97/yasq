@@ -6,6 +6,7 @@ import { participants, useBackend } from '@globals';
 
 import { ALL_JOKER_ICONS } from '@components/data/Icons';
 import { DiscordAvatar } from '@components/data/DiscordAvatar';
+import { NonDraggableImg } from '@components/data/NonDraggableImg';
 import { TooltipDiv } from '@components/layout/Tooltip';
 import { LoadingSpinner } from '@components/data/LoadingSpinner';
 import { RadioGroup } from '@components/controls/RadioGroup';
@@ -56,10 +57,42 @@ export const HostReviewView = ({ isHost }: { isHost: boolean }) => {
       id="results"
       className="centered"
     >
-      <h2>Results</h2>
-      <p>
-        The correct answer was: <strong>{reviewData.value.answer}</strong>
-      </p>
+      <div className="card-container">
+        <h2>Correct Answer</h2>
+        <hr className="divider" />
+        <div className="track-details">
+          <NonDraggableImg
+            src={reviewData.value.gameCover || '/default.svg'}
+            alt={`Cover of ${reviewData.value.answer}`}
+            onError={e => {
+              (e.currentTarget as HTMLImageElement).src = '/default.svg';
+            }}
+          />
+          <div>
+            <p>
+              <strong>{reviewData.value.answer}</strong>
+            </p>
+            {reviewData.value.trackTitle && (
+              <p>
+                <i>{reviewData.value.trackTitle}</i>
+              </p>
+            )}
+            {reviewData.value.tags.length > 0 && (
+              <div className="tags-container left">
+                {reviewData.value.tags.map(tag => (
+                  <TooltipDiv
+                    key={tag.type}
+                    text={capitalize(tag.type)}
+                    className="tag-badge"
+                  >
+                    <span>{tag.value}</span>
+                  </TooltipDiv>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
 
       <div id="guess-list">
         {Object.entries(reviewData.value.guesses).map(([userId, guess]) => {
@@ -79,23 +112,22 @@ export const HostReviewView = ({ isHost }: { isHost: boolean }) => {
                 />
                 <span className="username">{displayName}</span>
                 <span className="correction-guess guess-text">{guess.text}</span>
-                {guess.joker &&
-                  (() => {
-                    const JokerIcon = ALL_JOKER_ICONS.find(icon => icon.jokerType === guess.joker);
-                    const tooltipId = `${guess.joker.toLowerCase()}-${userId}`;
+                {guess.jokers?.map(joker => {
+                  const JokerIcon = ALL_JOKER_ICONS.find(icon => icon.jokerType === joker);
+                  const tooltipId = `${joker.toLowerCase()}-${userId}`;
 
-                    return JokerIcon ? (
-                      <TooltipDiv
-                        key={tooltipId}
-                        id={tooltipId}
-                        text={capitalize(JokerIcon?.jokerType)}
-                        className="joker-indicator"
-                        role="img"
-                      >
-                        <JokerIcon />
-                      </TooltipDiv>
-                    ) : null;
-                  })()}
+                  return JokerIcon ? (
+                    <TooltipDiv
+                      key={tooltipId}
+                      id={tooltipId}
+                      text={capitalize(JokerIcon.jokerType)}
+                      className="joker-indicator"
+                      role="img"
+                    >
+                      <JokerIcon />
+                    </TooltipDiv>
+                  ) : null;
+                })}
               </div>
 
               <RadioGroup

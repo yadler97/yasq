@@ -13,8 +13,8 @@ import {
   GAME_COVERS_DIR,
   GamePhase,
   Joker,
-  JokerUsageGame,
-  JokerUsageRound,
+  JokerUsageScheme,
+  JokerUsageLimitation,
   MAX_TIME_MULTIPLIER,
   MIN_TIME_MULTIPLIER,
   type Playback,
@@ -1184,8 +1184,8 @@ describe('GameInstance - canUseJoker', () => {
 
   it('should allow multiple different jokers per round in classic mode when configured', () => {
     game.settings.jokerRule = {
-      usageGame: JokerUsageGame.CLASSIC,
-      usageRound: JokerUsageRound.MULTIPLE_PER_ROUND,
+      scheme: JokerUsageScheme.CLASSIC,
+      usesPerRound: JokerUsageLimitation.MULTIPLE,
     };
 
     expect(game.canUseJoker(PLAYER_1, Joker.OBFUSCATION)).toBe(true);
@@ -1197,8 +1197,8 @@ describe('GameInstance - canUseJoker', () => {
 
   it('should enforce escalating budget costs across rounds', () => {
     game.settings.jokerRule = {
-      usageGame: JokerUsageGame.BUDGET,
-      usageRound: JokerUsageRound.ONE_PER_ROUND,
+      scheme: JokerUsageScheme.BUDGET,
+      usesPerRound: JokerUsageLimitation.SINGLE,
       budget: 6,
     };
 
@@ -1216,6 +1216,16 @@ describe('GameInstance - canUseJoker', () => {
     game.state.round += 1;
     expect(game.canUseJoker(PLAYER_1, Joker.MULTIPLE_CHOICE)).toBe(true);
     game.markJokerUsed(PLAYER_1, Joker.MULTIPLE_CHOICE);
+    expect(game.getJokerBudgetStatus(PLAYER_1)).toEqual(
+      expect.objectContaining({
+        remaining: 2,
+        costs: expect.objectContaining({
+          [Joker.OBFUSCATION]: 3,
+          [Joker.MULTIPLE_CHOICE]: 2,
+          [Joker.SPY]: 1,
+        }),
+      })
+    );
 
     // Budget 2 (Obfuscation costs 3)
     game.state.round += 1;
@@ -1241,8 +1251,8 @@ describe('GameInstance - canUseJoker', () => {
 
   it('should allow multiple joker uses in the same round in budget mode when configured', () => {
     game.settings.jokerRule = {
-      usageGame: JokerUsageGame.BUDGET,
-      usageRound: JokerUsageRound.MULTIPLE_PER_ROUND,
+      scheme: JokerUsageScheme.BUDGET,
+      usesPerRound: JokerUsageLimitation.MULTIPLE,
       budget: 3,
     };
 

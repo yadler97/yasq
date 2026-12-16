@@ -18,8 +18,8 @@ import {
   FirstBonusMultiplier,
   GameSettings,
   Joker,
-  JokerUsageGame,
-  JokerUsageRound,
+  JokerUsageScheme,
+  JokerUsageLimitation,
   StreakBonusMultiplier,
   TimeBonus,
 } from '@yasq/shared';
@@ -107,14 +107,14 @@ namespace Schemas {
       .array(z.enum(Joker))
       .catch(fallbackWithWarning('enabledJokers', DEFAULT_GAME_SETTINGS.enabledJokers)),
     jokerRule: z
-      .discriminatedUnion('usageGame', [
+      .discriminatedUnion('scheme', [
         z.object({
-          usageGame: z.literal(JokerUsageGame.CLASSIC),
-          usageRound: z.enum(JokerUsageRound),
+          scheme: z.literal(JokerUsageScheme.CLASSIC),
+          usesPerRound: z.enum(JokerUsageLimitation),
         }),
         z.object({
-          usageGame: z.literal(JokerUsageGame.BUDGET),
-          usageRound: z.enum(JokerUsageRound),
+          scheme: z.literal(JokerUsageScheme.BUDGET),
+          usesPerRound: z.enum(JokerUsageLimitation),
           budget: z.number().int().nonnegative().default(DefaultJokerBudget),
         }),
       ])

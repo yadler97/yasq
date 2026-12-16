@@ -18,12 +18,13 @@ import {
   GLIMPSE_BLUR_INTENSITY,
   type GlimpseHint,
   Joker,
-  JokerUsageGame,
-  JokerUsageRound,
+  JokerUsageScheme,
+  JokerUsageLimitation,
   MAX_TIME_MULTIPLIER,
   MIN_TIME_MULTIPLIER,
   type MultipleChoiceHint,
   type ObfuscationHint,
+  type JokerBudgetStatusDto,
   type Playback,
   type PlayerTimeBonusPoint,
   PointsBonus,
@@ -543,11 +544,11 @@ export class GameInstance {
     const jokerUses = this.usedJokers[userId][jokerType];
 
     if (jokerUses?.includes(this.state.round)) return false;
-    if (rule.usageGame === JokerUsageGame.CLASSIC && jokerUses !== undefined) {
+    if (rule.scheme === JokerUsageScheme.CLASSIC && jokerUses !== undefined) {
       return false;
     }
 
-    if (rule.usageGame === JokerUsageGame.BUDGET) {
+    if (rule.scheme === JokerUsageScheme.BUDGET) {
       const spentBudget = Object.values(this.usedJokers[userId]).reduce(
         (total, uses) => total + (uses.length * (uses.length + 1)) / 2,
         0
@@ -556,11 +557,31 @@ export class GameInstance {
       if (spentBudget + nextCost > rule.budget) return false;
     }
 
-    if (rule.usageRound === JokerUsageRound.ONE_PER_ROUND) {
+    if (rule.usesPerRound === JokerUsageLimitation.SINGLE) {
       return !Object.values(this.usedJokers[userId]).some(uses => uses.includes(this.state.round));
     }
 
     return true;
+  }
+
+  public getJokerBudgetStatus(userId: UserId): JokerBudgetStatusDto | null {
+    const rule = this.settings.jokerRule;
+    if (rule.scheme !== JokerUsageScheme.BUDGET) return null;
+
+    const userJokers = this.usedJokers[userId] ?? {};
+    const spentBudget = Object.values(userJokers).reduce(
+      (total, uses) => total + (uses.length * (uses.length + 1)) / 2,
+      0
+    );
+    const costs: Partial<Record<Joker, number>> = {};
+    for (const joker of this.settings.enabledJokers) {
+      costs[joker] = (userJokers[joker]?.length ?? 0) + 1;
+    }
+
+    return {
+      remaining: Math.max(0, rule.budget - spentBudget),
+      costs,
+    };
   }
 
   private hashWithGameState(str: string): number {

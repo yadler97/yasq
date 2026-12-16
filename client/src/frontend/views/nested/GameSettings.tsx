@@ -1,6 +1,13 @@
 import { useSignal } from '@preact/signals';
 
-import { AchievementBonusMode, capitalize, Joker } from '@yasq/shared';
+import {
+  AchievementBonusMode,
+  capitalize,
+  DEFAULT_JOKER_RULE,
+  Joker,
+  JokerUsageLimitation,
+  JokerUsageScheme,
+} from '@yasq/shared';
 import { gameStatus } from '@globals';
 
 import { ALL_JOKER_ICONS, InfoIcon } from '@components/data/Icons';
@@ -17,6 +24,7 @@ import { useTimeBonusSamples } from '../../hooks/useTimeBonusSamples';
 export const GameSettings = ({ onSettingsEdit }: { onSettingsEdit?: () => Promise<void> }) => {
   const jokers = gameStatus.value.settings.enabledJokers;
   const achievementBonuses = gameStatus.value.settings.achievementBonuses;
+  const jokerRule = gameStatus.value.settings.jokerRule ?? DEFAULT_JOKER_RULE;
 
   const { getTabProps, handleKeyDown } = useRovingTabIndex(jokers.length);
 
@@ -76,6 +84,20 @@ export const GameSettings = ({ onSettingsEdit }: { onSettingsEdit?: () => Promis
               <span className="no-jokers">❌ None</span>
             )}
           </div>
+        </dd>
+
+        <dt>🎭 Joker Usage</dt>
+        <dd id="settings-joker-usage">
+          <p>
+            {jokerRule.scheme === JokerUsageScheme.BUDGET
+              ? `Budget (${jokerRule.budget} points)`
+              : 'Classic (each joker once)'}
+          </p>
+          <p>
+            {jokerRule.usesPerRound === JokerUsageLimitation.SINGLE
+              ? 'One joker per round'
+              : 'Multiple different jokers per round'}
+          </p>
         </dd>
 
         <dt>⏱️ Time Bonus</dt>

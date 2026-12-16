@@ -13,6 +13,8 @@ import {
   INSTANCE_PATH,
   INT32_MAX_VALUE,
   Joker,
+  JokerUsageScheme,
+  JokerUsageLimitation,
   type Playlist,
   RoundTimings,
   STATIC_FILES_DIR,
@@ -103,6 +105,17 @@ export const setupHostRoutes = (
         .min(1, 'Guess time must be at least 1 second')
         .max(maxAllowedGuessTime, `Guess time must not exceed ${maxAllowedGuessTime} seconds`),
       enabledJokers: z.array(z.enum(Joker)),
+      jokerRule: z.discriminatedUnion('scheme', [
+        z.object({
+          scheme: z.literal(JokerUsageScheme.CLASSIC),
+          usesPerRound: z.enum(JokerUsageLimitation),
+        }),
+        z.object({
+          scheme: z.literal(JokerUsageScheme.BUDGET),
+          usesPerRound: z.enum(JokerUsageLimitation),
+          budget: z.number().int().nonnegative(),
+        }),
+      ]),
       firstBonusMultiplier: z.enum(FirstBonusMultiplier),
       timeBonus: z.enum(TimeBonus).nullable(),
       streakBonusMultiplier: z.enum(StreakBonusMultiplier),
@@ -222,13 +235,11 @@ export const setupHostRoutes = (
       Object.entries(roundGuesses).map(([userId, guess]) => {
         const userJokers = game.usedJokers[userId] || {};
 
-        // Find which joker (if any) was used in this round
-        const jokerUsed = Object.keys(userJokers).find(joker => {
-          const uses = userJokers[joker as Joker];
-          return uses?.includes(currentRound);
-        });
+        const jokersUsed = Object.entries(userJokers)
+          .filter(([, uses]) => uses.includes(currentRound))
+          .map(([joker]) => joker as Joker);
 
-        return [userId, { ...guess, joker: jokerUsed }];
+        return [userId, { ...guess, jokers: jokersUsed }];
       })
     );
 
@@ -245,6 +256,9 @@ export const setupHostRoutes = (
     res.send({
       round: game.state.round,
       answer: game.trackInfo?.track.game,
+      trackTitle: game.trackInfo?.track.title,
+      tags: game.trackInfo?.track.tags ?? [],
+      gameCover: game.trackInfo?.gameCoverUrl,
       guesses: guessesWithJokers,
       timedOut: timedOutPlayers,
     });

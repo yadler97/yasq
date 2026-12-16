@@ -161,24 +161,24 @@ export interface RandomAchievementBonuses {
 
 export type AchievementBonuses = ManualAchievementBonuses | RandomAchievementBonuses;
 
-export enum JokerUsageGame {
+export enum JokerUsageScheme {
   CLASSIC = 'classic',
   BUDGET = 'budget',
 }
 
-export enum JokerUsageRound {
-  ONE_PER_ROUND = 'one per round',
-  MULTIPLE_PER_ROUND = 'multiple per round',
+export enum JokerUsageLimitation {
+  SINGLE = 'single',
+  MULTIPLE = 'multiple',
 }
 
 export interface JokerRuleClassic {
-  usageGame: JokerUsageGame.CLASSIC;
-  usageRound: JokerUsageRound;
+  scheme: JokerUsageScheme.CLASSIC;
+  usesPerRound: JokerUsageLimitation;
 }
 
 export interface JokerRuleBudget {
-  usageGame: JokerUsageGame.BUDGET;
-  usageRound: JokerUsageRound;
+  scheme: JokerUsageScheme.BUDGET;
+  usesPerRound: JokerUsageLimitation;
   budget: number;
 }
 
@@ -239,8 +239,8 @@ export const DEFAULT_ACHIEVEMENT_BONUSES: AchievementBonuses = {
 
 export const DefaultJokerBudget = 5;
 export const DEFAULT_JOKER_RULE: JokerRule = {
-  usageGame: JokerUsageGame.CLASSIC,
-  usageRound: JokerUsageRound.ONE_PER_ROUND,
+  scheme: JokerUsageScheme.CLASSIC,
+  usesPerRound: JokerUsageLimitation.SINGLE,
 } as const;
 
 export const DEFAULT_GAME_SETTINGS = {

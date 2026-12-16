@@ -12,8 +12,8 @@ import {
   DEFAULT_GAME_SETTINGS,
   FirstBonusMultiplier,
   Joker,
-  JokerUsageGame,
-  JokerUsageRound,
+  JokerUsageScheme,
+  JokerUsageLimitation,
   StreakBonusMultiplier,
   TimeBonus,
 } from '@yasq/shared';
@@ -252,8 +252,8 @@ describe('settings', () => {
           maxGuessTime: 45,
           enabledJokers: [Joker.OBFUSCATION, Joker.SPY],
           jokerRule: {
-            usageGame: JokerUsageGame.BUDGET,
-            usageRound: JokerUsageRound.MULTIPLE_PER_ROUND,
+            scheme: JokerUsageScheme.BUDGET,
+            usesPerRound: JokerUsageLimitation.MULTIPLE,
             budget: 8,
           },
           firstBonusMultiplier: FirstBonusMultiplier.SMALL,
@@ -275,8 +275,8 @@ describe('settings', () => {
           maxGuessTime: 45_000, // guess time was converted from seconds to milliseconds
           enabledJokers: new Set([Joker.OBFUSCATION, Joker.SPY]),
           jokerRule: {
-            usageGame: JokerUsageGame.BUDGET,
-            usageRound: JokerUsageRound.MULTIPLE_PER_ROUND,
+            scheme: JokerUsageScheme.BUDGET,
+            usesPerRound: JokerUsageLimitation.MULTIPLE,
             budget: 8,
           },
           firstBonusMultiplier: FirstBonusMultiplier.SMALL,

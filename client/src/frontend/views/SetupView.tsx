@@ -3,15 +3,20 @@ import { TargetedEvent } from 'preact';
 
 import {
   AchievementBonuses,
+  DEFAULT_JOKER_RULE,
   DEFAULT_ENABLED_JOKERS,
   DEFAULT_MAX_GUESS_TIME,
   DEFAULT_ROUNDS,
+  DefaultJokerBudget,
   FirstBonusMultiplier,
   GameSettings,
   Joker,
+  JokerUsageScheme,
+  JokerUsageLimitation,
   sortByEnumOrder,
   StreakBonusMultiplier,
   TimeBonus,
+  JokerRule,
 } from '@yasq/shared';
 import { audioPlayer, gameStatus, useBackend } from '@globals';
 
@@ -49,6 +54,7 @@ export const SetupView = ({ isHost }: { isHost: boolean }) => {
   );
 
   const selectedBonus = useSignal<TOptionalTimeBonus>(gameStatus.value.settings.timeBonus ?? OptionalTimeBonus.NONE);
+  const jokerRule = useSignal<JokerRule>(gameStatus.value.settings.jokerRule ?? DEFAULT_JOKER_RULE);
 
   const { timeBonusSamples, isLoading } = useTimeBonusSamples();
 
@@ -71,6 +77,30 @@ export const SetupView = ({ isHost }: { isHost: boolean }) => {
     selectedBonus.value = (e.target as HTMLSelectElement).value as TOptionalTimeBonus;
   };
 
+  const selectJokerScheme = (e: TargetedEvent<HTMLSelectElement, Event>) => {
+    const scheme = e.currentTarget.value as JokerUsageScheme;
+    const currentRule = jokerRule.value;
+
+    jokerRule.value =
+      scheme === JokerUsageScheme.BUDGET
+        ? {
+            scheme,
+            usesPerRound: currentRule.usesPerRound,
+            budget: currentRule.scheme === JokerUsageScheme.BUDGET ? currentRule.budget : DefaultJokerBudget,
+          }
+        : {
+            scheme,
+            usesPerRound: currentRule.usesPerRound,
+          };
+  };
+
+  const selectJokerUsesPerRound = (e: TargetedEvent<HTMLSelectElement, Event>) => {
+    jokerRule.value = {
+      ...jokerRule.value,
+      usesPerRound: e.currentTarget.value as JokerUsageLimitation,
+    };
+  };
+
   const handleConfirmSettings = async () => {
     isSubmitting.value = true;
 
@@ -78,6 +108,7 @@ export const SetupView = ({ isHost }: { isHost: boolean }) => {
       rounds: roundCount.value,
       maxGuessTime: maxGuessTime.value,
       enabledJokers: [...activeJokers.value].sort(sortByEnumOrder(Joker)),
+      jokerRule: jokerRule.value,
       firstBonusMultiplier: firstBonusMultiplier.value,
       timeBonus: selectedBonus.value === OptionalTimeBonus.NONE ? null : selectedBonus.value,
       streakBonusMultiplier: streakBonusMultiplier.value,
@@ -185,6 +216,58 @@ export const SetupView = ({ isHost }: { isHost: boolean }) => {
                 id="advanced-settings"
                 className="advanced-content-panel"
               >
+                <div className="setting-item">
+                  <span>Joker Usage Scheme</span>
+                  <select
+                    id="joker-usage-game-select"
+                    value={jokerRule.value.scheme}
+                    onChange={selectJokerScheme}
+                  >
+                    <option value={JokerUsageScheme.CLASSIC}>Classic (each joker once)</option>
+                    <option value={JokerUsageScheme.BUDGET}>Budget</option>
+                  </select>
+                  {jokerRule.value.scheme === JokerUsageScheme.BUDGET && (
+                    <>
+                      <label
+                        className="setting-item"
+                        htmlFor="joker-budget-input"
+                      >
+                        <span>Joker Point Budget</span>
+                        <input
+                          id="joker-budget-input"
+                          type="number"
+                          min="0"
+                          step="1"
+                          value={jokerRule.value.budget}
+                          onInput={e => {
+                            if (jokerRule.value.scheme === JokerUsageScheme.BUDGET) {
+                              jokerRule.value = {
+                                ...jokerRule.value,
+                                budget: e.currentTarget.valueAsNumber,
+                              };
+                            }
+                          }}
+                        />
+                      </label>
+                      <p className="info-message">
+                        Each joker costs 1 point the first time, 2 the second time, and so on.
+                      </p>
+                    </>
+                  )}
+                </div>
+
+                <div className="setting-item">
+                  <span>Joker Uses Per Round</span>
+                  <select
+                    id="joker-usage-round-select"
+                    value={jokerRule.value.usesPerRound}
+                    onChange={selectJokerUsesPerRound}
+                  >
+                    <option value={JokerUsageLimitation.SINGLE}>One joker per round</option>
+                    <option value={JokerUsageLimitation.MULTIPLE}>Multiple different jokers per round</option>
+                  </select>
+                </div>
+
                 <div className="setting-item">
                   <span>Time Bonus</span>
                   <select

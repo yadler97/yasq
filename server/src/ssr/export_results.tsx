@@ -109,6 +109,10 @@ export async function generateResultsImage(
           ${cssContent}
 
           /* 2. Overwrite and flatten variables and animation nodes */
+          :root {
+            --card-width: 500px;
+          }
+
           body {
             margin: 0;
             padding: 20px;
