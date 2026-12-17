@@ -12,13 +12,12 @@
     "maxGuessTime": 60000,
     "enabledJokers": ["OBFUSCATION", "TRIVIA", "MULTIPLE_CHOICE", "SPY", "SHIELD"],
     "jokerRule": {
-      "scheme": "budget",
-      "usesPerRound": "multiple",
-      "budget": 6
+      "scheme": "classic",
+      "usesPerRound": "single"
     }
   },
   "usedJokers": {
-    "1": {
+    "2": {
       "OBFUSCATION": [1]
     }
   },
