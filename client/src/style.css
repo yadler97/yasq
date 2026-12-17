@@ -270,6 +270,11 @@ img {
   color: var(--text-main);
 }
 
+#hint-container > .joker-hint + .joker-hint {
+  padding-top: var(--space-large);
+  border-top: 1px solid var(--border-muted);
+}
+
 fieldset.inputs-group {
   border: 0;
   margin-inline: 0;

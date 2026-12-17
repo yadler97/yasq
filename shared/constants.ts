@@ -80,6 +80,7 @@ export enum AchievementBonusMetric {
   SCORE = 'score',
   TIME_BONUS = 'timeBonus',
   STREAK = 'streak',
+  JOKER_BUDGET = 'jokerBudget',
 }
 
 export enum AchievementBonusFilter {

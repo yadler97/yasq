@@ -4,6 +4,8 @@ import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vite
 
 import type { Playback, StreakBonusMultiplier, Tag, Track, TrackInfo } from '@yasq/shared';
 import {
+  AchievementBonusGoal,
+  AchievementBonusMetric,
   BASE_POINTS,
   BonusType,
   DEFAULT_ACHIEVEMENT_BONUSES,
@@ -29,6 +31,7 @@ import {
 import { saveLeaderboard } from '../db.js';
 import { setServerRootDir, setupTempDir } from '../utils/helper.js';
 import { logger } from '../utils/logger.js';
+import { AchievementBonusManager } from './achievementBonus.js';
 import { GameInstance, UserGuess } from './gameInstance.js';
 import { LeaderboardEntry } from './leaderboard.js';
 
@@ -885,6 +888,38 @@ describe('GameInstance - advanceRound', () => {
     expect(saveLeaderboard).toHaveBeenCalled();
 
     vi.useRealTimers();
+  });
+
+  it('should update remaining joker budget achievement metric at the final round', () => {
+    game.addUser(PLAYER_1);
+    game.addUser(PLAYER_2);
+    game.settings.jokerRule = {
+      scheme: JokerUsageScheme.BUDGET,
+      usesPerRound: JokerUsageLimitation.SINGLE,
+      budget: 10,
+    };
+    game.usedJokers = {
+      [PLAYER_1]: { [Joker.TRIVIA]: [1, 2] },
+      [PLAYER_2]: { [Joker.TRIVIA]: [1, 2, 3] },
+    };
+
+    const ruleName = 'remainingJokerBudget';
+    game.achievementBonusManager = new AchievementBonusManager([
+      {
+        name: ruleName,
+        metric: AchievementBonusMetric.JOKER_BUDGET,
+        goal: AchievementBonusGoal.HIGHEST,
+        reward: 100,
+      },
+    ]);
+    game.activeAchievementBonuses = [ruleName];
+    game.state.round = 3;
+
+    game.advanceRound();
+
+    const state = game.achievementBonusManager.achievements.get(ruleName);
+    expect(state?.value).toBe(7);
+    expect(state?.userIds).toStrictEqual([PLAYER_1]);
   });
 });
 

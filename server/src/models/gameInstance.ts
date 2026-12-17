@@ -22,6 +22,7 @@ import type {
   TriviaHint,
 } from '@yasq/shared';
 import {
+  AchievementBonusMetric,
   AchievementBonusMode,
   BASE_POINTS,
   BonusType,
@@ -48,11 +49,7 @@ import { getGameSettings } from '../config/settings.js';
 import { saveLeaderboard } from '../db.js';
 import { getCachedDisplayName, getFilePath, hash } from '../utils/helper.js';
 import { LogCategory, logger } from '../utils/logger.js';
-import {
-  AchievementBonusManager,
-  AchievementBonusMetric,
-  getConfiguredAchievementBonusRules,
-} from './achievementBonus.js';
+import { AchievementBonusManager, getConfiguredAchievementBonusRules } from './achievementBonus.js';
 import { GameStats } from './gameStats.js';
 import { Leaderboard, LeaderboardEntry, RoundResult, RoundSummary } from './leaderboard.js';
 
@@ -399,6 +396,7 @@ export class GameInstance {
 
     if (this.state.round >= this.settings.rounds) {
       this.state.phase = GamePhase.FINAL_RESULTS;
+      this.updateJokerBudgetMetrics();
       this.applyAchievementBonuses();
       this.leaderboard.sort();
       this.lastWinnerId = this.leaderboard.winnerId;
@@ -587,6 +585,19 @@ export class GameInstance {
       remaining: Math.max(0, rule.budget - spentBudget),
       costs,
     };
+  }
+
+  private updateJokerBudgetMetrics(): void {
+    if (this.settings.jokerRule.scheme !== JokerUsageScheme.BUDGET) return;
+
+    this.registeredUsers.forEach(userId => {
+      if (this.isHost(userId)) return;
+
+      const status = this.getJokerBudgetStatus(userId);
+      if (status) {
+        this.achievementBonusManager.updateMetric(userId, AchievementBonusMetric.JOKER_BUDGET, status.remaining);
+      }
+    });
   }
 
   private hashWithGameState(str: string): number {

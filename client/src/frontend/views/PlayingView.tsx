@@ -518,7 +518,12 @@ export const PlayingView = ({ isHost }: { isHost: boolean }): JSX.Element => {
               {activeHints.value
                 .filter(hint => !hasSubmitted || hint.type === Joker.SHIELD)
                 .map((hint, index) => (
-                  <div key={`${hint.type}-${index}`}>{renderJokerHint(hint, submitGuess)}</div>
+                  <div
+                    key={`${hint.type}-${index}`}
+                    className="joker-hint"
+                  >
+                    {renderJokerHint(hint, submitGuess)}
+                  </div>
                 ))}
             </div>
           )}

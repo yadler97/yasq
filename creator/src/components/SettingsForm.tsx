@@ -116,6 +116,9 @@ export function SettingsForm({ initialSettings }: SettingsFormProps): JSX.Elemen
   });
   const [achievementRuleError, setAchievementRuleError] = useState('');
   const [isAchievementRuleFormOpen, setIsAchievementRuleFormOpen] = useState(false);
+  const isDirectAchievementMetric =
+    achievementRuleDraft.metric === AchievementBonusMetric.STREAK ||
+    achievementRuleDraft.metric === AchievementBonusMetric.JOKER_BUDGET;
 
   const handleGameChange = (field: string, value: any): void => {
     setSettings(prev => ({
@@ -286,7 +289,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps): JSX.Elemen
       metric: achievementRuleDraft.metric,
       goal: achievementRuleDraft.goal,
       reward: achievementRuleDraft.reward,
-      ...(achievementRuleDraft.metric === AchievementBonusMetric.STREAK
+      ...(isDirectAchievementMetric
         ? {}
         : {
             filter: achievementRuleDraft.filter,
@@ -763,7 +766,7 @@ export function SettingsForm({ initialSettings }: SettingsFormProps): JSX.Elemen
                     ))}
                   </select>
                 </div>
-                {achievementRuleDraft.metric !== AchievementBonusMetric.STREAK && (
+                {!isDirectAchievementMetric && (
                   <>
                     <div className="field">
                       <label htmlFor="achievement-rule-filter">Filter</label>

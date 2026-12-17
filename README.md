@@ -276,7 +276,7 @@ This section supports customizing a few sound effects and defining achievement b
     "achievementBonuses": [
       {
         "name": <display name>,
-        "metric": < (guessTime/score/timeBonus/streak)>,
+        "metric": < (guessTime/score/timeBonus/streak/jokerBudget)>,
         "filter": < (correct/partiallyCorrect/incorrect/any)>,
         "aggregate": < (average/sum/min/max/count)>,
         "goal": < (highest/lowest)>,
