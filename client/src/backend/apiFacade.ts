@@ -1,23 +1,19 @@
-import {
-  API_ROOT,
+import type { AbstractDiscordSdk } from '@globals';
+import type {
   AvailableJokersDto,
   BonusType,
   Fallible,
   FinalResultsResponse,
   GameSettings,
-  HOST_PREFIX,
   Joker,
   LogLevel,
   Participant,
-  PointsBonus,
   RoundDataDto,
   RoundResultDto,
-  serializeError,
-  success,
   TimeBonus,
   TimeBonusSummary,
 } from '@yasq/shared';
-import { AbstractDiscordSdk } from '@globals';
+import { API_ROOT, HOST_PREFIX, PointsBonus, serializeError, success } from '@yasq/shared';
 
 // Note: Do NOT change the property names to camelCase! This needs to match the naming of discord's authentication response payload.
 export interface AuthenticationResult {
@@ -95,7 +91,7 @@ export class BackendApiFacade {
     return this.auth.user.id;
   }
 
-  public async updateReadyStatus(isReady: boolean) {
+  public async updateReadyStatus(isReady: boolean): Promise<Response> {
     return BackendApiFacade.apiFetch(`/instance/${this.instanceId}/ready`, {
       method: 'PATCH',
       token: this.auth.access_token,
@@ -103,7 +99,11 @@ export class BackendApiFacade {
     });
   }
 
-  public async updateReadyToPlayStatus(round: number, isReady: boolean, setupDurationMillis: number) {
+  public async updateReadyToPlayStatus(
+    round: number,
+    isReady: boolean,
+    setupDurationMillis: number
+  ): Promise<Response> {
     return BackendApiFacade.apiFetch(`/instance/${this.instanceId}/round/${round}/ready`, {
       method: 'PATCH',
       token: this.auth.access_token,
@@ -114,7 +114,7 @@ export class BackendApiFacade {
     });
   }
 
-  public async transferHostRole(newHostId: string) {
+  public async transferHostRole(newHostId: string): Promise<Response> {
     return BackendApiFacade.apiFetch(`/${HOST_PREFIX}/instance/${this.instanceId}/transfer`, {
       method: 'PUT',
       token: this.auth.access_token,
@@ -122,27 +122,27 @@ export class BackendApiFacade {
     });
   }
 
-  public async restartGame() {
+  public async restartGame(): Promise<Response> {
     return BackendApiFacade.apiFetch(`/${HOST_PREFIX}/instance/${this.instanceId}/new`, {
       method: 'POST',
       token: this.auth.access_token,
     });
   }
 
-  public async setupGame(settings: GameSettings<Joker[]>) {
+  public async setupGame(settings: GameSettings<Joker[]>): Promise<Response> {
     return BackendApiFacade.apiFetch(`/${HOST_PREFIX}/instance/${this.instanceId}/setup`, {
       method: 'POST',
       token: this.auth.access_token,
       body: {
         settings: {
           ...settings,
-          enabledJokers: settings.enabledJokers ? [...settings.enabledJokers] : [],
+          enabledJokers: [...settings.enabledJokers],
         },
       },
     });
   }
 
-  public async startGame() {
+  public async startGame(): Promise<Response> {
     return BackendApiFacade.apiFetch(`/${HOST_PREFIX}/instance/${this.instanceId}/start`, {
       method: 'POST',
       token: this.auth.access_token,
@@ -156,7 +156,7 @@ export class BackendApiFacade {
     return response.json();
   }
 
-  public async submitGuess(guess: string, timestamp: number) {
+  public async submitGuess(guess: string, timestamp: number): Promise<Response> {
     return BackendApiFacade.apiFetch(`/instance/${this.instanceId}/guesses`, {
       method: 'POST',
       token: this.auth.access_token,
@@ -181,7 +181,7 @@ export class BackendApiFacade {
     return response.json();
   }
 
-  public async useJoker(type: Joker, targetId?: string) {
+  public async useJoker(type: Joker, targetId?: string): Promise<Response> {
     return BackendApiFacade.apiFetch(`/instance/${this.instanceId}/jokers`, {
       method: 'PATCH',
       token: this.auth.access_token,
@@ -189,7 +189,7 @@ export class BackendApiFacade {
     });
   }
 
-  public async playTrack(fileName: string) {
+  public async playTrack(fileName: string): Promise<Response> {
     return BackendApiFacade.apiFetch(`/${HOST_PREFIX}/instance/${this.instanceId}/tracks/play`, {
       method: 'POST',
       token: this.auth.access_token,
@@ -204,7 +204,7 @@ export class BackendApiFacade {
     return response.json();
   }
 
-  public async submitRoundResults(corrections: Record<string, number>) {
+  public async submitRoundResults(corrections: Record<string, number>): Promise<Response> {
     return BackendApiFacade.apiFetch(`/${HOST_PREFIX}/instance/${this.instanceId}/round-results`, {
       method: 'POST',
       token: this.auth.access_token,
@@ -227,10 +227,9 @@ export class BackendApiFacade {
     const roundData = await response.json();
 
     roundData.result = roundData.result.map((roundResult: RoundResultDto) => {
-      roundResult.awardedBonuses =
-        roundResult.awardedBonuses?.map(
-          (bonus: { type: BonusType; multiplier: number }) => new PointsBonus(bonus.type, bonus.multiplier)
-        ) ?? [];
+      roundResult.awardedBonuses = roundResult.awardedBonuses.map(
+        (bonus: { type: BonusType; multiplier: number }) => new PointsBonus(bonus.type, bonus.multiplier)
+      );
 
       return roundResult;
     });
@@ -239,8 +238,9 @@ export class BackendApiFacade {
   }
 
   public async getSampleTimeBonusSummary(bonusType: TimeBonus): Promise<TimeBonusPlotPayload> {
-    if (this.sampleBonusCache.has(bonusType)) {
-      return this.sampleBonusCache.get(bonusType)!;
+    const cachedPayload = this.sampleBonusCache.get(bonusType);
+    if (cachedPayload !== undefined) {
+      return cachedPayload;
     }
 
     const response = await BackendApiFacade.apiFetch(`/samples/time-bonus/${bonusType}/summary`);
@@ -258,7 +258,7 @@ export class BackendApiFacade {
     return payload;
   }
 
-  public async startNextRound() {
+  public async startNextRound(): Promise<Response> {
     return BackendApiFacade.apiFetch(`/${HOST_PREFIX}/instance/${this.instanceId}/rounds/next`, {
       method: 'POST',
       token: this.auth.access_token,
@@ -270,7 +270,7 @@ export class BackendApiFacade {
     return response.json();
   }
 
-  public async downloadResultsImage(discordSdk: AbstractDiscordSdk) {
+  public async downloadResultsImage(discordSdk: AbstractDiscordSdk): Promise<void> {
     const base = typeof window !== 'undefined' ? window.location.origin : BackendApiFacade.BASE_URL;
     const targetUrl = `${base}/${API_ROOT}/instance/${this.instanceId}/final-results?download`;
 
@@ -279,7 +279,7 @@ export class BackendApiFacade {
       .catch((err: any) => console.warn('Discord SDK prompt breakout error:', err));
   }
 
-  public async postResultsToDiscordChannel(channelId: string) {
+  public async postResultsToDiscordChannel(channelId: string): Promise<Response> {
     return BackendApiFacade.apiFetch(`/${HOST_PREFIX}/instance/${this.instanceId}/results/send`, {
       method: 'POST',
       token: this.auth.access_token,
@@ -287,7 +287,7 @@ export class BackendApiFacade {
     });
   }
 
-  public async getDiscordChannels(guildId: string) {
+  public async getDiscordChannels(guildId: string): Promise<void> {
     const response = await BackendApiFacade.apiFetch(
       `/${HOST_PREFIX}/instance/${this.instanceId}/guild/${guildId}/channels`,
       {
@@ -297,7 +297,7 @@ export class BackendApiFacade {
     return response.json();
   }
 
-  public async logToServer(level: LogLevel, message: string, error?: Error | string) {
+  public async logToServer(level: LogLevel, message: string, error?: Error | string): Promise<Response> {
     const serializedError = error instanceof Error ? serializeError(error) : error;
 
     return BackendApiFacade.apiFetch('log', {
@@ -318,7 +318,11 @@ export class BackendApiFacade {
    * **Note:** Once you are in possession of an instantiated {@link BackendApiFacade}, prefer the instance method {@link logToServer},
    * as this will automatically attach **user and activity metadata** to the request.
    */
-  public static async logToServerAnonymously(level: LogLevel, message: string, context: LogParams = {}) {
+  public static async logToServerAnonymously(
+    level: LogLevel,
+    message: string,
+    context: LogParams = {}
+  ): Promise<Response> {
     const serializedError = context.error instanceof Error ? serializeError(context.error) : context.error;
 
     return BackendApiFacade.apiFetch('log', {

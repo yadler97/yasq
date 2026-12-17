@@ -1,5 +1,5 @@
+import fs from 'node:fs';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
-import fs from 'fs';
 
 import {
   AchievementBonusAggregate,
@@ -12,14 +12,14 @@ import {
   DEFAULT_GAME_SETTINGS,
   FirstBonusMultiplier,
   Joker,
-  JokerUsageScheme,
   JokerUsageLimitation,
+  JokerUsageScheme,
   StreakBonusMultiplier,
   TimeBonus,
 } from '@yasq/shared';
 
-import { LogCategory, logger } from '../utils/logger.js';
 import { setServerRootDir } from '../utils/helper.js';
+import { LogCategory, logger } from '../utils/logger.js';
 import { getAppSettings, getGameSettings, loadSettingsConfig } from './settings.js';
 
 vi.mock('fs');
@@ -73,12 +73,12 @@ describe('settings', () => {
       expect(settings.rounds).toBe(DEFAULT_GAME_SETTINGS.rounds);
       expect(settings.maxGuessTime).toBe(DEFAULT_GAME_SETTINGS.maxGuessTime);
       expect(settings.firstBonusMultiplier).toBe(DEFAULT_GAME_SETTINGS.firstBonusMultiplier);
-      expect(settings.jokerRule).toEqual(DEFAULT_GAME_SETTINGS.jokerRule);
+      expect(settings.jokerRule).toStrictEqual(DEFAULT_GAME_SETTINGS.jokerRule);
       expect(settings.timeBonus).toBe(DEFAULT_GAME_SETTINGS.timeBonus);
       expect(settings.streakBonusMultiplier).toBe(DEFAULT_GAME_SETTINGS.streakBonusMultiplier);
-      expect(settings.achievementBonuses).toEqual(DEFAULT_GAME_SETTINGS.achievementBonuses);
+      expect(settings.achievementBonuses).toStrictEqual(DEFAULT_GAME_SETTINGS.achievementBonuses);
       expect(settings.enabledJokers).toBeInstanceOf(Set);
-      expect(Array.from(settings.enabledJokers)).toEqual(DEFAULT_GAME_SETTINGS.enabledJokers);
+      expect(Array.from(settings.enabledJokers)).toStrictEqual(DEFAULT_GAME_SETTINGS.enabledJokers);
     });
 
     it('should return a deep clone to prevent mutation of internal defaults', () => {
@@ -93,7 +93,7 @@ describe('settings', () => {
       const secondCall = getGameSettings();
       expect(secondCall.rounds).toBe(DEFAULT_GAME_SETTINGS.rounds);
       expect(secondCall.enabledJokers.size).toBe(DEFAULT_GAME_SETTINGS.enabledJokers.length);
-      expect(secondCall.achievementBonuses).toEqual(DEFAULT_GAME_SETTINGS.achievementBonuses);
+      expect(secondCall.achievementBonuses).toStrictEqual(DEFAULT_GAME_SETTINGS.achievementBonuses);
     });
 
     it('should return user-defined settings after loadDefaultGameSettings is called', () => {
@@ -115,11 +115,11 @@ describe('settings', () => {
       const settings = getGameSettings();
       expect(settings.rounds).toBe(10);
       expect(settings.maxGuessTime).toBe(45_000);
-      expect(settings.enabledJokers).toEqual(new Set([Joker.TRIVIA]));
+      expect(settings.enabledJokers).toStrictEqual(new Set([Joker.TRIVIA]));
       expect(settings.firstBonusMultiplier).toBe(FirstBonusMultiplier.LARGE);
       expect(settings.timeBonus).toBe(TimeBonus.EXPONENTIAL);
       expect(settings.streakBonusMultiplier).toBe(StreakBonusMultiplier.SMALL);
-      expect(settings.achievementBonuses).toEqual({
+      expect(settings.achievementBonuses).toStrictEqual({
         mode: AchievementBonusMode.RANDOM,
         randomCount: 2,
       });
@@ -129,7 +129,7 @@ describe('settings', () => {
   describe('getAppSettings', () => {
     it('should return initial hard-coded default app settings', () => {
       const settings = getAppSettings();
-      expect(settings).toEqual(DEFAULT_APP_SETTINGS);
+      expect(settings).toStrictEqual(DEFAULT_APP_SETTINGS);
     });
 
     it('should return a deep clone to prevent mutation of internal default app settings', () => {
@@ -197,8 +197,8 @@ describe('settings', () => {
       ];
       mockAppSettings({ achievementBonuses: customRules }, true);
 
-      expect(getAppSettings().achievementBonuses).toEqual(customRules);
-      expect(getGameSettings().achievementBonuses).toEqual({
+      expect(getAppSettings().achievementBonuses).toStrictEqual(customRules);
+      expect(getGameSettings().achievementBonuses).toStrictEqual({
         mode: AchievementBonusMode.MANUAL,
         enabledTypes: ['Fastest Guess'],
       });
@@ -207,7 +207,7 @@ describe('settings', () => {
     it('should preserve an explicitly empty custom achievement list', () => {
       mockAppSettings({ achievementBonuses: [] }, true);
 
-      expect(getAppSettings().achievementBonuses).toEqual([]);
+      expect(getAppSettings().achievementBonuses).toStrictEqual([]);
       expect(getGameSettings().achievementBonuses).toBeNull();
     });
   });
@@ -222,7 +222,7 @@ describe('settings', () => {
 
         expect(result.rounds).toBe(DEFAULT_GAME_SETTINGS.rounds);
         expect(result.maxGuessTime).toBe(DEFAULT_GAME_SETTINGS.maxGuessTime);
-        expect(result.enabledJokers).toEqual(new Set(DEFAULT_GAME_SETTINGS.enabledJokers));
+        expect(result.enabledJokers).toStrictEqual(new Set(DEFAULT_GAME_SETTINGS.enabledJokers));
         expect(infoSpy).toHaveBeenCalledWith(
           "No settings config found at 'non_existent.json'. Initializing app with default settings.",
           LogCategory.SETUP
@@ -237,7 +237,7 @@ describe('settings', () => {
         const result = getGameSettings();
 
         expect(result.rounds).toBe(DEFAULT_GAME_SETTINGS.rounds);
-        expect(result.enabledJokers).toEqual(new Set(DEFAULT_GAME_SETTINGS.enabledJokers));
+        expect(result.enabledJokers).toStrictEqual(new Set(DEFAULT_GAME_SETTINGS.enabledJokers));
         expect(errorSpy).toHaveBeenCalledWith(
           "Failed to parse app settings from 'invalid.json'. Falling back to default settings.",
           LogCategory.SETUP,
@@ -270,7 +270,7 @@ describe('settings', () => {
         loadSettingsConfig('custom.json');
         const result = getGameSettings();
 
-        expect(result).toEqual({
+        expect(result).toStrictEqual({
           rounds: 8,
           maxGuessTime: 45_000, // guess time was converted from seconds to milliseconds
           enabledJokers: new Set([Joker.OBFUSCATION, Joker.SPY]),
@@ -303,12 +303,12 @@ describe('settings', () => {
 
         expect(result.rounds).toBe(12);
         expect(result.maxGuessTime).toBe(DEFAULT_GAME_SETTINGS.maxGuessTime);
-        expect(result.enabledJokers).toEqual(new Set(DEFAULT_GAME_SETTINGS.enabledJokers));
-        expect(result.jokerRule).toEqual(DEFAULT_GAME_SETTINGS.jokerRule);
+        expect(result.enabledJokers).toStrictEqual(new Set(DEFAULT_GAME_SETTINGS.enabledJokers));
+        expect(result.jokerRule).toStrictEqual(DEFAULT_GAME_SETTINGS.jokerRule);
         expect(result.firstBonusMultiplier).toBe(DEFAULT_GAME_SETTINGS.firstBonusMultiplier);
         expect(result.timeBonus).toBe(DEFAULT_GAME_SETTINGS.timeBonus);
         expect(result.streakBonusMultiplier).toBe(DEFAULT_GAME_SETTINGS.streakBonusMultiplier);
-        expect(result.achievementBonuses).toEqual(DEFAULT_GAME_SETTINGS.achievementBonuses);
+        expect(result.achievementBonuses).toStrictEqual(DEFAULT_GAME_SETTINGS.achievementBonuses);
         expect(warnSpy).not.toHaveBeenCalled();
       });
     });
@@ -383,7 +383,7 @@ describe('settings', () => {
           loadSettingsConfig('config.json');
           const result = getGameSettings();
 
-          expect(result.enabledJokers).toEqual(new Set(DEFAULT_GAME_SETTINGS.enabledJokers));
+          expect(result.enabledJokers).toStrictEqual(new Set(DEFAULT_GAME_SETTINGS.enabledJokers));
           expect(warnSpy).toHaveBeenCalledWith(
             expect.stringContaining("Property 'enabledJokers"),
             LogCategory.SETUP,
@@ -476,7 +476,7 @@ describe('settings', () => {
             loadSettingsConfig('config.json');
             const result = getGameSettings();
 
-            expect(result.achievementBonuses).toEqual(validManual);
+            expect(result.achievementBonuses).toStrictEqual(validManual);
             expect(warnSpy).not.toHaveBeenCalled();
           });
 
@@ -491,7 +491,7 @@ describe('settings', () => {
             loadSettingsConfig('config.json');
             const result = getGameSettings();
 
-            expect(result.achievementBonuses).toEqual(validRandom);
+            expect(result.achievementBonuses).toStrictEqual(validRandom);
             expect(warnSpy).not.toHaveBeenCalled();
           });
 
@@ -536,7 +536,7 @@ describe('settings', () => {
             loadSettingsConfig('config.json');
             const result = getGameSettings();
 
-            expect(result.achievementBonuses).toEqual(DEFAULT_GAME_SETTINGS.achievementBonuses);
+            expect(result.achievementBonuses).toStrictEqual(DEFAULT_GAME_SETTINGS.achievementBonuses);
             expect(warnSpy).toHaveBeenCalledWith(
               expect.stringContaining("Property 'achievementBonuses"),
               LogCategory.SETUP,
@@ -556,7 +556,7 @@ describe('settings', () => {
           );
 
           const settings = getAppSettings();
-          expect(settings.sounds).toEqual(DEFAULT_APP_SETTINGS.sounds);
+          expect(settings.sounds).toStrictEqual(DEFAULT_APP_SETTINGS.sounds);
         });
 
         it.each([
@@ -574,7 +574,7 @@ describe('settings', () => {
           );
 
           const settings = getAppSettings();
-          expect(settings.sounds).toEqual(DEFAULT_APP_SETTINGS.sounds);
+          expect(settings.sounds).toStrictEqual(DEFAULT_APP_SETTINGS.sounds);
           expect(warnSpy).toHaveBeenCalled();
         });
       });

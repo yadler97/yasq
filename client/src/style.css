@@ -1,7 +1,7 @@
 :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
-  font-weight: 400;
+  font-weight: normal;
   -webkit-user-select: none;
   -moz-user-select: none;
   user-select: none;
@@ -179,6 +179,7 @@ h1 {
 
 img {
   -webkit-user-drag: none;
+  -webkit-user-select: none;
   -moz-user-select: none;
   user-select: none;
 }
@@ -267,6 +268,13 @@ img {
   border-radius: var(--border-radius-medium);
   box-sizing: border-box;
   color: var(--text-main);
+}
+
+fieldset.inputs-group {
+  border: 0;
+  margin-inline: 0;
+  padding: 0;
+  min-inline-size: 0;
 }
 
 .setting-item {
@@ -1367,7 +1375,7 @@ input[type='radio']:checked + .radio-btn-label {
 
 .cover-wrapper {
   position: relative;
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
 }
 
 .cover-wrapper img {
@@ -1567,7 +1575,7 @@ input[type='radio']:checked + .radio-btn-label {
 .glimpse img {
   width: 100%;
   max-width: 350px;
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: var(--border-radius-medium);
 }
@@ -1624,7 +1632,7 @@ input[type='radio']:checked + .radio-btn-label {
   background-color: var(--bg-input);
   color: var(--text-main);
   font-size: 0.7rem;
-  font-weight: 700;
+  font-weight: bold;
   line-height: 1.2;
   pointer-events: none;
 }
@@ -1641,6 +1649,7 @@ input[type='radio']:checked + .radio-btn-label {
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--text-muted);
+  -webkit-user-select: none;
   user-select: none;
   opacity: 0.8;
   transition: opacity 0.2s ease;
@@ -1986,7 +1995,7 @@ kbd {
   width: 150px;
   height: 150px;
   border-radius: var(--border-radius-medium);
-  aspect-ratio: 1/1;
+  aspect-ratio: 1 / 1;
 }
 
 .own-results {
@@ -2039,11 +2048,6 @@ kbd {
   gap: var(--space-small);
   font-size: 1.2rem;
   font-weight: bold;
-}
-
-.name {
-  flex-grow: 1;
-  text-align: left;
 }
 
 .round-result-box {
@@ -2207,6 +2211,8 @@ kbd {
 }
 
 .name {
+  flex-grow: 1;
+  text-align: left;
   grid-area: name;
   white-space: nowrap;
   overflow: hidden;
@@ -2431,6 +2437,7 @@ kbd {
 }
 
 .has-tooltip {
+  --tooltip-shift: 0;
   position: relative;
 }
 
@@ -2731,17 +2738,14 @@ kbd {
   font-style: italic;
 }
 
-/* The single separator line above the total */
 .points-table .total-row td {
+  font-weight: bold;
+  /* The single separator line above the total */
   border-top: 1px solid var(--border-muted);
   padding-top: 8px;
-}
-
-/* The double underline at the very bottom */
-.points-table .total-row td {
+  /* The double underline at the very bottom */
   border-bottom: 3px double var(--border-muted);
   padding-bottom: 4px;
-  font-weight: bold;
 }
 
 .empty-points-table {
@@ -2793,7 +2797,7 @@ kbd {
   border-radius: 999px;
   color: #fff;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: bold;
   line-height: 14px;
   text-align: center;
   white-space: nowrap;
@@ -2827,12 +2831,8 @@ kbd {
   border-radius: 12px;
   padding: 25px 16px 10px 16px;
   touch-action: pan-y;
-  user-select: none;
   -webkit-user-select: none;
-}
-
-.time-bonus-plot-area {
-  position: relative;
+  user-select: none;
   scroll-margin: var(--space-large);
   scroll-margin-top: 50px;
 }
@@ -3057,7 +3057,7 @@ kbd {
   white-space: nowrap;
   font-size: 1rem;
   text-transform: none;
-  font-weight: 400;
+  font-weight: normal;
 }
 
 .zoom-lens-btn-wrapper {
@@ -3101,7 +3101,7 @@ kbd {
 .plot-tooltip .tooltip-multiplier {
   font-size: 0.9em;
   line-height: 1.2;
-  font-weight: 700;
+  font-weight: bold;
   font-family: monospace;
 }
 
@@ -3228,9 +3228,10 @@ kbd {
   color: var(--text-main);
   background-color: var(--bg-sidebar-card);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
-  font-weight: 400;
+  font-weight: normal;
   font-style: normal;
   font-size: 0.95rem;
+  -webkit-user-select: none;
   user-select: none;
 
   &:focus {
