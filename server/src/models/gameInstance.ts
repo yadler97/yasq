@@ -285,6 +285,11 @@ export class GameInstance {
     }
   }
 
+  private hasShield(userId: UserId): boolean {
+    const shieldUses = this.usedJokers[userId]?.[Joker.SHIELD];
+    return shieldUses?.includes(this.state.round) ?? false;
+  }
+
   public updateStreak(userId: UserId, scoreMultiplier: number): void {
     if (this.streaks[userId] === undefined) {
       this.streaks[userId] = 0;
@@ -293,9 +298,7 @@ export class GameInstance {
     if (scoreMultiplier === 1) {
       this.streaks[userId] += 1;
     } else if (scoreMultiplier === 0) {
-      const shieldUses = this.usedJokers[userId]?.[Joker.SHIELD];
-      const hasShield = shieldUses?.includes(this.state.round) ?? false;
-      if (!hasShield) {
+      if (!this.hasShield(userId)) {
         this.streaks[userId] = 0;
       }
     }
@@ -320,7 +323,7 @@ export class GameInstance {
       const currentStreak = this.streaks[userId] || 0;
 
       // If they had a streak of 2 or higher but failed this round (scoreMultiplier === 0)
-      if (scoreMultiplier === 0 && currentStreak >= 2) {
+      if (scoreMultiplier === 0 && currentStreak >= 2 && !this.hasShield(userId)) {
         lostStreaks[userId] = currentStreak;
       }
     });

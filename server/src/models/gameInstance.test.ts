@@ -471,6 +471,12 @@ describe('GameInstance - submitResults', () => {
     expect(game.streaks[PLAYER_3]).toBe(0);
     expect(roundResult3.scoreValue).toBe(0);
     expect(roundResult3.awardedBonuses.length).toBe(0);
+
+    // Player 2 and 3 have lost their streaks, Player 1 kept current streak
+    expect(game.currentRoundLostStreaks).toStrictEqual({
+      [PLAYER_2]: 2,
+      [PLAYER_3]: 4,
+    });
   });
 
   it('should not award deactivated bonuses', () => {
