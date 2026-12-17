@@ -163,14 +163,12 @@ button {
   align-items: normal;
 }
 
-.creator-form h3,
-.creator-form h4 {
+.creator-form h3 {
   margin-top: 0;
   margin-bottom: 0.5rem;
 }
 
-.settings-form h3,
-.settings-form h4 {
+.settings-form h3 {
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--text-muted);
@@ -1108,6 +1106,19 @@ select {
   gap: 1rem;
 }
 
+.settings-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+}
+
+.settings-form-group > h3 {
+  margin: 0;
+}
+
 .settings-tabs-wrapper {
   display: flex;
   flex-direction: column;
@@ -1164,8 +1175,7 @@ select {
 }
 
 .radio-group-pills {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
   gap: 8px;
   width: 100%;
 }
@@ -1173,6 +1183,8 @@ select {
 .radio-pill {
   position: relative;
   display: flex;
+  flex: 1 1 0;
+  min-width: 0;
   align-items: center;
   justify-content: center;
   text-align: center;
